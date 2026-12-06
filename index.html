@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simuladores de Estudio — Team BETCA · Prof. Edy De La Cruz</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #34d399; --border: #334155; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
-    main { max-width: 680px; width: 100%; }
+    main { max-width: 720px; width: 100%; }
     h1 { font-size: 1.6rem; margin-bottom: 0.5rem; line-height: 1.25; }
     p.sub { color: var(--muted); margin-bottom: 1.75rem; line-height: 1.5; }
+    .grid { display: grid; gap: 1rem; }
     .card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card.chem:hover { border-color: var(--accent2); }
     .tag { display: inline-block; font-size: 0.75rem; color: var(--accent); border: 1px solid rgba(56,189,248,.35); border-radius: 999px; padding: 0.15rem 0.6rem; margin-bottom: 0.5rem; }
+    .card.chem .tag { color: var(--accent2); border-color: rgba(52,211,153,.35); }
     .card h2 { font-size: 1.15rem; margin-bottom: 0.35rem; }
     .card p { font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
     footer { margin-top: 2rem; font-size: 0.8rem; color: var(--muted); }
@@ -23,11 +26,18 @@
   <main>
     <h1>Simuladores de Estudio — Team BETCA · Prof. Edy De La Cruz</h1>
     <p class="sub">Entrenadores y simuladores interactivos de práctica académica.</p>
-    <a class="card" href="./carla-math-ib-paper2/">
-      <span class="tag">Matemáticas IB · AI SL</span>
-      <h2>Entrenador Interactivo Paper 2 IB — Carla Álvarez</h2>
-      <p>Flashcards de Command Terms, práctica «¿Derivo o Integro?», quiz de fórmulas NO-IB y checklist interactivo de ejercicios GLN2.</p>
-    </a>
+    <div class="grid">
+      <a class="card" href="./carla-math-ib-paper2/">
+        <span class="tag">Matemáticas IB · AI SL</span>
+        <h2>Entrenador Interactivo Paper 2 IB — Carla Álvarez</h2>
+        <p>Flashcards de Command Terms, práctica «¿Derivo o Integro?», quiz de fórmulas NO-IB y checklist interactivo de ejercicios GLN2.</p>
+      </a>
+      <a class="card chem" href="./sofia-sharon-aromaticos-huckel/">
+        <span class="tag">Química Orgánica · Aromáticos</span>
+        <h2>Simulador Interactivo: Benceno, Aromáticos y Regla de Hückel — Sofía Campbell y Sharon</h2>
+        <p>Práctica interactiva de aromaticidad, regla de Hückel (4n + 2), nomenclatura IUPAC de bencenos sustituidos y preguntas tipo examen.</p>
+      </a>
+    </div>
     <footer>Team BETCA · Prof. Edy De La Cruz</footer>
   </main>
 </body>
