@@ -1497,6 +1497,169 @@
       .hero-kpi-val { font-size: 20px; }
       .podium-stats { grid-template-columns: 1fr; }
     }
+
+    /* PhET HTML5 Library Showcase */
+    .phet-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .phet-search {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      min-width: 265px;
+      max-width: 100%;
+    }
+    #phet-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    #phet-filters .filter-chip {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    #phet-filters .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    #phet-filters .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(79,70,229,0.25);
+    }
+    .phet-search:focus { outline: none; border-color: var(--accent); }
+    .phet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .phet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+    }
+    .phet-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(15,23,42,0.08);
+    }
+    .phet-card h4 {
+      margin: 0;
+      font-size: 13.6px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.28;
+    }
+    .phet-card p {
+      margin: 0;
+      font-size: 11.9px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .phet-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.2px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      width: fit-content;
+    }
+    .phet-tag.fis { background: rgba(14,165,233,0.13); color: #0369a1; }
+    .phet-tag.qui { background: rgba(5,150,105,0.13); color: #047857; }
+    .phet-tag.mat { background: rgba(79,70,229,0.13); color: #4338ca; }
+    .phet-tag.bio { background: rgba(16,185,129,0.14); color: #065f46; }
+    [data-theme="dark"] .phet-tag.fis { color: #7dd3fc; }
+    [data-theme="dark"] .phet-tag.qui { color: #6ee7b7; }
+    [data-theme="dark"] .phet-tag.mat { color: #a5b4fc; }
+    [data-theme="dark"] .phet-tag.bio { color: #6ee7b7; }
+    .phet-acts {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .phet-acts .btn { flex: 1; justify-content: center; padding: 6px 8px; font-size: 11.4px; }
+    .phet-foot {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.4px;
+      color: var(--text-muted);
+    }
+    .phet-foot a { color: var(--accent); text-decoration: underline; }
+    .phet-modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(10,15,30,0.74);
+      backdrop-filter: blur(5px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .phet-modal-bg.open { display: flex; }
+    .phet-modal {
+      width: min(1040px, 100%);
+      height: min(86vh, 720px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+    .phet-modal-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .phet-modal iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #0f172a;
+    }
+    @media (max-width: 1024px) {
+      .phet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .phet-grid { grid-template-columns: 1fr; }
+      .phet-search { width: 100%; min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1635,8 +1798,8 @@
             <span class="live-dot">En línea</span>
           </div>
           <h3>Simulador · Matemáticas IB Paper 2</h3>
-          <p>Guía visual de fórmulas con 20 diagramas SVG y flashcards 3D con markschemes (M1/A1/R1), juego «¿Derivo o Integro?», Command Terms y simulacro realista de Paper 2 (10 preguntas / 110 marks).</p>
-          <div class="live-meta">V2 · 6 pestañas interactivas · Ruta genérica</div>
+          <p>Guía editorial con <strong>5 calculadoras GDC</strong> (TI-84, Nspire, Casio fx-CG50, NumWorks, GeoGebra), Formula Booklet oficial, 20 flashcards 3D, simulacro Paper 2 con <strong>10/10 diagramas SVG</strong>, quiz ilustrado estilo IB (15 SVG) y <strong>38 retos «¿Qué hago?»</strong>.</p>
+          <div class="live-meta">V3 Editorial · 38 diagramas SVG · 5 GDC · Formula Booklet</div>
           <div class="live-btns">
             <a class="btn btn-primary btn-sm" href="../math-ib-paper2/" target="_blank" rel="noopener">Abrir simulador ↗</a>
             <button class="btn btn-secondary btn-sm" type="button" data-launch-deck="math-ib-paper2-core" data-launch-mode="kahoot_quiz">Jugar aquí</button>
@@ -1685,6 +1848,34 @@
 
       <div class="filter-bar" id="subject-filters" role="tablist" aria-label="Filtrar por materia"></div>
       <div class="deck-grid" id="deck-grid"></div>
+
+      <!-- Verified PhET HTML5 Interactive Labs (54/54 · CC-BY 4.0) -->
+      <div class="section-head" style="margin-top:34px;">
+        <div>
+          <h2>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+            Laboratorios PhET HTML5 verificados (54 / 54 · CC-BY 4.0)
+          </h2>
+          <p>Simulaciones científicas y matemáticas oficiales en español e inglés listas para abrir en clase o incrustar en vivo.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="https://phet.colorado.edu/es/simulations/filter?type=html" target="_blank" rel="noopener noreferrer">Catálogo PhET ↗</a>
+      </div>
+
+      <div class="phet-controls">
+        <div class="filter-bar" id="phet-filters" style="margin-bottom:0;" role="tablist" aria-label="Filtrar laboratorios PhET">
+          <button class="filter-chip active" type="button" data-pcat="ALL">Todos (54)</button>
+          <button class="filter-chip" type="button" data-pcat="fis">Física IBS (25)</button>
+          <button class="filter-chip" type="button" data-pcat="qui">Química IB (13)</button>
+          <button class="filter-chip" type="button" data-pcat="mat">Matemáticas IB (10)</button>
+          <button class="filter-chip" type="button" data-pcat="bio">Biología IB (6)</button>
+        </div>
+        <input type="search" id="phet-search" class="phet-search" placeholder="Buscar simulación (ej. pH, vectores, péndulo)..." aria-label="Buscar laboratorio PhET">
+      </div>
+      <div class="phet-grid" id="phet-grid"></div>
+      <div class="phet-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-phet-toggle">Ver los 54 laboratorios ↓</button>
+        <span>Atribución oficial CC-BY 4.0: <a href="https://phet.colorado.edu" target="_blank" rel="noopener noreferrer">PhET Interactive Simulations, University of Colorado Boulder</a> (https://phet.colorado.edu).</span>
+      </div>
     </section>
 
     <!-- ===================================================================
@@ -1891,7 +2082,26 @@
     </section>
   </main>
 
-  <!-- Official Credit Footer (F5 #80 Mandatory) -->
+  <!-- PhET Interactive Lab Preview Modal -->
+  <div class="phet-modal-bg" id="phet-modal-bg" role="dialog" aria-modal="true" aria-labelledby="phet-modal-title">
+    <div class="phet-modal">
+      <div class="phet-modal-hdr">
+        <div>
+          <strong id="phet-modal-title" style="font-size:14.5px;color:var(--text);">Laboratorio PhET</strong>
+          <div style="font-size:11px;color:var(--text-muted);">PhET Interactive Simulations, University of Colorado Boulder · CC-BY 4.0</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="phet-lang-es">ES</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="phet-lang-en">EN</button>
+          <a class="btn btn-primary btn-sm" id="phet-open-ext" href="#" target="_blank" rel="noopener noreferrer">Pantalla completa ↗</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="phet-modal-close" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <iframe id="phet-iframe" title="Simulación interactiva PhET HTML5" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Official Credit Footer -->
   <footer class="site-footer">
     <div>
       <strong>AION Edu</strong> · <strong>Creado por el sistema AION · Diseñado por Prof. Edyan De La Cruz</strong>
@@ -3836,10 +4046,103 @@
       showToast("JSON aion_edu_activity_deck_v1 descargado");
     });
 
+    // Verified PhET HTML5 Catalog (54/54 HTTP 200 · CC-BY 4.0)
+    const PHET_LABS = [{"slug": "forces-and-motion-basics", "title": "Forces and Motion Basics", "cat": "fis", "catLbl": "Física IBS", "topic": "Leyes de Newton / friccion / MRU-MRUA", "es": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html", "en": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html"}, {"slug": "projectile-motion", "title": "Projectile Motion", "cat": "fis", "catLbl": "Física IBS", "topic": "Cinematica 2D / tiro parabolico", "es": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_es.html", "en": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html"}, {"slug": "energy-skate-park", "title": "Energy Skate Park", "cat": "fis", "catLbl": "Física IBS", "topic": "Conservacion de energia mecanica", "es": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_es.html", "en": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html"}, {"slug": "energy-skate-park-basics", "title": "Energy Skate Park Basics", "cat": "fis", "catLbl": "Física IBS", "topic": "Energia mecanica basica", "es": "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_es.html", "en": "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_en.html"}, {"slug": "friction", "title": "Friction", "cat": "fis", "catLbl": "Física IBS", "topic": "Friccion y energia termica", "es": "https://phet.colorado.edu/sims/html/friction/latest/friction_es.html", "en": "https://phet.colorado.edu/sims/html/friction/latest/friction_en.html"}, {"slug": "vector-addition", "title": "Vector Addition", "cat": "fis", "catLbl": "Física IBS · Mat. IB", "topic": "Suma y descomposicion de vectores", "es": "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html", "en": "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html"}, {"slug": "hookes-law", "title": "Hookes Law", "cat": "fis", "catLbl": "Física IBS", "topic": "Ley de Hooke / elasticidad", "es": "https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_es.html", "en": "https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html"}, {"slug": "masses-and-springs", "title": "Masses and Springs", "cat": "fis", "catLbl": "Física IBS", "topic": "MAS / resortes", "es": "https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_es.html", "en": "https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_en.html"}, {"slug": "pendulum-lab", "title": "Pendulum Lab", "cat": "fis", "catLbl": "Física IBS", "topic": "Pendulo simple / gravedad", "es": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html", "en": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html"}, {"slug": "gravity-force-lab", "title": "Gravity Force Lab", "cat": "fis", "catLbl": "Física IBS", "topic": "Gravitacion universal", "es": "https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_es.html", "en": "https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_en.html"}, {"slug": "gravity-and-orbits", "title": "Gravity and Orbits", "cat": "fis", "catLbl": "Física IBS", "topic": "Orbitas y leyes de Kepler", "es": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_es.html", "en": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html"}, {"slug": "under-pressure", "title": "Under Pressure", "cat": "fis", "catLbl": "Física IBS", "topic": "Presion hidrostatica (P = rho*g*h)", "es": "https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_es.html", "en": "https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_en.html"}, {"slug": "density", "title": "Density", "cat": "fis", "catLbl": "Física IBS", "topic": "Densidad (rho = m/V)", "es": "https://phet.colorado.edu/sims/html/density/latest/density_es.html", "en": "https://phet.colorado.edu/sims/html/density/latest/density_en.html"}, {"slug": "buoyancy", "title": "Buoyancy", "cat": "fis", "catLbl": "Física IBS", "topic": "Empuje / Principio de Arquimedes", "es": "https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_es.html", "en": "https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_en.html"}, {"slug": "buoyancy-basics", "title": "Buoyancy Basics", "cat": "fis", "catLbl": "Física IBS", "topic": "Flotacion basica", "es": "https://phet.colorado.edu/sims/html/buoyancy-basics/latest/buoyancy-basics_es.html", "en": "https://phet.colorado.edu/sims/html/buoyancy-basics/latest/buoyancy-basics_en.html"}, {"slug": "balloons-and-static-electricity", "title": "Balloons and Static Electricity", "cat": "fis", "catLbl": "Física IBS", "topic": "Electrostatica / polarizacion", "es": "https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_es.html", "en": "https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_en.html"}, {"slug": "john-travoltage", "title": "John Travoltage", "cat": "fis", "catLbl": "Física IBS", "topic": "Carga por friccion y descarga electrostatica", "es": "https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_es.html", "en": "https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_en.html"}, {"slug": "coulombs-law", "title": "Coulombs Law", "cat": "fis", "catLbl": "Física IBS", "topic": "Ley de Coulomb", "es": "https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_es.html", "en": "https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_en.html"}, {"slug": "charges-and-fields", "title": "Charges and Fields", "cat": "fis", "catLbl": "Física IBS", "topic": "Campo electrico y equipotenciales", "es": "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_es.html", "en": "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_en.html"}, {"slug": "ohms-law", "title": "Ohms Law", "cat": "fis", "catLbl": "Física IBS", "topic": "Ley de Ohm (V = I*R)", "es": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_es.html", "en": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html"}, {"slug": "resistance-in-a-wire", "title": "Resistance in a Wire", "cat": "fis", "catLbl": "Física IBS", "topic": "Resistividad electrica (R = rho*L/A)", "es": "https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_es.html", "en": "https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_en.html"}, {"slug": "circuit-construction-kit-dc", "title": "Circuit Construction Kit DC", "cat": "fis", "catLbl": "Física IBS", "topic": "Circuitos DC serie y paralelo", "es": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_es.html", "en": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"}, {"slug": "circuit-construction-kit-dc-virtual-lab", "title": "Circuit Construction Kit DC Virtual Lab", "cat": "fis", "catLbl": "Física IBS", "topic": "Lab virtual circuitos DC", "es": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc-virtual-lab/latest/circuit-construction-kit-dc-virtual-lab_es.html", "en": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc-virtual-lab/latest/circuit-construction-kit-dc-virtual-lab_en.html"}, {"slug": "wave-on-a-string", "title": "Wave on a String", "cat": "fis", "catLbl": "Física IBS", "topic": "Ondas mecanicas", "es": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_es.html", "en": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html"}, {"slug": "geometric-optics", "title": "Geometric Optics", "cat": "fis", "catLbl": "Física IBS", "topic": "Optica geometrica", "es": "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_es.html", "en": "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_en.html"}, {"slug": "build-an-atom", "title": "Build an Atom", "cat": "qui", "catLbl": "Química IB", "topic": "Estructura atomica e isotopos", "es": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_es.html", "en": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html"}, {"slug": "isotopes-and-atomic-mass", "title": "Isotopes and Atomic Mass", "cat": "qui", "catLbl": "Química IB", "topic": "Isotopos y masa atomica", "es": "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_es.html", "en": "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html"}, {"slug": "build-a-molecule", "title": "Build a Molecule", "cat": "qui", "catLbl": "Química IB", "topic": "Enlace y formulas moleculares", "es": "https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html", "en": "https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_en.html"}, {"slug": "molecule-shapes", "title": "Molecule Shapes", "cat": "qui", "catLbl": "Química IB", "topic": "Geometria molecular VSEPR", "es": "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html", "en": "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_en.html"}, {"slug": "molecule-polarity", "title": "Molecule Polarity", "cat": "qui", "catLbl": "Química IB", "topic": "Polaridad y electronegatividad", "es": "https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_es.html", "en": "https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html"}, {"slug": "balancing-chemical-equations", "title": "Balancing Chemical Equations", "cat": "qui", "catLbl": "Química IB", "topic": "Balanceo estequiometrico", "es": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_es.html", "en": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_en.html"}, {"slug": "reactants-products-and-leftovers", "title": "Reactants Products and Leftovers", "cat": "qui", "catLbl": "Química IB", "topic": "Reactivo limite y exceso", "es": "https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html", "en": "https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_en.html"}, {"slug": "molarity", "title": "Molarity", "cat": "qui", "catLbl": "Química IB", "topic": "Molaridad (c = n/V)", "es": "https://phet.colorado.edu/sims/html/molarity/latest/molarity_es.html", "en": "https://phet.colorado.edu/sims/html/molarity/latest/molarity_en.html"}, {"slug": "concentration", "title": "Concentration", "cat": "qui", "catLbl": "Química IB", "topic": "Concentracion y diluciones", "es": "https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html", "en": "https://phet.colorado.edu/sims/html/concentration/latest/concentration_en.html"}, {"slug": "acid-base-solutions", "title": "Acid Base Solutions", "cat": "qui", "catLbl": "Química IB", "topic": "Acidos y bases fuertes/debiles", "es": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_es.html", "en": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_en.html"}, {"slug": "ph-scale", "title": "pH Scale", "cat": "qui", "catLbl": "Química IB", "topic": "Escala de pH", "es": "https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_es.html", "en": "https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html"}, {"slug": "gas-properties", "title": "Gas Properties", "cat": "qui", "catLbl": "Química IB", "topic": "Leyes de gases ideales", "es": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_es.html", "en": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_en.html"}, {"slug": "states-of-matter", "title": "States of Matter", "cat": "qui", "catLbl": "Química IB", "topic": "Estados de la materia / fuerzas intermoleculares", "es": "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_es.html", "en": "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html"}, {"slug": "graphing-lines", "title": "Graphing Lines", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Funciones lineales y pendiente", "es": "https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines_es.html", "en": "https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines_en.html"}, {"slug": "graphing-slope-intercept", "title": "Graphing Slope Intercept", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Recta pendiente-intercepto", "es": "https://phet.colorado.edu/sims/html/graphing-slope-intercept/latest/graphing-slope-intercept_es.html", "en": "https://phet.colorado.edu/sims/html/graphing-slope-intercept/latest/graphing-slope-intercept_en.html"}, {"slug": "graphing-quadratics", "title": "Graphing Quadratics", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Funciones cuadraticas", "es": "https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_es.html", "en": "https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_en.html"}, {"slug": "curve-fitting", "title": "Curve Fitting", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Ajuste de curvas / modelado", "es": "https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_es.html", "en": "https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html"}, {"slug": "least-squares-regression", "title": "Least Squares Regression", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Regresion de minimos cuadrados (r, r^2)", "es": "https://phet.colorado.edu/sims/html/least-squares-regression/latest/least-squares-regression_es.html", "en": "https://phet.colorado.edu/sims/html/least-squares-regression/latest/least-squares-regression_en.html"}, {"slug": "calculus-grapher", "title": "Calculus Grapher", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Derivadas e integrales graficas", "es": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_es.html", "en": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}, {"slug": "trig-tour", "title": "Trig Tour", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Circulo unitario y trigonometria", "es": "https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_es.html", "en": "https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_en.html"}, {"slug": "plinko-probability", "title": "Plinko Probability", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Probabilidad / distribucion binomial y normal", "es": "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_es.html", "en": "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_en.html"}, {"slug": "function-builder", "title": "Function Builder", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Funciones compuestas e inversas", "es": "https://phet.colorado.edu/sims/html/function-builder/latest/function-builder_es.html", "en": "https://phet.colorado.edu/sims/html/function-builder/latest/function-builder_en.html"}, {"slug": "center-and-variability", "title": "Center and Variability", "cat": "mat", "catLbl": "Matemáticas IB", "topic": "Estadistica descriptiva (media, mediana, IQR)", "es": "https://phet.colorado.edu/sims/html/center-and-variability/latest/center-and-variability_es.html", "en": "https://phet.colorado.edu/sims/html/center-and-variability/latest/center-and-variability_en.html"}, {"slug": "natural-selection", "title": "Natural Selection", "cat": "bio", "catLbl": "Biología IB", "topic": "Seleccion natural y evolucion", "es": "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_es.html", "en": "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html"}, {"slug": "gene-expression-essentials", "title": "Gene Expression Essentials", "cat": "bio", "catLbl": "Biología IB", "topic": "Expresion genica (transcripcion/traduccion)", "es": "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_es.html", "en": "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html"}, {"slug": "diffusion", "title": "Diffusion", "cat": "bio", "catLbl": "Biología IB", "topic": "Difusion y transporte celular", "es": "https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_es.html", "en": "https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_en.html"}, {"slug": "membrane-transport", "title": "Membrane Transport", "cat": "bio", "catLbl": "Biología IB", "topic": "Transporte de membrana", "es": "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_es.html", "en": "https://phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_en.html"}, {"slug": "greenhouse-effect", "title": "Greenhouse Effect", "cat": "bio", "catLbl": "Biología IB", "topic": "Efecto invernadero / ecologia C4", "es": "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html", "en": "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_en.html"}, {"slug": "neuron", "title": "Neuron", "cat": "bio", "catLbl": "Biología IB", "topic": "Potencial de accion / neurobiologia", "es": "https://phet.colorado.edu/sims/html/neuron/latest/neuron_es.html", "en": "https://phet.colorado.edu/sims/html/neuron/latest/neuron_en.html"}];
+    let phetCat = "ALL";
+    let phetQuery = "";
+    let phetExpanded = false;
+    let activePhetItem = null;
+
+    function openPhetModal(item, lang) {
+      activePhetItem = item;
+      const url = lang === "en" ? item.en : item.es;
+      document.getElementById("phet-modal-title").textContent = item.title + " · " + item.catLbl;
+      document.getElementById("phet-open-ext").href = url;
+      document.getElementById("phet-iframe").src = url;
+      document.getElementById("phet-lang-es").className = lang === "es" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+      document.getElementById("phet-lang-en").className = lang === "en" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+      document.getElementById("phet-modal-bg").classList.add("open");
+    }
+    function closePhetModal() {
+      document.getElementById("phet-modal-bg").classList.remove("open");
+      document.getElementById("phet-iframe").src = "about:blank";
+      activePhetItem = null;
+    }
+    document.getElementById("phet-modal-close").addEventListener("click", closePhetModal);
+    document.getElementById("phet-modal-bg").addEventListener("click", e => { if (e.target.id === "phet-modal-bg") closePhetModal(); });
+    document.getElementById("phet-lang-es").addEventListener("click", () => { if (activePhetItem) openPhetModal(activePhetItem, "es"); });
+    document.getElementById("phet-lang-en").addEventListener("click", () => { if (activePhetItem) openPhetModal(activePhetItem, "en"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && activePhetItem) closePhetModal(); });
+
+    function renderPhet() {
+      const grid = document.getElementById("phet-grid");
+      const btnToggle = document.getElementById("btn-phet-toggle");
+      if (!grid) return;
+      const q = phetQuery.trim().toLowerCase();
+      const filtered = PHET_LABS.filter(item => {
+        if (phetCat !== "ALL" && item.cat !== phetCat) return false;
+        if (q && !(item.title.toLowerCase().includes(q) || item.topic.toLowerCase().includes(q) || item.slug.includes(q) || item.catLbl.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const shown = (phetExpanded || q || phetCat !== "ALL")
+        ? filtered
+        : [
+            ...filtered.filter(x => x.cat === "mat").slice(0, 2),
+            ...filtered.filter(x => x.cat === "fis").slice(0, 2),
+            ...filtered.filter(x => x.cat === "qui").slice(0, 2),
+            ...filtered.filter(x => x.cat === "bio").slice(0, 2),
+          ];
+      if (!shown.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-muted);border:1px dashed var(--border);border-radius:12px;">No se encontraron simulaciones PhET para esa búsqueda.</div>';
+      } else {
+        grid.innerHTML = shown.map(item => `
+          <article class="phet-card">
+            <span class="phet-tag ${item.cat}">${item.catLbl}</span>
+            <h4>${item.title}</h4>
+            <p>${item.topic}</p>
+            <div class="phet-acts">
+              <button type="button" class="btn btn-primary btn-sm" data-phet-open="${item.slug}">Abrir aquí</button>
+              <a class="btn btn-secondary btn-sm" href="${item.es}" target="_blank" rel="noopener noreferrer">ES ↗</a>
+            </div>
+          </article>
+        `).join("");
+        grid.querySelectorAll("[data-phet-open]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const found = PHET_LABS.find(x => x.slug === btn.dataset.phetOpen);
+            if (found) openPhetModal(found, "es");
+          });
+        });
+      }
+      if (btnToggle) {
+        if (q || phetCat !== "ALL" || filtered.length <= 8) {
+          btnToggle.style.display = "none";
+        } else {
+          btnToggle.style.display = "inline-flex";
+          btnToggle.textContent = phetExpanded ? "Mostrar solo 8 destacados ↑" : `Ver los ${filtered.length} laboratorios ↓`;
+        }
+      }
+    }
+    document.querySelectorAll("#phet-filters .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        phetCat = btn.dataset.pcat;
+        document.querySelectorAll("#phet-filters .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+        renderPhet();
+      });
+    });
+    document.getElementById("phet-search").addEventListener("input", e => {
+      phetQuery = e.target.value;
+      renderPhet();
+    });
+    document.getElementById("btn-phet-toggle").addEventListener("click", () => {
+      phetExpanded = !phetExpanded;
+      renderPhet();
+    });
+
     // Init
     applyTheme(state.theme);
     syncSoundIcon();
     renderHub();
+    renderPhet();
 
     window.AION_EDU = Object.freeze({
       version: "0.1.0",
