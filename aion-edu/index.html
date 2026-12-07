@@ -7,7 +7,7 @@
   <meta name="description" content="Plataforma interactiva de estudio, simuladores y 6 motores de juegos educativos estilo Wordwall, Kahoot y FSRS. Creado por el sistema AION · Diseñado por Prof. Edyan De La Cruz.">
   <style>
     /* =========================================================================
-       AION Edu v0.2 — Design System (WCAG 2.2 AA · 6 Paletas · Zero CDN)
+       AION Edu v0.3 — Design System (WCAG 2.2 AA · 6 Paletas · Zero CDN)
        Patrones asimilados: shadcn/ui, Open Props, Radix ARIA, Brilliant/Duolingo
        Crédito: Creado por el sistema AION · Diseñado por Prof. Edyan De La Cruz
        ========================================================================= */
@@ -1660,6 +1660,699 @@
       .phet-grid { grid-template-columns: 1fr; }
       .phet-search { width: 100%; min-width: 0; }
     }
+
+    /* =========================================================================
+       AION EDU v0.3 — CALM HUB UPGRADES + ES/EN TOGGLE + ARCADE MODES
+       ========================================================================= */
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .lang-pill button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: all 0.14s ease;
+    }
+    .lang-pill button.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b1224;
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      font-weight: 800;
+      box-shadow: 0 6px 18px -6px rgba(217, 119, 6, 0.5);
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border: 1px solid rgba(14, 165, 233, 0.55);
+      font-weight: 800;
+      box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.45);
+    }
+    .btn-sky:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .deck-arcade-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .deck-arcade-row .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 8px 8px;
+      font-size: 12.2px;
+      gap: 5px;
+    }
+    .deck-more {
+      margin-top: 2px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+    .deck-more summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      font-size: 11.4px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .deck-more summary::-webkit-details-marker { display: none; }
+    .deck-more summary:hover { color: var(--accent); background: var(--bg-subtle); }
+    .deck-more[open] summary { border-bottom: 1px solid var(--border); color: var(--text); }
+    .deck-more .mini-modes { padding: 7px; margin-top: 0; }
+    .deck-more .chev { transition: transform 0.16s ease; font-size: 10px; }
+    .deck-more[open] .chev { transform: rotate(180deg); }
+
+    .mode-tab { position: relative; }
+    .mode-tab .mode-new-tag {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #0b1224;
+      line-height: 1.3;
+    }
+    .mode-tab.star-sky.active {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: #0284c7;
+      color: #0284c7;
+    }
+    [data-theme]:not([data-theme="nordic-light"]) .mode-tab.star-sky.active { color: #38bdf8; border-color: #38bdf8; }
+    .mode-tab.star-gold.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #d97706;
+      color: #b45309;
+    }
+    [data-theme]:not([data-theme="nordic-light"]) .mode-tab.star-gold.active { color: #fbbf24; border-color: #fbbf24; }
+
+    .mode-tools-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .mode-tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-muted);
+      font-size: 11.6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mode-tool-pill:hover { color: var(--text); border-color: var(--accent-border); background: var(--bg-subtle); }
+    .mode-tool-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* ----- MOTOR: AVIONCITO (WORDWALL AIRPLANE 60FPS CANVAS) ----- */
+    .plane-shell { display: flex; flex-direction: column; gap: 12px; }
+    .plane-prompt-banner {
+      background: linear-gradient(135deg, #0b1838 0%, #152b5e 55%, #0e3a5c 100%);
+      color: #f8fafc;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 24px -10px rgba(11, 24, 56, 0.55);
+    }
+    .plane-prompt-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .plane-prompt-text {
+      font-size: clamp(15px, 1.9vw, 20px);
+      font-weight: 800;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+    .plane-lives {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 17px;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .plane-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(14, 165, 233, 0.38);
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 72%, #e0f2fe 100%);
+      box-shadow: 0 14px 36px -14px rgba(14, 116, 144, 0.42);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .plane-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: ns-resize;
+    }
+    .plane-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 17, 38, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      z-index: 4;
+    }
+    .plane-overlay.show { display: flex; }
+    .plane-touch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .plane-pad-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .plane-pad-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 112px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+    .plane-pad-btn:active, .plane-pad-btn.pressed {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      transform: scale(0.97);
+    }
+    .plane-ctrl-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .speed-seg {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .speed-seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.2px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .speed-seg button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .missed-review {
+      margin-top: 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .missed-item {
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .missed-item summary {
+      cursor: pointer;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .missed-item summary::-webkit-details-marker { display: none; }
+    .missed-body {
+      padding: 0 14px 12px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+    }
+
+    /* ----- MOTOR: ¿QUIÉN QUIERE SER MILLONARIO? (STUDIO SHOW) ----- */
+    .mill-stage {
+      position: relative;
+      background:
+        radial-gradient(ellipse 68% 48% at 32% 0%, rgba(56, 189, 248, 0.22), transparent 62%),
+        radial-gradient(ellipse 52% 45% at 85% 15%, rgba(245, 196, 81, 0.16), transparent 62%),
+        linear-gradient(165deg, #050b1f 0%, #0a173d 48%, #07102c 100%);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1.5px solid rgba(245, 196, 81, 0.35);
+      box-shadow: 0 20px 50px -18px rgba(3, 7, 24, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .mill-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px;
+      gap: 18px;
+      align-items: start;
+    }
+    .mill-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(15, 31, 74, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+    .mill-chip.gold {
+      color: #fde68a;
+      border-color: rgba(245, 196, 81, 0.55);
+      background: rgba(180, 83, 9, 0.26);
+    }
+    .mill-chip.safe {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(6, 95, 70, 0.28);
+    }
+    .mill-lifelines {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mill-life-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 2px solid #60a5fa;
+      background: linear-gradient(180deg, #16306e 0%, #0b1b42 100%);
+      color: #f8fafc;
+      font-size: 12.6px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.16s ease;
+    }
+    .mill-life-btn:hover:not(:disabled) {
+      border-color: #fbbf24;
+      color: #fef08a;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(245, 196, 81, 0.32);
+    }
+    .mill-life-btn:disabled, .mill-life-btn.used {
+      opacity: 0.36;
+      cursor: not-allowed;
+      border-color: #475569;
+      text-decoration: line-through;
+      box-shadow: none;
+    }
+    .mill-q-box {
+      position: relative;
+      background: linear-gradient(180deg, #112456 0%, #091536 100%);
+      border: 2px solid #f5c451;
+      border-radius: 18px;
+      padding: 20px 24px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+    .mill-q-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #fbbf24;
+      margin-bottom: 7px;
+    }
+    .mill-q-text {
+      font-size: clamp(16px, 2.05vw, 21px);
+      font-weight: 800;
+      line-height: 1.38;
+      color: #ffffff;
+    }
+    .mill-aux-panel {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mill-poll-card, .mill-hint-card {
+      background: rgba(9, 21, 54, 0.92);
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      border-radius: 14px;
+      padding: 12px 16px;
+      animation: millFadeIn 0.25s ease;
+    }
+    .mill-hint-card { border-color: rgba(251, 191, 36, 0.55); }
+    .mill-poll-bars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      height: 108px;
+      margin-top: 10px;
+      padding: 6px 8px 0;
+    }
+    .mill-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+    .mill-bar-pct { font-size: 12px; font-weight: 900; color: #fde68a; }
+    .mill-bar-track {
+      width: 100%;
+      max-width: 52px;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 8px 8px 3px 3px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+    .mill-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mill-bar-lbl { font-size: 12px; font-weight: 900; color: #93c5fd; }
+
+    .mill-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .mill-opt {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      padding: 13px 16px;
+      min-height: 62px;
+      border-radius: 14px;
+      border: 2px solid #3b82f6;
+      background: linear-gradient(180deg, #102354 0%, #091638 100%);
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.16s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .mill-opt:hover:not(:disabled) {
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #1b3678 0%, #102454 100%);
+      transform: translateY(-1px);
+    }
+    .mill-opt-diamond {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(245, 196, 81, 0.18);
+      border: 1.5px solid #f5c451;
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .mill-opt.eliminated {
+      opacity: 0.14;
+      pointer-events: none;
+      border-style: dashed;
+      border-color: #334155;
+    }
+    .mill-opt.locked {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+      color: #0b1224;
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.65);
+      animation: millPulse 0.32s ease-in-out infinite alternate;
+    }
+    .mill-opt.locked .mill-opt-diamond { background: #0b1224; color: #fbbf24; border-color: #0b1224; }
+    .mill-opt.correct {
+      border-color: #34d399;
+      background: linear-gradient(135deg, #047857 0%, #059669 50%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.65);
+    }
+    .mill-opt.correct .mill-opt-diamond { background: #ecfdf5; color: #065f46; border-color: #ecfdf5; }
+    .mill-opt.wrong {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, #9f1239 0%, #be123c 100%);
+      color: #ffffff;
+      animation: shake 0.35s ease;
+    }
+    .mill-opt.wrong .mill-opt-diamond { background: #ffe4e6; color: #881337; border-color: #ffe4e6; }
+
+    .mill-feedback {
+      margin-top: 15px;
+      background: rgba(9, 21, 54, 0.94);
+      border: 1.5px solid rgba(148, 163, 184, 0.32);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: millFadeIn 0.22s ease;
+    }
+    .mill-feedback.ok { border-color: rgba(52, 211, 153, 0.65); }
+    .mill-feedback.bad { border-color: rgba(251, 113, 133, 0.65); }
+
+    .mill-ladder {
+      background: rgba(6, 14, 38, 0.84);
+      border: 1.5px solid rgba(245, 196, 81, 0.32);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mill-ladder-title {
+      font-size: 10.6px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #93c5fd;
+      text-align: center;
+      padding-bottom: 6px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .mill-rung {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.4px;
+      font-weight: 800;
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .mill-rung.safe { color: #fef08a; }
+    .mill-rung.top { color: #fde68a; font-size: 13px; }
+    .mill-rung.done { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+    .mill-rung.current {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: #0b1224;
+      font-weight: 900;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.5);
+    }
+    .mill-rung-num { opacity: 0.72; font-size: 11px; min-width: 22px; }
+    .mill-rung.current .mill-rung-num { opacity: 1; }
+    .mill-ladder-mob { display: none; margin-bottom: 12px; }
+    .mill-ladder-mob summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 31, 74, 0.85);
+      border: 1px solid rgba(245, 196, 81, 0.4);
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mill-ladder-mob summary::-webkit-details-marker { display: none; }
+    .mill-walk-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mill-walk-btn:hover { background: rgba(245, 158, 11, 0.24); }
+    .mill-walk-btn.armed { background: #dc2626; border-color: #fca5a5; color: #ffffff; }
+    .mill-finale {
+      text-align: center;
+      padding: 24px 12px;
+    }
+    .mill-prize-big {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      color: #fde68a;
+      text-shadow: 0 0 28px rgba(245, 196, 81, 0.5);
+      margin: 8px 0 4px;
+    }
+    @keyframes millPulse { from { transform: scale(1); } to { transform: scale(1.015); } }
+    @keyframes millFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .mill-layout { grid-template-columns: 1fr; }
+      .mill-ladder-desk { display: none; }
+      .mill-ladder-mob { display: block; }
+    }
+    @media (max-width: 760px) {
+      .plane-canvas-wrap { height: 340px; }
+      .plane-prompt-banner { padding: 11px 13px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .plane-pad-btns { width: 100%; }
+      .plane-pad-btn { flex: 1; min-width: 0; padding: 12px 10px; }
+      .mill-stage { padding: 13px 11px; border-radius: 16px; }
+      .mill-opts { grid-template-columns: 1fr; gap: 9px; }
+      .mill-opt { min-height: 54px; padding: 11px 13px; font-size: 13.4px; }
+      .mill-q-box { padding: 14px 13px; }
+      .mill-life-btn { padding: 6px 11px; font-size: 11.8px; }
+      .lang-pill button { padding: 2px 5px; font-size: 10px; }
+      .plane-lives { font-size: 13.5px; padding: 3px 8px; }
+    }
+    @media (max-width: 480px) {
+      .topbar-inner { padding: 7px 8px; gap: 4px; }
+      .brand { gap: 5px; min-width: 0; }
+      .brand-logo { width: 27px; height: 27px; border-radius: 8px; flex-shrink: 0; }
+      .brand-logo svg { width: 16px; height: 16px; }
+      .brand-title { font-size: 13.2px; white-space: nowrap; }
+      .top-utils { gap: 3px; flex-shrink: 0; }
+      .stat-chip.xp { padding: 3px 6px; font-size: 10.4px; gap: 3px; }
+      .stat-chip.xp svg { width: 10px; height: 10px; }
+      .profile-pill { padding: 2px; }
+      .avatar-dot { width: 21px; height: 21px; font-size: 9.5px; }
+      .lang-pill { padding: 1.5px; gap: 1px; }
+      .lang-pill button { padding: 2px 4.5px; font-size: 9.4px; }
+      .icon-btn { width: 27px; height: 27px; border-radius: 8px; }
+      .icon-btn svg { width: 14px; height: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -1676,27 +2369,27 @@
           </svg>
         </span>
         <div>
-          <div class="brand-title">AION Edu <span class="brand-ver">v0.2</span></div>
-          <div class="brand-sub">Estudio y Juegos de Clase</div>
+          <div class="brand-title">AION Edu <span class="brand-ver">v0.3</span></div>
+          <div class="brand-sub" data-i18n="brand_sub">Estudio y Juegos de Clase</div>
         </div>
       </a>
 
       <nav class="nav-desktop" aria-label="Navegación principal">
         <button class="nav-btn active" data-view="hub" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          Hub
+          <span data-i18n="nav_hub">Hub</span>
         </button>
         <button class="nav-btn" data-view="play" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
-          Jugar
+          <span data-i18n="nav_play">Jugar</span>
         </button>
         <button class="nav-btn" data-view="progress" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-          Progreso
+          <span data-i18n="nav_prog">Progreso</span>
         </button>
         <button class="nav-btn" data-view="builder" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          Taller
+          <span data-i18n="nav_build">Taller</span>
         </button>
       </nav>
 
@@ -1713,6 +2406,10 @@
           <span class="avatar-dot" id="hdr-avatar">ES</span>
           <span class="profile-name" id="hdr-profile-name">Invitado</span>
         </button>
+        <div class="lang-pill" role="group" aria-label="Idioma / Language">
+          <button type="button" class="active" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
         <button class="icon-btn" id="btn-sound" type="button" aria-label="Alternar sonido" title="Sonido táctil (Web Audio)">
           <svg id="icon-sound-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <svg id="icon-sound-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -1734,25 +2431,23 @@
     <section id="view-hub" class="view active" aria-labelledby="hub-heading">
       <div class="hero">
         <div>
-          <span class="hero-eyebrow">
+          <span class="hero-eyebrow" data-i18n="hero_eyebrow">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>
-            AION EDU · MODO LOCAL · LISTO PARA DB ($0.00 USD)
+            AION EDU v0.3 · JUEGOS ARCADE DE CLASE · 100% OFFLINE
           </span>
-          <h1 id="hub-heading">Aprende jugando.<br>Domina cada examen.</h1>
-          <p class="hero-desc">
-            Un solo mazo de clase se transforma al instante en <strong>6 motores interactivos</strong>:
-            Quiz Relámpago, Flashcards 3D (FSRS), Emparejar, Ruleta en Vivo, Clasificar por Grupos y Caza el Error.
+          <h1 id="hub-heading" data-i18n-html="hero_h1">Aprende jugando.<br>Domina cada examen.</h1>
+          <p class="hero-desc" data-i18n-html="hero_desc">
+            Cualquier mazo de clase se transforma al instante en <strong>8 experiencias interactivas</strong>, lideradas por
+            <strong>✈️ Avioncito</strong> (arcade 60 fps), <strong>💰 Millonario</strong> (con 3 comodines), Quiz Relámpago y Flashcards 3D.
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" id="cta-quick-quiz" type="button">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Empezar Quiz Relámpago
+            <button class="btn btn-sky btn-lg" id="cta-play-airplane" type="button" data-i18n="cta_airplane">
+              ✈️ Jugar Avioncito
             </button>
-            <button class="btn btn-secondary btn-lg" id="cta-live-wheel" type="button">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
-              Ruleta de Clase
+            <button class="btn btn-gold btn-lg" id="cta-play-millionaire" type="button" data-i18n="cta_millionaire">
+              💰 Millonario en Vivo
             </button>
-            <button class="btn btn-secondary btn-lg" id="cta-open-builder" type="button">
+            <button class="btn btn-secondary btn-lg" id="cta-open-builder" type="button" data-i18n="cta_builder">
               + Crear juego (30 s)
             </button>
           </div>
@@ -1797,12 +2492,12 @@
             <span class="subj-tag" style="background:rgba(79,70,229,0.12);color:#4f46e5;">Matemáticas IB</span>
             <span class="live-dot">En línea</span>
           </div>
-          <h3>Simulador · Matemáticas IB AI SL (Paper 1 &amp; 2)</h3>
+          <h3>Simulador · Matemáticas IB AI SL</h3>
           <p>Estilo <strong>IB Dojo</strong> con divulgación progresiva, <strong>5 calculadoras GDC dinámicas</strong> (TI-84, Nspire, Casio fx-CG50, NumWorks, GeoGebra), <strong>24 flashcards 3D</strong> (Booklet vs. Memorizar + 7 sólidos 3D), <strong>markscheme vertical</strong> con guía inferencial, <strong>generador infinito ∞</strong> (12 plantillas) y selector <strong>ES | EN</strong>.</p>
           <div class="live-meta">V4 IB Dojo · 46 diagramas SVG · 24 flashcards 3D · Generador ∞ · ES/EN</div>
           <div class="live-btns">
             <a class="btn btn-primary btn-sm" href="../math-ib-paper2/" target="_blank" rel="noopener">Abrir simulador ↗</a>
-            <button class="btn btn-secondary btn-sm" type="button" data-launch-deck="math-ib-paper2-core" data-launch-mode="kahoot_quiz">Jugar aquí</button>
+            <button class="btn btn-sky btn-sm" type="button" data-launch-deck="math-ib-paper2-core" data-launch-mode="airplane">✈️ Avioncito</button>
           </div>
         </article>
 
@@ -1816,7 +2511,7 @@
           <div class="live-meta">28 preguntas · 43 estructuras 2D · 20 flashcards</div>
           <div class="live-btns">
             <a class="btn btn-primary btn-sm" href="../quimica-aromaticos-huckel/" target="_blank" rel="noopener">Abrir simulador ↗</a>
-            <button class="btn btn-secondary btn-sm" type="button" data-launch-deck="chem-aromaticos-huckel" data-launch-mode="group_sort">Jugar aquí</button>
+            <button class="btn btn-gold btn-sm" type="button" data-launch-deck="chem-aromaticos-huckel" data-launch-mode="millionaire">💰 Millonario</button>
           </div>
         </article>
 
@@ -1830,7 +2525,7 @@
           <div class="live-meta">10 preguntas · 14 flashcards 3D · 36 estructuras</div>
           <div class="live-btns">
             <a class="btn btn-primary btn-sm" href="../quimica-aromaticos-simulacro/" target="_blank" rel="noopener">Abrir simulador ↗</a>
-            <button class="btn btn-secondary btn-sm" type="button" data-launch-deck="chem-aromaticos-huckel" data-launch-mode="flashcards_3d">Jugar aquí</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-launch-deck="chem-aromaticos-huckel" data-launch-mode="flashcards_3d">🃏 Cards 3D</button>
           </div>
         </article>
       </div>
@@ -1842,7 +2537,7 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             Repositorio interactivo de clases
           </h2>
-          <p>Filtra por asignatura y lanza cualquier mazo directamente en uno de los 6 motores de juego.</p>
+          <p data-i18n="repo_sub">Filtra por asignatura y lanza cualquier mazo en ✈️ Avioncito, 💰 Millonario o despliega los demás modos.</p>
         </div>
       </div>
 
@@ -1879,43 +2574,51 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 2: PLAY STUDIO (6 MOTORES INTERACTIVOS)
+         VIEW 2: PLAY STUDIO (8 MOTORES INTERACTIVOS · AVIONCITO + MILLONARIO)
          =================================================================== -->
-    <section id="view-play" class="view" aria-label="Estudio de 6 juegos interactivos">
+    <section id="view-play" class="view" aria-label="Estudio de juegos interactivos">
       <div class="play-controls">
         <div class="play-deck-row">
           <div class="deck-select-wrap">
-            <label for="play-deck-select">Mazo activo</label>
+            <label for="play-deck-select" data-i18n="active_deck_lbl">Mazo activo</label>
             <select id="play-deck-select" class="select-input"></select>
           </div>
-          <button class="btn btn-secondary btn-sm" id="btn-back-hub" type="button">← Volver al Hub</button>
+          <button class="btn btn-secondary btn-sm" id="btn-back-hub" type="button" data-i18n="back_hub">← Volver al Hub</button>
         </div>
 
         <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="Elegir motor de juego">
-          <button class="mode-tab active" data-mode="kahoot_quiz" type="button" role="tab">
+          <button class="mode-tab star-sky active" data-mode="airplane" type="button" role="tab">
+            <span class="mode-new-tag">NEW</span>
+            <span style="font-size:18px;line-height:1;" aria-hidden="true">✈️</span>
+            <span data-i18n="mode_airplane">Avioncito</span>
+          </button>
+          <button class="mode-tab star-gold" data-mode="millionaire" type="button" role="tab">
+            <span class="mode-new-tag">NEW</span>
+            <span style="font-size:18px;line-height:1;" aria-hidden="true">💰</span>
+            <span data-i18n="mode_millionaire">Millonario</span>
+          </button>
+          <button class="mode-tab" data-mode="kahoot_quiz" type="button" role="tab">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Quiz Relámpago</span>
+            <span data-i18n="mode_quiz">Quiz Relámpago</span>
           </button>
           <button class="mode-tab" data-mode="flashcards_3d" type="button" role="tab">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
-            <span>Flashcards 3D</span>
+            <span data-i18n="mode_cards">Flashcards 3D</span>
           </button>
           <button class="mode-tab" data-mode="match_up" type="button" role="tab">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Emparejar</span>
-          </button>
-          <button class="mode-tab" data-mode="random_wheel" type="button" role="tab">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m12 2 0 20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
-            <span>Ruleta en Vivo</span>
+            <span data-i18n="mode_match">Emparejar</span>
           </button>
           <button class="mode-tab" data-mode="group_sort" type="button" role="tab">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>
-            <span>Grupos</span>
+            <span data-i18n="mode_groups">Grupos</span>
           </button>
-          <button class="mode-tab" data-mode="cloze_error" type="button" role="tab">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-            <span>Cloze / Error</span>
-          </button>
+        </div>
+
+        <div class="mode-tools-bar" aria-label="Herramientas secundarias de aula">
+          <span data-i18n="tools_lbl">Herramientas de aula:</span>
+          <button class="mode-tool-pill" data-mode="random_wheel" type="button">🎡 <span data-i18n="mode_wheel">Ruleta de sorteo</span></button>
+          <button class="mode-tool-pill" data-mode="cloze_error" type="button">✏️ <span data-i18n="mode_cloze">Cloze / Caza el error</span></button>
         </div>
       </div>
 
@@ -2208,13 +2911,105 @@
     };
 
     const MODE_META = {
-      kahoot_quiz: { label: "Quiz Relámpago", short: "Quiz" },
-      flashcards_3d: { label: "Flashcards 3D", short: "Cards 3D" },
-      match_up: { label: "Emparejar", short: "Parejas" },
-      random_wheel: { label: "Ruleta en Vivo", short: "Ruleta" },
-      group_sort: { label: "Clasificar Grupos", short: "Grupos" },
-      cloze_error: { label: "Cloze / Error", short: "Cloze" }
+      airplane: { label: "Avioncito", short: "✈️ Avioncito", star: true },
+      millionaire: { label: "¿Quién quiere ser millonario?", short: "💰 Millonario", star: true },
+      kahoot_quiz: { label: "Quiz Relámpago", short: "⚡ Quiz" },
+      flashcards_3d: { label: "Flashcards 3D", short: "🃏 Cards 3D" },
+      match_up: { label: "Emparejar", short: "🔗 Parejas" },
+      group_sort: { label: "Clasificar Grupos", short: "🗂 Grupos" },
+      random_wheel: { label: "Ruleta en Vivo", short: "🎡 Ruleta" },
+      cloze_error: { label: "Cloze / Error", short: "✏️ Cloze" }
     };
+
+    const UI_STR = {
+      es: {
+        brand_sub: "Estudio y Juegos de Clase",
+        nav_hub: "Hub", nav_play: "Jugar", nav_prog: "Progreso", nav_build: "Taller",
+        hero_eyebrow: "AION EDU v0.3 · JUEGOS ARCADE DE CLASE · 100% OFFLINE",
+        hero_h1: "Aprende jugando.<br>Domina cada examen.",
+        hero_desc: "Cualquier mazo de clase se transforma al instante en <strong>8 experiencias interactivas</strong>, lideradas por <strong>✈️ Avioncito</strong> (arcade 60 fps), <strong>💰 Millonario</strong> (con 3 comodines), Quiz Relámpago y Flashcards 3D.",
+        cta_airplane: "✈️ Jugar Avioncito", cta_millionaire: "💰 Millonario en Vivo", cta_builder: "+ Crear juego (30 s)",
+        repo_sub: "Filtra por asignatura y lanza cualquier mazo en ✈️ Avioncito, 💰 Millonario o despliega los demás modos.",
+        active_deck_lbl: "Mazo activo", back_hub: "← Volver al Hub",
+        mode_airplane: "Avioncito", mode_millionaire: "Millonario", mode_quiz: "Quiz Relámpago",
+        mode_cards: "Flashcards 3D", mode_match: "Emparejar", mode_groups: "Grupos",
+        tools_lbl: "Herramientas de aula:", mode_wheel: "Ruleta de sorteo", mode_cloze: "Cloze / Caza el error",
+        more_modes: "Más modos (6)", items_modes: "ítems · 8 modos", mastery: "dominio",
+        q_lbl: "Pregunta", pause: "Pausar", resume: "Reanudar", restart: "Reiniciar",
+        spd_slow: "Suave", spd_norm: "Normal", spd_fast: "Turbo",
+        up_btn: "▲ Subir", down_btn: "▼ Bajar",
+        plane_hint: "Teclas ↑/↓ o W/S · Mouse · Arrastra con el dedo · Espacio = pausar",
+        plane_loop: "Se escapó la correcta — ¡otra pasada!",
+        plane_win: "¡Misión aérea completada!", plane_over: "¡Fin del vuelo!",
+        mill_safe: "Seguro", mill_bank: "Acumulado", mill_walk: "🚶 Plantarse", mill_walk_confirm: "¿Confirmar retiro?",
+        mill_timer_on: "⏱ Timer ON", mill_timer_off: "⏱ Libre",
+        mill_5050: "50:50", mill_aud: "👥 Público", mill_hint: "📞 Pista",
+        mill_aud_title: "👥 Votación del público en el estudio:",
+        mill_hint_title: "📞 Pista inferencial del experto:",
+        mill_ladder_title: "ESCALERA DE PREMIOS",
+        mill_final_word: "¿Última palabra...? Verificando...",
+        mill_next: "Siguiente pregunta →", mill_see_result: "Ver resultado final →",
+        mill_correct: "¡CORRECTO!", mill_wrong: "Incorrecto", mill_timeout: "¡Se acabó el tiempo!",
+        retry_missed: "🔁 Repasar falladas", play_again: "Jugar de nuevo", try_mill: "💰 Probar en Millonario", try_plane: "✈️ Volar en Avioncito",
+        why_toggle: "💡 Ver explicación inferencial"
+      },
+      en: {
+        brand_sub: "Study & Classroom Games",
+        nav_hub: "Hub", nav_play: "Play", nav_prog: "Progress", nav_build: "Builder",
+        hero_eyebrow: "AION EDU v0.3 · CLASSROOM ARCADE GAMES · 100% OFFLINE",
+        hero_h1: "Learn by playing.<br>Ace every exam.",
+        hero_desc: "Turn any classroom deck instantly into <strong>8 interactive experiences</strong>, led by <strong>✈️ Airplane</strong> (60 fps arcade), <strong>💰 Millionaire</strong> (with 3 lifelines), Blitz Quiz &amp; 3D Flashcards.",
+        cta_airplane: "✈️ Play Airplane", cta_millionaire: "💰 Live Millionaire", cta_builder: "+ Create deck (30 s)",
+        repo_sub: "Filter by subject and launch any deck in ✈️ Airplane, 💰 Millionaire, or expand extra study modes.",
+        active_deck_lbl: "Active deck", back_hub: "← Back to Hub",
+        mode_airplane: "Airplane", mode_millionaire: "Millionaire", mode_quiz: "Blitz Quiz",
+        mode_cards: "3D Flashcards", mode_match: "Match Up", mode_groups: "Group Sort",
+        tools_lbl: "Classroom tools:", mode_wheel: "Random Wheel", mode_cloze: "Cloze / Spot Error",
+        more_modes: "More modes (6)", items_modes: "items · 8 modes", mastery: "mastery",
+        q_lbl: "Question", pause: "Pause", resume: "Resume", restart: "Restart",
+        spd_slow: "Calm", spd_norm: "Normal", spd_fast: "Turbo",
+        up_btn: "▲ Climb", down_btn: "▼ Dive",
+        plane_hint: "Keys ↑/↓ or W/S · Mouse hover · Touch drag · Space = pause",
+        plane_loop: "Missed the right cloud — looping around!",
+        plane_win: "Flight mission complete!", plane_over: "Flight over!",
+        mill_safe: "Safe", mill_bank: "Banked", mill_walk: "🚶 Walk away", mill_walk_confirm: "Confirm walk away?",
+        mill_timer_on: "⏱ Timer ON", mill_timer_off: "⏱ Untimed",
+        mill_5050: "50:50", mill_aud: "👥 Audience", mill_hint: "📞 Hint",
+        mill_aud_title: "👥 Studio audience poll:",
+        mill_hint_title: "📞 Expert inferential clue:",
+        mill_ladder_title: "PRIZE LADDER",
+        mill_final_word: "Final answer...? Checking...",
+        mill_next: "Next question →", mill_see_result: "See final result →",
+        mill_correct: "CORRECT!", mill_wrong: "Incorrect", mill_timeout: "Time's up!",
+        retry_missed: "🔁 Retry missed", play_again: "Play again", try_mill: "💰 Try Millionaire", try_plane: "✈️ Fly Airplane",
+        why_toggle: "💡 View inferential explanation"
+      }
+    };
+    function tUi(key) {
+      const lang = (state && state.lang === "en") ? "en" : "es";
+      return (UI_STR[lang] && UI_STR[lang][key]) || UI_STR.es[key] || key;
+    }
+    function applyUiLang() {
+      const lang = (state && state.lang === "en") ? "en" : "es";
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-pill button[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (k === "hero_eyebrow") {
+          const svg = el.querySelector("svg");
+          el.textContent = " " + tUi(k);
+          if (svg) el.prepend(svg);
+        } else {
+          el.textContent = tUi(k);
+        }
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = tUi(el.getAttribute("data-i18n-html"));
+      });
+    }
+    function fmtPrize(n) {
+      return "\x24" + Number(n || 0).toLocaleString("en-US");
+    }
 
     const WHEEL_PALETTE = ["#4f46e5", "#059669", "#d97706", "#0891b2", "#7c3aed", "#e11d48", "#2563eb", "#0d9488"];
 
@@ -2297,7 +3092,13 @@
       bad() { this.tone(220, 0.18, "sawtooth", 0.04, 0); this.tone(175, 0.22, "triangle", 0.05, 0.08); },
       tick() { this.tone(760, 0.03, "square", 0.025, 0); },
       flip() { this.tone(420, 0.06, "sine", 0.035, 0); },
-      win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.22, "triangle", 0.075, i * 0.07)); }
+      win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.22, "triangle", 0.075, i * 0.07)); },
+      planeOk() { this.tone(587.33, 0.10, "triangle", 0.065, 0); this.tone(880, 0.17, "triangle", 0.075, 0.06); },
+      planeHit() { this.tone(160, 0.22, "sawtooth", 0.055, 0); this.tone(110, 0.25, "triangle", 0.06, 0.09); },
+      millLock() { this.tone(293.66, 0.26, "sine", 0.055, 0); this.tone(369.99, 0.28, "triangle", 0.045, 0.09); this.tone(440, 0.34, "sine", 0.05, 0.20); },
+      millWin() { [440, 554.37, 659.25, 880].forEach((f, i) => this.tone(f, 0.25, "triangle", 0.07, i * 0.065)); },
+      millLose() { [277.18, 246.94, 207.65, 164.81].forEach((f, i) => this.tone(f, 0.24, "sawtooth", 0.04, i * 0.09)); },
+      millLifeline() { this.tone(660, 0.08, "sine", 0.05, 0); this.tone(990, 0.15, "triangle", 0.055, 0.07); }
     };
 
     /* Subtle lightweight confetti (inspired by canvas-confetti, zero CDN) */
@@ -2418,6 +3219,7 @@
         adapter: "LocalStorageAdapter",
         theme: "nordic-light",
         lastDarkTheme: "obsidian-ceniza",
+        lang: "es",
         sound: true,
         profile: { alias: "Invitado", course_code: "GENERAL" },
         xp: 0,
@@ -2509,13 +3311,27 @@
     let activeView = "hub";
     let activeFilter = "Todas";
     let activeDeckId = DEFAULT_DECKS[0].id;
-    let activeMode = "kahoot_quiz";
+    let activeMode = "airplane";
     let resetArmed = false;
 
-    // Active game timers to clear on mode switch
+    // Active game timers / RAF / listeners to clear cleanly on mode switch
     let activeIntervalId = null;
+    let activeRafId = null;
+    let activeTimeouts = [];
+    let activeCleanupFn = null;
+    function scheduleGameTimeout(fn, ms) {
+      const id = setTimeout(() => {
+        activeTimeouts = activeTimeouts.filter(t => t !== id);
+        fn();
+      }, ms);
+      activeTimeouts.push(id);
+      return id;
+    }
     function clearGameTimers() {
       if (activeIntervalId) { clearInterval(activeIntervalId); activeIntervalId = null; }
+      if (activeRafId) { cancelAnimationFrame(activeRafId); activeRafId = null; }
+      if (activeTimeouts.length) { activeTimeouts.forEach(t => clearTimeout(t)); activeTimeouts = []; }
+      if (activeCleanupFn) { try { activeCleanupFn(); } catch (_) {} activeCleanupFn = null; }
     }
 
     function getAllDecks() {
@@ -2559,7 +3375,7 @@
       document.getElementById("hero-acc").textContent = total ? Math.round((correct / total) * 100) + "%" : "—";
       document.getElementById("hero-attempts").textContent = total + (total === 1 ? " respuesta" : " respuestas") + " · " + state.sessionsCompleted + " partidas";
       document.getElementById("hero-decks").textContent = decks.length;
-      document.getElementById("hero-items").textContent = totalItems + " ítems · 6 motores";
+      document.getElementById("hero-items").textContent = totalItems + " " + tUi("items_modes");
       document.getElementById("hero-fsrs-done").textContent = Object.keys(state.mastery).length;
     }
 
@@ -2633,8 +3449,9 @@
         const color = d.color || SUBJECT_COLORS[d.subject] || "#4f46e5";
         const pct = deckMasteryPct(d);
         const isCustom = !!d._custom;
-        const modeBtns = Object.keys(MODE_META).map(m =>
-          '<button class="mini-mode-btn" type="button" data-launch-deck="' + escHtml(d.id) + '" data-launch-mode="' + m + '" title="Abrir en ' + escHtml(MODE_META[m].label) + '">' + escHtml(MODE_META[m].short) + '</button>'
+        const extraModes = ["kahoot_quiz", "flashcards_3d", "match_up", "group_sort", "random_wheel", "cloze_error"];
+        const modeBtns = extraModes.map(m =>
+          '<button class="mini-mode-btn" type="button" data-launch-deck="' + escHtml(d.id) + '" data-launch-mode="' + m + '" title="' + escHtml(MODE_META[m].label) + '">' + escHtml(MODE_META[m].short) + '</button>'
         ).join("");
         return (
           '<article class="deck-card">' +
@@ -2645,13 +3462,19 @@
                 '<span class="level-tag">' + escHtml(isCustom ? "Mazo docente" : (d.level || "IB / IBS")) + '</span>' +
               '</div>' +
               '<h3>' + escHtml(d.title) + '</h3>' +
-              '<p>' + escHtml(d.description || "Mazo polimórfico listo para jugar en los 6 motores interactivos.") + '</p>' +
+              '<p>' + escHtml(d.description || "Mazo polimórfico listo para jugar en los 8 motores interactivos.") + '</p>' +
               '<div>' +
-                '<div class="mastery-row"><span>' + d.items.length + ' ítems · 6 modos</span><span class="tnum">' + pct + '% dominio</span></div>' +
+                '<div class="mastery-row"><span>' + d.items.length + ' ' + escHtml(tUi("items_modes")) + '</span><span class="tnum">' + pct + '% ' + escHtml(tUi("mastery")) + '</span></div>' +
                 '<div class="prog-track" style="margin-top:5px;"><div class="prog-fill" style="width:' + pct + '%;background:' + escHtml(color) + ';"></div></div>' +
               '</div>' +
-              '<button class="btn btn-primary btn-sm" style="width:100%;margin-top:2px;" type="button" data-launch-deck="' + escHtml(d.id) + '" data-launch-mode="kahoot_quiz">Jugar mazo →</button>' +
-              '<div class="mini-modes">' + modeBtns + '</div>' +
+              '<div class="deck-arcade-row">' +
+                '<button class="btn btn-sky btn-sm" type="button" data-launch-deck="' + escHtml(d.id) + '" data-launch-mode="airplane">✈️ ' + escHtml(tUi("mode_airplane")) + '</button>' +
+                '<button class="btn btn-gold btn-sm" type="button" data-launch-deck="' + escHtml(d.id) + '" data-launch-mode="millionaire">💰 ' + escHtml(tUi("mode_millionaire")) + '</button>' +
+              '</div>' +
+              '<details class="deck-more">' +
+                '<summary><span>' + escHtml(tUi("more_modes")) + '</span><span class="chev">▾</span></summary>' +
+                '<div class="mini-modes">' + modeBtns + '</div>' +
+              '</details>' +
             '</div>' +
           '</article>'
         );
@@ -2674,20 +3497,24 @@
         '<option value="' + escHtml(d.id) + '"' + (d.id === activeDeckId ? " selected" : "") + '>' + escHtml(d.subject + " — " + d.title + " (" + d.items.length + ")") + '</option>'
       ).join("");
 
-      document.querySelectorAll("#mode-tabs .mode-tab").forEach(btn => {
+      document.querySelectorAll("#mode-tabs .mode-tab, .mode-tools-bar .mode-tool-pill").forEach(btn => {
         const isAct = btn.dataset.mode === activeMode;
         btn.classList.toggle("active", isAct);
-        btn.setAttribute("aria-selected", String(isAct));
+        if (btn.getAttribute("role") === "tab") btn.setAttribute("aria-selected", String(isAct));
       });
 
       const deck = getDeckById(activeDeckId);
       const stage = document.getElementById("mode-stage");
-      if (activeMode === "kahoot_quiz") startKahootMode(deck, stage);
+      setModeKeyHandler(null);
+      if (activeMode === "airplane") startAirplaneMode(deck, stage);
+      else if (activeMode === "millionaire") startMillionaireMode(deck, stage);
+      else if (activeMode === "kahoot_quiz") startKahootMode(deck, stage);
       else if (activeMode === "flashcards_3d") startFlashcardsMode(deck, stage);
       else if (activeMode === "match_up") startMatchMode(deck, stage);
       else if (activeMode === "random_wheel") startWheelMode(deck, stage);
       else if (activeMode === "group_sort") startGroupSortMode(deck, stage);
       else if (activeMode === "cloze_error") startClozeMode(deck, stage);
+      else startAirplaneMode(deck, stage);
     }
 
     /* -----------------------------------------------------------------------
@@ -2710,6 +3537,9 @@
           prompt: it.prompt,
           options: opts,
           answer: it.answer,
+          hint: it.hint || "",
+          bucket: it.bucket || "",
+          term: it.term || "",
           explanation: it.explanation || ("Respuesta correcta: " + it.answer),
           tag: it.tag || deck.subject,
           timeLimit: it.time_limit_sec || 25
@@ -2722,6 +3552,1272 @@
       if (keyHandlerRef) window.removeEventListener("keydown", keyHandlerRef);
       keyHandlerRef = fn;
       if (fn) window.addEventListener("keydown", fn);
+    }
+
+    /* -----------------------------------------------------------------------
+       MOTOR ESTRELLA 1: ✈️ AVIONCITO (WORDWALL AIRPLANE · 60FPS CANVAS)
+       ----------------------------------------------------------------------- */
+    function startAirplaneMode(deck, stage, retryIds) {
+      clearGameTimers();
+      setModeKeyHandler(null);
+      const questions = shuffleCopy(buildQuizQuestions(deck, retryIds));
+      if (!questions.length) {
+        stage.innerHTML = '<div class="panel" style="text-align:center;">Este mazo no tiene preguntas todavía.</div>';
+        return;
+      }
+
+      let qIdx = 0;
+      let lives = 3;
+      let score = 0;
+      let combo = 0;
+      let bestCombo = 0;
+      let correctCount = 0;
+      let totalHits = 0;
+      let xpEarned = 0;
+      let speedMode = "norm";
+      const speedMult = { slow: 0.72, norm: 1.0, fast: 1.38 };
+      let paused = false;
+      let gameEnded = false;
+      let transitioning = false;
+      const missedMap = new Map();
+
+      stage.innerHTML =
+        '<div class="plane-shell">' +
+          '<div class="hud-bar">' +
+            '<div class="hud-group">' +
+              '<span class="hud-pill tnum" id="pl-prog">' + escHtml(tUi("q_lbl")) + ' 1 / ' + questions.length + '</span>' +
+              '<span class="hud-pill tnum" id="pl-combo" style="color:var(--warning);">🔥 ×1</span>' +
+              '<span class="hud-pill tnum" id="pl-score" style="color:var(--accent);">★ 0 pts</span>' +
+            '</div>' +
+            '<div class="hud-group">' +
+              '<div class="speed-seg" id="pl-speed" role="group" aria-label="Velocidad">' +
+                '<button type="button" data-spd="slow">' + escHtml(tUi("spd_slow")) + '</button>' +
+                '<button type="button" class="active" data-spd="norm">' + escHtml(tUi("spd_norm")) + '</button>' +
+                '<button type="button" data-spd="fast">' + escHtml(tUi("spd_fast")) + '</button>' +
+              '</div>' +
+              '<button class="btn btn-secondary btn-sm" id="pl-pause" type="button">⏸ ' + escHtml(tUi("pause")) + '</button>' +
+              '<button class="btn btn-secondary btn-sm" id="pl-restart" type="button">↻ ' + escHtml(tUi("restart")) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="plane-prompt-banner">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="plane-prompt-meta" id="pl-meta">✈️ ' + escHtml(deck.subject) + ' · ' + escHtml(questions[0].tag) + '</div>' +
+              '<div class="plane-prompt-text" id="pl-prompt">' + escHtml(questions[0].prompt) + '</div>' +
+            '</div>' +
+            '<div class="plane-lives" id="pl-lives" aria-label="Vidas">❤️❤️❤️</div>' +
+          '</div>' +
+          '<div class="plane-canvas-wrap" id="pl-wrap">' +
+            '<canvas id="pl-canvas" aria-label="Juego Avioncito AION Edu"></canvas>' +
+            '<div class="plane-overlay" id="pl-overlay">' +
+              '<div style="font-size:38px;">⏸</div>' +
+              '<div style="font-size:20px;font-weight:900;" id="pl-ov-title">' + escHtml(tUi("pause")) + '</div>' +
+              '<button class="btn btn-sky btn-lg" id="pl-resume" type="button">▶ ' + escHtml(tUi("resume")) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="plane-touch-bar">' +
+            '<div class="plane-pad-btns">' +
+              '<button class="plane-pad-btn" id="pl-btn-up" type="button">' + escHtml(tUi("up_btn")) + '</button>' +
+              '<button class="plane-pad-btn" id="pl-btn-down" type="button">' + escHtml(tUi("down_btn")) + '</button>' +
+            '</div>' +
+            '<span class="plane-ctrl-hint">' + escHtml(tUi("plane_hint")) + '</span>' +
+          '</div>' +
+        '</div>';
+
+      const wrap = document.getElementById("pl-wrap");
+      const canvas = document.getElementById("pl-canvas");
+      const ctx = canvas.getContext("2d");
+      const overlay = document.getElementById("pl-overlay");
+      let cw = 900, ch = 440, dpr = 1;
+
+      function resizeCanvas() {
+        const rect = wrap.getBoundingClientRect();
+        cw = Math.max(300, Math.round(rect.width || 900));
+        ch = Math.max(280, Math.round(rect.height || 440));
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+
+      // Background parallax layers
+      const bgClouds = Array.from({ length: 7 }, (_, i) => ({
+        x: (cw / 6) * i + Math.random() * 80,
+        y: 34 + (i % 4) * (ch * 0.19) + Math.random() * 24,
+        r: 22 + (i % 3) * 14,
+        spd: 14 + (i % 3) * 8,
+        alpha: 0.24 + (i % 3) * 0.08
+      }));
+      let mtnOffset1 = 0, mtnOffset2 = 0, sunAngle = 0, propAngle = 0;
+
+      // Plane physics
+      const plane = {
+        x: Math.max(76, Math.min(138, cw * 0.14)),
+        y: ch * 0.48,
+        vy: 0,
+        targetY: null,
+        invuln: 0,
+        shake: 0,
+        bob: 0
+      };
+      const keys = { up: false, down: false };
+      let answerClouds = [];
+      let particles = [];
+      let smokes = [];
+      let popups = [];
+      let bannerMsg = null;
+
+      function wrapCloudText(text, maxW, fontPx) {
+        ctx.font = "800 " + fontPx + "px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        const words = String(text || "").split(/\s+/).filter(Boolean);
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const test = cur ? cur + " " + w : w;
+          if (ctx.measureText(test).width <= maxW) {
+            cur = test;
+          } else {
+            if (cur) lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+        if (lines.length > 3) {
+          const clipped = lines.slice(0, 3);
+          while (clipped[2].length > 4 && ctx.measureText(clipped[2] + "…").width > maxW) {
+            clipped[2] = clipped[2].slice(0, -1);
+          }
+          clipped[2] += "…";
+          return clipped;
+        }
+        return lines;
+      }
+
+      function spawnWave(q, firstWave) {
+        const opts = shuffleCopy(q.options.slice(0, 4));
+        const n = opts.length;
+        const padTop = 44;
+        const padBot = 56;
+        const usableH = Math.max(180, ch - padTop - padBot);
+        const laneH = usableH / n;
+        const narrow = cw < 540;
+        const cloudW = narrow ? Math.min(188, Math.max(146, cw * 0.48)) : Math.min(272, Math.max(204, cw * 0.27));
+        const letters = ["A", "B", "C", "D"];
+        const laneOrder = shuffleCopy(opts.map((_, i) => i));
+        const staggerX = narrow ? 168 : Math.min(205, Math.max(138, cw * 0.175));
+        const baseStart = firstWave ? (narrow ? cw * 0.94 : cw * 0.65) : (cw + cloudW * 0.56);
+
+        answerClouds = opts.map((optText, i) => {
+          const lane = laneOrder[i];
+          const cy = padTop + laneH * (lane + 0.5);
+          const len = optText.length;
+          let fontPx = narrow ? 11.2 : 13.4;
+          if (len > 48) fontPx = narrow ? 9.6 : 10.8;
+          else if (len > 30) fontPx = narrow ? 10.4 : 11.9;
+          const lines = wrapCloudText(optText, cloudW - 34, fontPx);
+          const lineH = fontPx * 1.24;
+          const cloudH = Math.max(narrow ? 56 : 64, Math.min(laneH - 12, lines.length * lineH + 26));
+          return {
+            text: optText,
+            letter: letters[i] || "",
+            isCorrect: optText === q.answer,
+            x: baseStart + i * staggerX,
+            y: cy,
+            baseY: cy,
+            phase: i * 1.4,
+            w: cloudW,
+            h: cloudH,
+            lines: lines,
+            fontPx: fontPx,
+            lineH: lineH,
+            hitWrong: false,
+            hitCorrect: false,
+            alpha: 1
+          };
+        });
+      }
+
+      function syncHud() {
+        const q = questions[Math.min(qIdx, questions.length - 1)];
+        const mult = Math.min(4, 1 + Math.floor(combo / 2));
+        document.getElementById("pl-prog").textContent = tUi("q_lbl") + " " + Math.min(qIdx + 1, questions.length) + " / " + questions.length;
+        document.getElementById("pl-combo").textContent = "🔥 ×" + mult + (combo > 0 ? " (" + combo + ")" : "");
+        document.getElementById("pl-score").textContent = "★ " + score.toLocaleString("es-CO") + " pts";
+        document.getElementById("pl-lives").textContent = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, 3 - lives));
+        document.getElementById("pl-meta").textContent = "✈️ " + deck.subject + " · " + q.tag;
+        document.getElementById("pl-prompt").textContent = q.prompt;
+      }
+
+      function burstParticles(x, y, colors, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const spd = 70 + Math.random() * 190;
+          particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8,
+            r: 3 + Math.random() * 4.5,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function drawSky() {
+        const g = ctx.createLinearGradient(0, 0, 0, ch);
+        if (combo >= 4) {
+          g.addColorStop(0, "#0284c7");
+          g.addColorStop(0.55, "#7dd3fc");
+          g.addColorStop(0.86, "#fde68a");
+          g.addColorStop(1, "#fed7aa");
+        } else if (combo >= 2) {
+          g.addColorStop(0, "#0ea5e9");
+          g.addColorStop(0.62, "#7dd3fc");
+          g.addColorStop(1, "#e0f2fe");
+        } else {
+          g.addColorStop(0, "#2563eb");
+          g.addColorStop(0.35, "#38bdf8");
+          g.addColorStop(0.8, "#bae6fd");
+          g.addColorStop(1, "#e0f2fe");
+        }
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Glowing rotating sun
+        const sx = cw - 78, sy = 64;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(sunAngle);
+        ctx.fillStyle = "rgba(254, 240, 138, 0.20)";
+        for (let i = 0; i < 8; i++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.beginPath();
+          ctx.moveTo(-6, -34);
+          ctx.lineTo(6, -34);
+          ctx.lineTo(2, -62);
+          ctx.lineTo(-2, -62);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+        const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 48);
+        sg.addColorStop(0, "#fef9c3");
+        sg.addColorStop(0.45, "#fde047");
+        sg.addColorStop(1, "rgba(253, 224, 71, 0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 48, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Decorative background wispy clouds
+        for (const bc of bgClouds) {
+          ctx.fillStyle = "rgba(255, 255, 255, " + bc.alpha.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(bc.x, bc.y, bc.r, 0, Math.PI * 2);
+          ctx.arc(bc.x + bc.r * 0.85, bc.y + 4, bc.r * 0.78, 0, Math.PI * 2);
+          ctx.arc(bc.x - bc.r * 0.8, bc.y + 6, bc.r * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Distant parallax mountains & rolling hills
+        ctx.fillStyle = "rgba(30, 64, 138, 0.16)";
+        ctx.beginPath();
+        ctx.moveTo(0, ch);
+        const span1 = 220;
+        for (let x = -span1; x <= cw + span1; x += span1) {
+          const px = x - (mtnOffset1 % span1);
+          ctx.lineTo(px + span1 * 0.5, ch - 54);
+          ctx.lineTo(px + span1, ch - 18);
+        }
+        ctx.lineTo(cw, ch);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(16, 185, 129, 0.24)";
+        ctx.beginPath();
+        ctx.moveTo(0, ch);
+        const span2 = 160;
+        for (let x = -span2; x <= cw + span2; x += span2) {
+          const px = x - (mtnOffset2 % span2);
+          ctx.quadraticCurveTo(px + span2 * 0.5, ch - 34, px + span2, ch - 12);
+        }
+        ctx.lineTo(cw, ch);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawRoundedRectPath(x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawAnswerCloud(c) {
+        ctx.save();
+        ctx.globalAlpha = c.alpha;
+        const left = c.x - c.w / 2;
+        const top = c.y - c.h / 2;
+        const rad = c.h * 0.44;
+
+        // Soft drop shadow
+        ctx.shadowColor = c.hitCorrect ? "rgba(16, 185, 129, 0.55)" : (c.hitWrong ? "rgba(15, 23, 42, 0.3)" : "rgba(12, 74, 110, 0.24)");
+        ctx.shadowBlur = c.hitCorrect ? 20 : 12;
+        ctx.shadowOffsetY = 5;
+
+        const fillMain = c.hitCorrect ? "#d1fae5" : (c.hitWrong ? "#64748b" : "#ffffff");
+        const strokeMain = c.hitCorrect ? "#059669" : (c.hitWrong ? "#334155" : "#0369a1");
+
+        // Fluffy top cloud puffs
+        ctx.fillStyle = fillMain;
+        ctx.beginPath();
+        ctx.arc(left + c.w * 0.22, top + 6, Math.min(22, c.h * 0.31), Math.PI, 0);
+        ctx.arc(left + c.w * 0.48, top + 2, Math.min(28, c.h * 0.37), Math.PI, 0);
+        ctx.arc(left + c.w * 0.76, top + 7, Math.min(20, c.h * 0.28), Math.PI, 0);
+        ctx.fill();
+
+        // Main legible cloud body capsule
+        drawRoundedRectPath(left, top, c.w, c.h, rad);
+        ctx.fillStyle = fillMain;
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = c.hitCorrect ? 3 : 2.2;
+        ctx.strokeStyle = strokeMain;
+        ctx.stroke();
+
+        // Glossy inner highlight arc
+        if (!c.hitWrong) {
+          drawRoundedRectPath(left + 5, top + 4, c.w - 10, c.h * 0.36, rad * 0.6);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.fill();
+        }
+
+        // Corner letter badge (A/B/C/D)
+        const bx = left + 13, by = top + 4;
+        ctx.fillStyle = c.hitCorrect ? "#059669" : (c.hitWrong ? "#be123c" : "#0284c7");
+        ctx.beginPath();
+        ctx.arc(bx, by, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 10px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(c.hitWrong ? "✗" : (c.hitCorrect ? "✓" : c.letter), bx, by + 0.5);
+
+        // Wrapped answer text
+        ctx.fillStyle = c.hitWrong ? "#e2e8f0" : (c.hitCorrect ? "#064e3b" : "#0f172a");
+        ctx.font = "800 " + c.fontPx + "px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const totalTextH = c.lines.length * c.lineH;
+        let ty = c.y - totalTextH / 2 + c.lineH / 2;
+        for (const ln of c.lines) {
+          ctx.fillText(ln, c.x, ty);
+          ty += c.lineH;
+        }
+        ctx.restore();
+      }
+
+      function drawPlane() {
+        ctx.save();
+        const blink = plane.invuln > 0 && Math.floor(plane.invuln * 18) % 2 === 0;
+        if (blink) ctx.globalAlpha = 0.42;
+
+        const pitch = Math.max(-0.34, Math.min(0.34, plane.vy / 560));
+        const py = plane.y + Math.sin(plane.bob) * 2.4;
+        ctx.translate(plane.x, py);
+        ctx.rotate(pitch);
+
+        const sc = cw < 520 ? 0.78 : 0.96;
+        ctx.scale(sc, sc);
+
+        // Soft sky shadow
+        ctx.fillStyle = "rgba(12, 74, 110, 0.18)";
+        ctx.beginPath();
+        ctx.ellipse(0, 26, 30, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tail rudder fin
+        ctx.fillStyle = "#b91c1c";
+        ctx.beginPath();
+        ctx.moveTo(-34, -2);
+        ctx.lineTo(-42, -20);
+        ctx.lineTo(-27, -20);
+        ctx.lineTo(-21, -2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(-36, -13, 12, 3.5);
+
+        // Top cream biplane wing
+        drawRoundedRectPath(-16, -24, 34, 8, 4);
+        ctx.fillStyle = "#fef3c7";
+        ctx.fill();
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Wing struts
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-7, -16); ctx.lineTo(-7, 2);
+        ctx.moveTo(9, -16); ctx.lineTo(9, 2);
+        ctx.stroke();
+
+        // Pilot glass canopy
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(-4, -8, 8.5, Math.PI, 0);
+        ctx.fill();
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        // Pilot scarf fluttering
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(-11, -7);
+        ctx.quadraticCurveTo(-19, -11 + Math.sin(propAngle * 0.5) * 3, -24, -6);
+        ctx.stroke();
+
+        // Red fuselage body
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.moveTo(-36, -4);
+        ctx.quadraticCurveTo(0, -12, 31, -8);
+        ctx.quadraticCurveTo(38, 0, 31, 9);
+        ctx.quadraticCurveTo(-4, 12, -36, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#7f1d1d";
+        ctx.lineWidth = 1.7;
+        ctx.stroke();
+
+        // Gold racing stripe
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(-27, -1.5, 52, 4.5);
+
+        // Nose cowling
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.ellipse(31, 0.5, 5, 8.2, 0, -Math.PI / 2, Math.PI / 2);
+        ctx.fill();
+
+        // Lower wing
+        drawRoundedRectPath(-10, 2, 26, 7, 3.5);
+        ctx.fillStyle = "#fef3c7";
+        ctx.fill();
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Landing gear wheel
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(8, 9); ctx.lineTo(13, 18);
+        ctx.stroke();
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(13, 19, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.arc(13, 19, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Spinning propeller blur
+        const pH = 11 + Math.abs(Math.sin(propAngle)) * 11;
+        ctx.fillStyle = "rgba(241, 245, 249, 0.85)";
+        ctx.beginPath();
+        ctx.ellipse(38, 0.5, 2.5, pH, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(36.5, 0.5, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function renderSummary(won) {
+        gameEnded = true;
+        clearGameTimers();
+        setModeKeyHandler(null);
+        const acc = totalHits ? Math.round((correctCount / totalHits) * 100) : 0;
+        const bonus = won ? 50 : 15;
+        TelemetryAdapter.recordSessionComplete(bonus);
+        xpEarned += bonus;
+        if (won) { Sound.win(); launchConfetti(); }
+
+        const missedList = Array.from(missedMap.values());
+        const missedHtml = missedList.length
+          ? '<div class="missed-review">' +
+              '<div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px;">🔎 Revisión inferencial (' + missedList.length + '):</div>' +
+              missedList.map(m =>
+                '<details class="missed-item">' +
+                  '<summary><span>' + escHtml(m.prompt) + '</span><span style="color:var(--accent);font-size:11.5px;white-space:nowrap;">' + escHtml(tUi("why_toggle")) + ' ▾</span></summary>' +
+                  '<div class="missed-body">' +
+                    '<div><strong style="color:var(--success);">✓ ' + escHtml(m.answer) + '</strong></div>' +
+                    '<div style="margin-top:4px;">' + escHtml(m.explanation) + '</div>' +
+                  '</div>' +
+                '</details>'
+              ).join("") +
+            '</div>'
+          : '<p style="color:var(--success);font-weight:800;margin-top:12px;">✨ ¡Vuelo impecable sin ningún choque!</p>';
+
+        stage.innerHTML =
+          '<div class="podium-card" style="text-align:center;padding:24px 12px;">' +
+            '<div style="font-size:52px;line-height:1;">' + (won ? "🏆✈️" : "🛩️💨") + '</div>' +
+            '<h2 style="margin-top:10px;font-size:26px;">' + escHtml(won ? tUi("plane_win") : tUi("plane_over")) + '</h2>' +
+            '<p style="color:var(--text-muted);font-size:13.5px;margin-top:4px;">' + escHtml(deck.title) + ' · Bono +' + bonus + ' XP</p>' +
+            '<div class="podium-stats" style="margin-top:18px;">' +
+              '<div class="kpi-card"><div class="val tnum" style="color:var(--accent);">' + score.toLocaleString("es-CO") + '</div><div class="note">Puntos</div></div>' +
+              '<div class="kpi-card"><div class="val tnum" style="color:var(--success);">' + correctCount + '/' + questions.length + ' (' + acc + '%)</div><div class="note">Nubes acertadas</div></div>' +
+              '<div class="kpi-card"><div class="val tnum" style="color:var(--warning);">🔥 ' + bestCombo + ' · +' + xpEarned + ' XP</div><div class="note">Mejor racha / XP</div></div>' +
+            '</div>' +
+            missedHtml +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;">' +
+              (missedList.length ? '<button class="btn btn-primary" id="pl-retry-missed" type="button">' + escHtml(tUi("retry_missed")) + ' (' + missedList.length + ')</button>' : '') +
+              '<button class="btn btn-sky" id="pl-again" type="button">✈️ ' + escHtml(tUi("play_again")) + '</button>' +
+              '<button class="btn btn-gold" id="pl-to-mill" type="button">' + escHtml(tUi("try_mill")) + '</button>' +
+            '</div>' +
+          '</div>';
+
+        const rBtn = document.getElementById("pl-retry-missed");
+        if (rBtn) rBtn.addEventListener("click", () => startAirplaneMode(deck, stage, missedList.map(m => m.id)));
+        document.getElementById("pl-again").addEventListener("click", () => startAirplaneMode(deck, stage));
+        document.getElementById("pl-to-mill").addEventListener("click", () => { activeMode = "millionaire"; renderPlayStudio(); });
+      }
+
+      function togglePause(force) {
+        if (gameEnded) return;
+        paused = (typeof force === "boolean") ? force : !paused;
+        overlay.classList.toggle("show", paused);
+        document.getElementById("pl-pause").textContent = paused ? ("▶ " + tUi("resume")) : ("⏸ " + tUi("pause"));
+      }
+
+      // Bind controls
+      document.querySelectorAll("#pl-speed button").forEach(b => {
+        b.addEventListener("click", () => {
+          speedMode = b.dataset.spd;
+          document.querySelectorAll("#pl-speed button").forEach(x => x.classList.toggle("active", x === b));
+        });
+      });
+      document.getElementById("pl-pause").addEventListener("click", () => togglePause());
+      document.getElementById("pl-resume").addEventListener("click", () => togglePause(false));
+      document.getElementById("pl-restart").addEventListener("click", () => startAirplaneMode(deck, stage));
+
+      const btnUp = document.getElementById("pl-btn-up");
+      const btnDn = document.getElementById("pl-btn-down");
+      function bindHold(el, prop) {
+        const on = (e) => { e.preventDefault(); keys[prop] = true; plane.targetY = null; el.classList.add("pressed"); };
+        const off = () => { keys[prop] = false; el.classList.remove("pressed"); };
+        el.addEventListener("pointerdown", on);
+        el.addEventListener("pointerup", off);
+        el.addEventListener("pointerleave", off);
+        el.addEventListener("pointercancel", off);
+      }
+      bindHold(btnUp, "up");
+      bindHold(btnDn, "down");
+
+      function updatePointerY(clientY) {
+        if (paused || gameEnded) return;
+        const rect = canvas.getBoundingClientRect();
+        plane.targetY = Math.max(30, Math.min(ch - 32, clientY - rect.top));
+      }
+      canvas.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "mouse" || e.buttons > 0) updatePointerY(e.clientY);
+      });
+      canvas.addEventListener("pointerdown", (e) => { updatePointerY(e.clientY); });
+
+      const onKeyDown = (e) => {
+        if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { e.preventDefault(); keys.up = true; plane.targetY = null; }
+        else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { e.preventDefault(); keys.down = true; plane.targetY = null; }
+        else if (e.key === " " || e.key === "p" || e.key === "P") { e.preventDefault(); togglePause(); }
+      };
+      const onKeyUp = (e) => {
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.up = false;
+        else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.down = false;
+      };
+      const onResize = () => {
+        resizeCanvas();
+        plane.x = Math.max(66, Math.min(138, cw * 0.14));
+        plane.y = Math.max(32, Math.min(ch - 34, plane.y));
+      };
+      setModeKeyHandler(onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+      window.addEventListener("resize", onResize);
+      activeCleanupFn = () => {
+        window.removeEventListener("keyup", onKeyUp);
+        window.removeEventListener("resize", onResize);
+      };
+
+      spawnWave(questions[0], true);
+      syncHud();
+
+      let lastTs = performance.now();
+      let smokeAcc = 0;
+
+      function tick(now) {
+        if (gameEnded) return;
+        activeRafId = requestAnimationFrame(tick);
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+
+        if (!paused) {
+          const ramp = 1 + Math.min(0.55, qIdx * 0.06);
+          const worldSpeed = (cw < 540 ? 92 : 122) * speedMult[speedMode] * ramp;
+          sunAngle += dt * 0.14;
+          propAngle += dt * 42;
+          plane.bob += dt * 4.5;
+          mtnOffset1 += dt * worldSpeed * 0.16;
+          mtnOffset2 += dt * worldSpeed * 0.34;
+          if (plane.invuln > 0) plane.invuln = Math.max(0, plane.invuln - dt);
+          if (plane.shake > 0) plane.shake = Math.max(0, plane.shake - dt * 24);
+
+          for (const bc of bgClouds) {
+            bc.x -= bc.spd * dt * speedMult[speedMode];
+            if (bc.x < -bc.r * 2.2) {
+              bc.x = cw + bc.r * 2.2;
+              bc.y = 32 + Math.random() * (ch * 0.72);
+            }
+          }
+
+          // Plane vertical control
+          const maxVy = 360;
+          if (keys.up && !keys.down) {
+            plane.vy += (-maxVy - plane.vy) * Math.min(1, dt * 13);
+          } else if (keys.down && !keys.up) {
+            plane.vy += (maxVy - plane.vy) * Math.min(1, dt * 13);
+          } else if (plane.targetY !== null) {
+            const diff = plane.targetY - plane.y;
+            plane.vy = Math.max(-440, Math.min(440, diff * 9.5));
+          } else {
+            plane.vy *= Math.pow(0.015, dt);
+          }
+          plane.y = Math.max(30, Math.min(ch - 32, plane.y + plane.vy * dt));
+
+          // Exhaust smoke / golden combo sparkles
+          smokeAcc += dt;
+          if (smokeAcc >= 0.055) {
+            smokeAcc = 0;
+            smokes.push({
+              x: plane.x - (cw < 520 ? 30 : 38),
+              y: plane.y + (Math.random() - 0.5) * 5,
+              r: 3.5 + Math.random() * 2.5,
+              life: 0.55,
+              gold: combo >= 2 && Math.random() < 0.45
+            });
+          }
+          for (let i = smokes.length - 1; i >= 0; i--) {
+            const s = smokes[i];
+            s.x -= worldSpeed * 0.65 * dt;
+            s.r += dt * 7;
+            s.life -= dt;
+            if (s.life <= 0) smokes.splice(i, 1);
+          }
+
+          // Answer clouds update & AABB collision
+          const q = questions[qIdx];
+          const pRx = cw < 520 ? 22 : 28;
+          const pRy = cw < 520 ? 12 : 15;
+          let rightStillAhead = false;
+
+          for (const c of answerClouds) {
+            c.x -= worldSpeed * dt;
+            c.phase += dt * 2.1;
+            c.y = c.baseY + Math.sin(c.phase) * 4.5;
+            if (c.isCorrect && c.x + c.w / 2 > -10) rightStillAhead = true;
+
+            if (!transitioning && !c.hitWrong && !c.hitCorrect) {
+              const hitX = Math.abs(plane.x - c.x) < (c.w * 0.44 + pRx);
+              const hitY = Math.abs(plane.y - c.y) < (c.h * 0.42 + pRy);
+              if (hitX && hitY) {
+                totalHits += 1;
+                if (c.isCorrect) {
+                  c.hitCorrect = true;
+                  transitioning = true;
+                  combo += 1;
+                  if (combo > bestCombo) bestCombo = combo;
+                  correctCount += 1;
+                  const mult = Math.min(4, 1 + Math.floor((combo - 1) / 2));
+                  const pts = 100 * mult;
+                  score += pts;
+                  xpEarned += 15;
+                  Sound.planeOk();
+                  burstParticles(c.x, c.y, ["#fbbf24", "#10b981", "#38bdf8", "#fef08a"], 24);
+                  popups.push({ x: c.x, y: c.y - 10, text: "+" + pts + (mult > 1 ? " ×" + mult + "!" : "!"), color: "#059669", life: 0.95 });
+                  bannerMsg = { text: "✓ " + q.answer, color: "#059669", life: 0.85 };
+                  TelemetryAdapter.recordAttempt({
+                    deck_id: deck.id, deck_title: deck.title, subject: deck.subject,
+                    mode: "airplane", item_id: q.id, ok: true, points: pts, xp: 15, streak: combo
+                  });
+                  syncHud();
+                  scheduleGameTimeout(() => {
+                    if (gameEnded) return;
+                    qIdx += 1;
+                    transitioning = false;
+                    if (qIdx >= questions.length) {
+                      renderSummary(true);
+                    } else {
+                      spawnWave(questions[qIdx], false);
+                      syncHud();
+                    }
+                  }, 760);
+                } else if (plane.invuln <= 0) {
+                  c.hitWrong = true;
+                  c.alpha = 0.72;
+                  lives -= 1;
+                  combo = 0;
+                  plane.invuln = 1.05;
+                  plane.shake = 9;
+                  missedMap.set(q.id, q);
+                  Sound.planeHit();
+                  burstParticles(c.x, c.y, ["#f43f5e", "#94a3b8", "#334155"], 14);
+                  popups.push({ x: c.x, y: c.y - 10, text: "✗ -1 ❤️", color: "#be123c", life: 0.9 });
+                  TelemetryAdapter.recordAttempt({
+                    deck_id: deck.id, deck_title: deck.title, subject: deck.subject,
+                    mode: "airplane", item_id: q.id, ok: false, points: 0, xp: 2, streak: 0
+                  });
+                  xpEarned += 2;
+                  syncHud();
+                  if (lives <= 0) {
+                    transitioning = true;
+                    scheduleGameTimeout(() => { if (!gameEnded) renderSummary(false); }, 520);
+                  }
+                }
+              }
+            }
+          }
+
+          // Recycle wave smoothly if correct cloud drifted past left edge
+          if (!transitioning && !rightStillAhead && answerClouds.every(c => c.x + c.w / 2 < -15)) {
+            bannerMsg = { text: "↻ " + tUi("plane_loop"), color: "#0284c7", life: 1.5 };
+            spawnWave(q, false);
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 240 * dt;
+            p.life -= dt;
+            if (p.life <= 0) particles.splice(i, 1);
+          }
+          for (let i = popups.length - 1; i >= 0; i--) {
+            popups[i].y -= 42 * dt;
+            popups[i].life -= dt;
+            if (popups[i].life <= 0) popups.splice(i, 1);
+          }
+          if (bannerMsg) {
+            bannerMsg.life -= dt;
+            if (bannerMsg.life <= 0) bannerMsg = null;
+          }
+        }
+
+        // Draw frame
+        ctx.save();
+        if (plane.shake > 0.2) {
+          ctx.translate((Math.random() - 0.5) * plane.shake, (Math.random() - 0.5) * plane.shake);
+        }
+        drawSky();
+
+        // Exhaust smoke puffs
+        for (const s of smokes) {
+          ctx.fillStyle = s.gold
+            ? ("rgba(253, 224, 71, " + (s.life * 1.1).toFixed(2) + ")")
+            : ("rgba(255, 255, 255, " + (s.life * 0.95).toFixed(2) + ")");
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const c of answerClouds) drawAnswerCloud(c);
+        drawPlane();
+
+        // Burst particles
+        for (const p of particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Floating score popups
+        for (const pp of popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, pp.life * 1.5);
+          ctx.font = "900 18px system-ui, -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#ffffff";
+          ctx.strokeText(pp.text, pp.x, pp.y);
+          ctx.fillStyle = pp.color;
+          ctx.fillText(pp.text, pp.x, pp.y);
+          ctx.restore();
+        }
+
+        // Brief floating feedback pill inside top of sky
+        if (bannerMsg) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, bannerMsg.life * 1.8);
+          ctx.font = "800 13px system-ui, -apple-system, sans-serif";
+          const label = bannerMsg.text.length > 56 ? bannerMsg.text.slice(0, 55) + "…" : bannerMsg.text;
+          const tw = ctx.measureText(label).width + 28;
+          drawRoundedRectPath((cw - tw) / 2, 10, tw, 30, 15);
+          ctx.fillStyle = bannerMsg.color;
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(label, cw / 2, 25);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      activeRafId = requestAnimationFrame(tick);
+    }
+
+    /* -----------------------------------------------------------------------
+       MOTOR ESTRELLA 2: 💰 ¿QUIÉN QUIERE SER MILLONARIO? (CLASSROOM SHOW)
+       ----------------------------------------------------------------------- */
+    function buildMillionaireLadder(n) {
+      const presets = {
+        4:  { prizes: [1000, 15000, 150000, 1000000], safe: [1] },
+        5:  { prizes: [1000, 10000, 50000, 250000, 1000000], safe: [1, 3] },
+        6:  { prizes: [1000, 10000, 50000, 150000, 500000, 1000000], safe: [1, 3] },
+        7:  { prizes: [1000, 5000, 15000, 50000, 150000, 500000, 1000000], safe: [2, 4] },
+        8:  { prizes: [1000, 5000, 10000, 25000, 50000, 150000, 500000, 1000000], safe: [2, 5] },
+        9:  { prizes: [500, 1000, 5000, 15000, 50000, 100000, 250000, 500000, 1000000], safe: [2, 5] },
+        10: { prizes: [500, 1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000], safe: [2, 6] },
+        11: { prizes: [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000], safe: [2, 6] },
+        12: { prizes: [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 750000, 1000000], safe: [2, 6] }
+      };
+      const count = Math.max(1, Math.min(12, n));
+      if (presets[count]) return presets[count];
+      const base = [1000, 50000, 1000000];
+      return { prizes: base.slice(3 - count), safe: [] };
+    }
+
+    function buildSafeInferentialClue(q) {
+      let raw = (q.hint || "").trim();
+      if (!raw) {
+        const exp = String(q.explanation || "").trim();
+        const firstSent = exp.split(/(?<=[.!?])\s+/)[0] || "";
+        raw = firstSent || ("Piensa en el concepto clave de «" + q.tag + "»" + (q.bucket ? " dentro del grupo " + q.bucket : "") + ".");
+      }
+      // Redact verbatim exact answer if longer than 4 chars so the lifeline guides without crude spoiling
+      const ans = String(q.answer || "").trim();
+      if (ans.length >= 5) {
+        const re = new RegExp(ans.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        raw = raw.replace(re, "[concepto objetivo]");
+      }
+      const prefix = q.bucket ? ("Área clave: " + q.bucket + " · ") : (q.tag ? ("Tema: " + q.tag + " · ") : "");
+      return prefix + raw;
+    }
+
+    function startMillionaireMode(deck, stage) {
+      clearGameTimers();
+      setModeKeyHandler(null);
+      const rawQs = buildQuizQuestions(deck);
+      if (!rawQs.length) {
+        stage.innerHTML = '<div class="panel" style="text-align:center;">Este mazo no tiene preguntas todavía.</div>';
+        return;
+      }
+      // Escalate smoothly by prompt/answer length with slight randomness inside tiers
+      const ordered = rawQs
+        .map(q => ({ q, w: (q.prompt.length + q.answer.length * 0.7) + (Math.random() * 26 - 13) }))
+        .sort((a, b) => a.w - b.w)
+        .slice(0, 12)
+        .map(x => x.q);
+
+      const ladder = buildMillionaireLadder(ordered.length);
+      const letters = ["A", "B", "C", "D"];
+      let qIdx = 0;
+      let banked = 0;
+      let safePrize = 0;
+      let streak = 0;
+      let bestStreak = 0;
+      let xpEarned = 0;
+      let timerEnabled = true;
+      let timeLeft = 30;
+      let phase = "open"; // open | locked | revealed
+      let walkArmed = false;
+      const usedLife = { fifty: false, audience: false, hint: false };
+      let eliminatedIdx = new Set();
+      let pollData = null;
+      let hintText = null;
+      const history = [];
+
+      function buildLadderRowsHtml() {
+        return ladder.prizes.slice().reverse().map((val, revI) => {
+          const i = ladder.prizes.length - 1 - revI;
+          const isSafe = ladder.safe.includes(i);
+          const isTop = i === ladder.prizes.length - 1;
+          const cls = "mill-rung" + (i === qIdx ? " current" : (i < qIdx ? " done" : "")) + (isSafe ? " safe" : "") + (isTop ? " top" : "");
+          return '<div class="' + cls + '"><span class="mill-rung-num tnum">' + (i + 1) + (isSafe ? "★" : (isTop ? "👑" : "")) + '</span><span class="tnum">' + escHtml(fmtPrize(val)) + '</span></div>';
+        }).join("");
+      }
+
+      function renderFinale(reason, finalPrize) {
+        clearGameTimers();
+        setModeKeyHandler(null);
+        const bonus = reason === "win" ? 80 : (reason === "walk" ? 35 : 20);
+        TelemetryAdapter.recordSessionComplete(bonus);
+        xpEarned += bonus;
+        if (reason === "win") { Sound.win(); launchConfetti(); }
+
+        const title = reason === "win"
+          ? "🏆 ¡ERES MILLONARIO DEL SABER!"
+          : (reason === "walk" ? "🚶 ¡Te plantaste con estrategia!" : "🛡 Fin del programa");
+        const sub = reason === "win"
+          ? "Respondiste las " + ordered.length + " preguntas de " + deck.title + " sin fallar."
+          : (reason === "walk"
+            ? "Aseguraste tus ganancias en " + deck.title + " antes de arriesgar."
+            : (finalPrize > 0 ? "Te llevas tu premio del punto seguro alcanzado." : "Vuelve a intentarlo aprovechando los 3 comodines."));
+
+        const revHtml = history.length
+          ? '<div class="missed-review" style="margin-top:20px;">' +
+              history.map((h, i) =>
+                '<details class="missed-item" style="background:rgba(10,23,61,0.85);border-color:rgba(148,163,184,0.28);">' +
+                  '<summary style="color:#f8fafc;"><span>' + (h.ok ? "✓ " : "✗ ") + 'P' + (i + 1) + ': ' + escHtml(h.q.prompt) + '</span><span style="color:' + (h.ok ? "#6ee7b7" : "#fda4af") + ';font-size:11.5px;white-space:nowrap;">' + escHtml(fmtPrize(h.prize)) + ' ▾</span></summary>' +
+                  '<div class="missed-body" style="color:#cbd5e1;border-top-color:rgba(148,163,184,0.2);">' +
+                    '<strong style="color:#6ee7b7;">' + escHtml(h.q.answer) + '</strong><br>' + escHtml(h.q.explanation) +
+                  '</div>' +
+                '</details>'
+              ).join("") +
+            '</div>'
+          : "";
+
+        stage.innerHTML =
+          '<div class="mill-stage">' +
+            '<div class="mill-finale">' +
+              '<div style="font-size:13px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#93c5fd;">' + escHtml(deck.subject) + ' · Bono +' + bonus + ' XP</div>' +
+              '<h2 style="font-size:clamp(22px,3vw,30px);margin-top:6px;color:#ffffff;">' + escHtml(title) + '</h2>' +
+              '<div class="mill-prize-big tnum">' + escHtml(fmtPrize(finalPrize)) + '</div>' +
+              '<p style="color:#cbd5e1;font-size:14px;max-width:520px;margin:0 auto;">' + escHtml(sub) + '</p>' +
+              '<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px;">' +
+                '<span class="mill-chip safe tnum">✓ ' + history.filter(h => h.ok).length + ' / ' + ordered.length + '</span>' +
+                '<span class="mill-chip gold tnum">🔥 Racha máx.: ' + bestStreak + '</span>' +
+                '<span class="mill-chip tnum">★ +' + xpEarned + ' XP</span>' +
+              '</div>' +
+              revHtml +
+              '<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px;">' +
+                '<button class="btn btn-gold btn-lg" id="ml-again" type="button">💰 ' + escHtml(tUi("play_again")) + '</button>' +
+                '<button class="btn btn-sky btn-lg" id="ml-to-plane" type="button">' + escHtml(tUi("try_plane")) + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("ml-again").addEventListener("click", () => startMillionaireMode(deck, stage));
+        document.getElementById("ml-to-plane").addEventListener("click", () => { activeMode = "airplane"; renderPlayStudio(); });
+      }
+
+      function renderAuxHtml() {
+        let out = "";
+        if (pollData) {
+          out += '<div class="mill-poll-card" id="ml-poll-card">' +
+            '<div style="font-size:12px;font-weight:800;color:#93c5fd;">' + escHtml(tUi("mill_aud_title")) + '</div>' +
+            '<div class="mill-poll-bars">' +
+              pollData.map((pct, i) =>
+                '<div class="mill-bar-col">' +
+                  '<span class="mill-bar-pct tnum">' + pct + '%</span>' +
+                  '<div class="mill-bar-track"><div class="mill-bar-fill" style="height:' + pct + '%;' + (pct === 0 ? "opacity:0.15;" : "") + '"></div></div>' +
+                  '<span class="mill-bar-lbl">' + letters[i] + '</span>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>';
+        }
+        if (hintText) {
+          out += '<div class="mill-hint-card" id="ml-hint-card">' +
+            '<div style="font-size:11.6px;font-weight:900;color:#fbbf24;margin-bottom:3px;">' + escHtml(tUi("mill_hint_title")) + '</div>' +
+            '<div style="font-size:13.4px;color:#f8fafc;line-height:1.45;">' + escHtml(hintText) + '</div>' +
+          '</div>';
+        }
+        return out;
+      }
+
+      function renderQuestion() {
+        clearGameTimers();
+        const q = ordered[qIdx];
+        const targetPrize = ladder.prizes[qIdx];
+        const isSafeNow = ladder.safe.includes(qIdx);
+        phase = "open";
+        walkArmed = false;
+        eliminatedIdx = new Set();
+        pollData = null;
+        hintText = null;
+        timeLeft = 30;
+
+        stage.innerHTML =
+          '<div class="mill-stage">' +
+            '<div class="mill-top-bar">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">' +
+                '<span class="mill-chip gold tnum">💰 ' + escHtml(fmtPrize(targetPrize)) + (isSafeNow ? " ★" : "") + '</span>' +
+                '<span class="mill-chip tnum">' + escHtml(tUi("q_lbl")) + ' ' + (qIdx + 1) + ' / ' + ordered.length + '</span>' +
+                '<span class="mill-chip safe tnum">🛡 ' + escHtml(tUi("mill_safe")) + ': ' + escHtml(fmtPrize(safePrize)) + '</span>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">' +
+                '<button class="mill-chip" id="ml-timer-toggle" type="button" style="cursor:pointer;">' +
+                  (timerEnabled ? ('<span id="ml-time-txt" class="tnum">⏱ ' + timeLeft + ' s</span>') : escHtml(tUi("mill_timer_off"))) +
+                '</button>' +
+                (banked > 0 ? '<button class="mill-walk-btn" id="ml-walk" type="button">' + escHtml(tUi("mill_walk")) + ' (' + escHtml(fmtPrize(banked)) + ')</button>' : '') +
+              '</div>' +
+            '</div>' +
+
+            '<details class="mill-ladder-mob">' +
+              '<summary><span>🏆 ' + escHtml(tUi("mill_ladder_title")) + ' · ' + escHtml(tUi("mill_bank")) + ': ' + escHtml(fmtPrize(banked)) + '</span><span>▾</span></summary>' +
+              '<div class="mill-ladder" style="margin-top:6px;">' + buildLadderRowsHtml() + '</div>' +
+            '</details>' +
+
+            '<div class="mill-layout">' +
+              '<div>' +
+                '<div class="mill-lifelines">' +
+                  '<button class="mill-life-btn' + (usedLife.fifty ? " used" : "") + '" id="ml-life-50" type="button"' + (usedLife.fifty ? " disabled" : "") + '>50:50</button>' +
+                  '<button class="mill-life-btn' + (usedLife.audience ? " used" : "") + '" id="ml-life-aud" type="button"' + (usedLife.audience ? " disabled" : "") + '>' + escHtml(tUi("mill_aud")) + '</button>' +
+                  '<button class="mill-life-btn' + (usedLife.hint ? " used" : "") + '" id="ml-life-hint" type="button"' + (usedLife.hint ? " disabled" : "") + '>' + escHtml(tUi("mill_hint")) + '</button>' +
+                '</div>' +
+
+                '<div class="mill-q-box">' +
+                  '<div class="mill-q-tag">' + escHtml(deck.subject) + ' · ' + escHtml(q.tag) + (isSafeNow ? ' · ★ PUNTO SEGURO' : '') + '</div>' +
+                  '<div class="mill-q-text">' + escHtml(q.prompt) + '</div>' +
+                '</div>' +
+
+                '<div class="mill-aux-panel" id="ml-aux"></div>' +
+
+                '<div class="mill-opts" id="ml-opts">' +
+                  q.options.map((opt, i) =>
+                    '<button class="mill-opt" type="button" data-oidx="' + i + '">' +
+                      '<span class="mill-opt-diamond">' + letters[i] + '</span>' +
+                      '<span style="flex:1;">' + escHtml(opt) + '</span>' +
+                    '</button>'
+                  ).join("") +
+                '</div>' +
+
+                '<div id="ml-fb-slot"></div>' +
+              '</div>' +
+
+              '<aside class="mill-ladder mill-ladder-desk" aria-label="Escalera de premios">' +
+                '<div class="mill-ladder-title">🏆 ' + escHtml(tUi("mill_ladder_title")) + '</div>' +
+                buildLadderRowsHtml() +
+              '</aside>' +
+            '</div>' +
+          '</div>';
+
+        function revealAnswer(chosenIdx, timedOut) {
+          phase = "revealed";
+          clearGameTimers();
+          const correctIdx = q.options.indexOf(q.answer);
+          const isOk = !timedOut && chosenIdx === correctIdx;
+          const btns = Array.from(document.querySelectorAll("#ml-opts .mill-opt"));
+          btns.forEach((b, i) => {
+            b.classList.remove("locked");
+            b.disabled = true;
+            if (i === correctIdx) b.classList.add("correct");
+            else if (i === chosenIdx && !isOk) b.classList.add("wrong");
+          });
+
+          if (isOk) {
+            banked = targetPrize;
+            if (isSafeNow) safePrize = targetPrize;
+            streak += 1;
+            if (streak > bestStreak) bestStreak = streak;
+            xpEarned += 20;
+            Sound.millWin();
+          } else {
+            streak = 0;
+            xpEarned += 3;
+            Sound.millLose();
+          }
+
+          history.push({ q, ok: isOk, prize: targetPrize });
+          TelemetryAdapter.recordAttempt({
+            deck_id: deck.id, deck_title: deck.title, subject: deck.subject,
+            mode: "millionaire", item_id: q.id, ok: isOk,
+            points: isOk ? targetPrize : 0, xp: isOk ? 20 : 3, streak: streak
+          });
+
+          const isLast = qIdx >= ordered.length - 1;
+          const btnText = isOk ? (isLast ? tUi("mill_see_result") : tUi("mill_next")) : tUi("mill_see_result");
+          const hdr = timedOut
+            ? ("⏱ " + tUi("mill_timeout"))
+            : (isOk ? ("✨ " + tUi("mill_correct") + " · +" + fmtPrize(targetPrize) + (isSafeNow ? " (🛡 SEGURO)" : "")) : ("✗ " + tUi("mill_wrong") + " · " + tUi("mill_safe") + ": " + fmtPrize(safePrize)));
+
+          document.getElementById("ml-fb-slot").innerHTML =
+            '<div class="mill-feedback ' + (isOk ? "ok" : "bad") + '">' +
+              '<div style="flex:1;min-width:220px;">' +
+                '<div style="font-size:14.5px;font-weight:900;color:' + (isOk ? "#6ee7b7" : "#fda4af") + ';">' + escHtml(hdr) + '</div>' +
+                '<div style="font-size:13px;color:#e2e8f0;margin-top:4px;line-height:1.45;">' + escHtml(q.explanation) + '</div>' +
+              '</div>' +
+              '<button class="btn ' + (isOk ? "btn-gold" : "btn-secondary") + '" id="ml-continue" type="button">' + escHtml(btnText) + '</button>' +
+            '</div>';
+
+          document.getElementById("ml-continue").addEventListener("click", () => {
+            if (isOk) {
+              if (isLast) renderFinale("win", banked);
+              else { qIdx += 1; renderQuestion(); }
+            } else {
+              renderFinale("lose", safePrize);
+            }
+          });
+        }
+
+        function pickOption(i) {
+          if (phase !== "open" || eliminatedIdx.has(i)) return;
+          phase = "locked";
+          clearGameTimers();
+          Sound.millLock();
+          document.querySelectorAll("#ml-opts .mill-opt").forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === i) b.classList.add("locked");
+          });
+          document.getElementById("ml-fb-slot").innerHTML =
+            '<div class="mill-feedback" style="justify-content:center;color:#fde68a;font-weight:800;font-size:13.5px;">🎙️ ' + escHtml(tUi("mill_final_word")) + '</div>';
+          scheduleGameTimeout(() => revealAnswer(i, false), 650);
+        }
+
+        document.querySelectorAll("#ml-opts .mill-opt").forEach(btn => {
+          btn.addEventListener("click", () => pickOption(Number(btn.dataset.oidx)));
+        });
+
+        // Lifeline 1: 50:50
+        document.getElementById("ml-life-50").addEventListener("click", () => {
+          if (phase !== "open" || usedLife.fifty) return;
+          const correctIdx = q.options.indexOf(q.answer);
+          const wrongs = shuffleCopy(q.options.map((_, i) => i).filter(i => i !== correctIdx));
+          wrongs.slice(0, 2).forEach(i => {
+            eliminatedIdx.add(i);
+            const b = document.querySelector('#ml-opts .mill-opt[data-oidx="' + i + '"]');
+            if (b) { b.classList.add("eliminated"); b.disabled = true; }
+          });
+          usedLife.fifty = true;
+          const lb = document.getElementById("ml-life-50");
+          lb.classList.add("used"); lb.disabled = true;
+          Sound.millLifeline();
+        });
+
+        // Lifeline 2: Audience poll (weighted toward correct answer, respects 50:50)
+        document.getElementById("ml-life-aud").addEventListener("click", () => {
+          if (phase !== "open" || usedLife.audience) return;
+          const correctIdx = q.options.indexOf(q.answer);
+          const active = q.options.map((_, i) => i).filter(i => !eliminatedIdx.has(i));
+          const progress = qIdx / Math.max(1, ordered.length - 1);
+          const baseRight = Math.round(68 - progress * 20 + (Math.random() * 12 - 6));
+          const rightPct = active.length === 2 ? Math.max(52, Math.min(82, baseRight + 8)) : Math.max(40, Math.min(74, baseRight));
+          let rem = 100 - rightPct;
+          const others = active.filter(i => i !== correctIdx);
+          const dist = new Array(q.options.length).fill(0);
+          dist[correctIdx] = rightPct;
+          others.forEach((oi, k) => {
+            if (k === others.length - 1) dist[oi] = rem;
+            else {
+              const part = Math.max(2, Math.round(rem * (0.25 + Math.random() * 0.45)));
+              dist[oi] = Math.min(rem, part);
+              rem -= dist[oi];
+            }
+          });
+          pollData = dist;
+          usedLife.audience = true;
+          const lb = document.getElementById("ml-life-aud");
+          lb.classList.add("used"); lb.disabled = true;
+          document.getElementById("ml-aux").innerHTML = renderAuxHtml();
+          Sound.millLifeline();
+        });
+
+        // Lifeline 3: Inferential Expert Clue
+        document.getElementById("ml-life-hint").addEventListener("click", () => {
+          if (phase !== "open" || usedLife.hint) return;
+          hintText = buildSafeInferentialClue(q);
+          usedLife.hint = true;
+          const lb = document.getElementById("ml-life-hint");
+          lb.classList.add("used"); lb.disabled = true;
+          document.getElementById("ml-aux").innerHTML = renderAuxHtml();
+          Sound.millLifeline();
+        });
+
+        // Walk away (Plantarse) with safety double-click confirm
+        const walkBtn = document.getElementById("ml-walk");
+        if (walkBtn) {
+          walkBtn.addEventListener("click", () => {
+            if (phase !== "open") return;
+            if (!walkArmed) {
+              walkArmed = true;
+              walkBtn.classList.add("armed");
+              walkBtn.textContent = "✓ " + tUi("mill_walk_confirm") + " (" + fmtPrize(banked) + ")";
+              scheduleGameTimeout(() => {
+                if (walkArmed && phase === "open") {
+                  walkArmed = false;
+                  walkBtn.classList.remove("armed");
+                  walkBtn.textContent = tUi("mill_walk") + " (" + fmtPrize(banked) + ")";
+                }
+              }, 3500);
+            } else {
+              renderFinale("walk", banked);
+            }
+          });
+        }
+
+        // Optional classroom timer
+        function startClock() {
+          if (!timerEnabled || phase !== "open") return;
+          if (activeIntervalId) clearInterval(activeIntervalId);
+          activeIntervalId = setInterval(() => {
+            if (phase !== "open") { clearInterval(activeIntervalId); activeIntervalId = null; return; }
+            timeLeft -= 1;
+            const el = document.getElementById("ml-time-txt");
+            if (el) {
+              el.textContent = "⏱ " + timeLeft + " s";
+              el.style.color = timeLeft <= 8 ? "#fda4af" : "";
+            }
+            if (timeLeft <= 5 && timeLeft > 0) Sound.tick();
+            if (timeLeft <= 0) revealAnswer(-1, true);
+          }, 1000);
+        }
+        document.getElementById("ml-timer-toggle").addEventListener("click", () => {
+          if (phase !== "open") return;
+          timerEnabled = !timerEnabled;
+          if (!timerEnabled) {
+            if (activeIntervalId) { clearInterval(activeIntervalId); activeIntervalId = null; }
+            document.getElementById("ml-timer-toggle").textContent = tUi("mill_timer_off");
+          } else {
+            timeLeft = 30;
+            document.getElementById("ml-timer-toggle").innerHTML = '<span id="ml-time-txt" class="tnum">⏱ 30 s</span>';
+            startClock();
+          }
+        });
+        startClock();
+
+        // Keyboard shortcuts: A-D / 1-4 / Enter
+        setModeKeyHandler((e) => {
+          if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+          const k = e.key.toUpperCase();
+          if (phase === "open") {
+            const idxMap = { "1": 0, "A": 0, "2": 1, "B": 1, "3": 2, "C": 2, "4": 3, "D": 3 };
+            if (k in idxMap && idxMap[k] < q.options.length) {
+              e.preventDefault();
+              pickOption(idxMap[k]);
+            }
+          } else if (phase === "revealed" && e.key === "Enter") {
+            const cBtn = document.getElementById("ml-continue");
+            if (cBtn) { e.preventDefault(); cBtn.click(); }
+          }
+        });
+      }
+
+      renderQuestion();
     }
 
     function startKahootMode(deck, stage, retryIds) {
@@ -3907,8 +6003,8 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
     document.getElementById("brand-home").addEventListener("click", (e) => { e.preventDefault(); switchView("hub"); });
-    document.getElementById("cta-quick-quiz").addEventListener("click", () => launchGame("chem-aromaticos-huckel", "kahoot_quiz"));
-    document.getElementById("cta-live-wheel").addEventListener("click", () => launchGame("math-ib-paper2-core", "random_wheel"));
+    document.getElementById("cta-play-airplane").addEventListener("click", () => launchGame("math-ib-paper2-core", "airplane"));
+    document.getElementById("cta-play-millionaire").addEventListener("click", () => launchGame("chem-aromaticos-huckel", "millionaire"));
     document.getElementById("cta-open-builder").addEventListener("click", () => switchView("builder"));
     document.getElementById("btn-back-hub").addEventListener("click", () => switchView("hub"));
 
@@ -3920,10 +6016,21 @@
       activeDeckId = e.target.value;
       renderPlayStudio();
     });
-    document.querySelectorAll("#mode-tabs .mode-tab").forEach(btn => {
+    document.querySelectorAll("#mode-tabs .mode-tab, .mode-tools-bar .mode-tool-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         activeMode = btn.dataset.mode;
         renderPlayStudio();
+      });
+    });
+
+    document.querySelectorAll(".lang-pill button[data-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang === "en" ? "en" : "es";
+        TelemetryAdapter.save(state);
+        applyUiLang();
+        syncHeaderStats();
+        if (activeView === "hub") renderHub();
+        if (activeView === "play") renderPlayStudio();
       });
     });
 
@@ -4140,14 +6247,16 @@
 
     // Init
     applyTheme(state.theme);
+    applyUiLang();
     syncSoundIcon();
     renderHub();
     renderPhet();
 
     window.AION_EDU = Object.freeze({
-      version: "0.2.0",
+      version: "0.3.0",
       schema: SCHEMA_VERSION,
       credit: OFFICIAL_CREDIT,
+      modes: Object.keys(MODE_META),
       getDeckCount: () => getAllDecks().length,
       getActiveMode: () => activeMode
     });
