@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AION Studio · Propuesta Maestra 10 Familias / 20 Canales (2026-12-13)</title>
+<title>AION Studio V2 · Muestras Reales en Video + 10 Familias / 20 Canales (2026-12-13)</title>
 <style>
   :root {
     --bg:#0b0e14; --surface:#131823; --surface2:#1a2232; --border:#29354d;
@@ -17,10 +17,10 @@
   .hero-inner { max-width:1280px; margin:0 auto; }
   h1 { margin:0; font-size:22px; color:var(--gold); letter-spacing:-.01em; }
   .subtitle { color:var(--muted); font-size:13.5px; margin-top:6px; }
-  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:10px; margin-top:14px; }
   .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
   .kpi span { display:block; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .kpi strong { font-size:20px; color:var(--gold); }
+  .kpi strong { font-size:19px; color:var(--gold); }
   .kpi.safe strong { color:var(--green); }
   .sticky-nav { position:sticky; top:0; z-index:30; background:rgba(11,14,20,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:10px 14px; overflow-x:auto; white-space:nowrap; }
   .nav-inner { max-width:1280px; margin:0 auto; display:flex; gap:8px; align-items:center; }
@@ -29,25 +29,25 @@
   .pill.gold { background:#d99a1e; color:#101218; border-color:var(--gold); }
   main { max-width:1280px; margin:0 auto; padding:18px 14px 64px; display:flex; flex-direction:column; gap:24px; }
   .panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; }
-  .panel.decisions { border-color:#7d6024; background:linear-gradient(180deg,#1c1a15 0%,#141720 100%); }
-  .panel h2 { margin:0 0 12px; font-size:18px; color:var(--gold); }
-  .dec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
-  .dec-card { background:rgba(255,255,255,.03); border:1px solid #3c3525; border-radius:12px; padding:14px; }
-  .dec-card h3 { margin:0 0 6px; font-size:15px; color:#fff; }
-  .dec-card p { margin:0; font-size:13.5px; color:#dce5f5; }
+  .panel.showcase { border-color:#7d6024; background:linear-gradient(180deg,#1a1812 0%,#121722 100%); }
+  .panel h2 { margin:0 0 12px; font-size:19px; color:var(--gold); }
+  .vid-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+  .vid-card, .inline-vid { background:#0e131d; border:1px solid #354563; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .vid-title { font-size:14.5px; font-weight:700; color:#fff; }
+  .vid-sub { font-size:12.5px; color:var(--muted); }
+  .vid-card video, .inline-vid video { width:100%; max-height:460px; border-radius:10px; background:#000; border:1px solid #2a3752; }
+  .vid-actions { font-size:12.5px; color:var(--muted); }
+  .vid-actions a { color:var(--gold); text-decoration:none; font-weight:600; }
+  .inline-vid-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:14px; }
   .pair-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; scroll-margin-top:64px; }
   .pair-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start; border-bottom:1px solid var(--border); padding-bottom:12px; }
   .pair-kicker { font-size:11.5px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:.06em; }
   .pair-head h2 { margin:3px 0; font-size:19px; color:#fff; }
   .handles { font-size:12.5px; color:var(--muted); }
   .handles code { background:#1d273b; padding:2px 6px; border-radius:6px; color:#cfe0ff; }
-  .status-pill { font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:#1c2942; color:var(--blue); border:1px solid #345082; }
-  .metric-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:14px 0; }
-  .mchip { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 10px; }
-  .mchip span { display:block; font-size:11px; color:var(--muted); }
-  .mchip strong { font-size:16px; color:#fff; }
-  .re-block { background:#101520; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px; }
-  .re-block h3 { margin:0 0 8px; font-size:15px; color:var(--gold); }
+  .status-pill { font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:#1c2942; color:var(--green); border:1px solid #2e6656; }
+  .re-details { margin-top:14px; background:#101520; border:1px solid var(--border); border-radius:12px; padding:10px 14px; }
+  .re-details summary { cursor:pointer; font-weight:700; color:var(--blue); font-size:13.5px; }
   .re-block p { margin:0 0 12px; font-size:13.5px; color:#dce5f5; }
   .sheet-wrap { margin:12px 0; }
   .sheet-img { width:100%; height:auto; border-radius:10px; border:1px solid #394866; cursor:zoom-in; display:block; background:#090b10; }
@@ -58,7 +58,6 @@
   th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
   td.num { text-align:right; white-space:nowrap; }
   td a { color:var(--blue); text-decoration:none; font-weight:600; }
-  td a:hover { text-decoration:underline; }
   .small-title { font-size:12px; color:var(--muted); }
   .reddit-corpus { margin-top:12px; background:#141b29; border:1px solid #2e3d5b; border-radius:10px; padding:10px 12px; }
   .reddit-corpus summary { cursor:pointer; font-weight:700; color:var(--gold); font-size:13.5px; }
@@ -72,6 +71,7 @@
   .voice-col-title { font-size:12px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
   .voice-pill { background:#111724; border:1px solid #2a3752; border-radius:9px; padding:8px 10px; margin-bottom:7px; }
   .voice-pill.locked { border-color:var(--gold); background:#1d1a11; }
+  .voice-pill.native-veo { border-color:var(--green); background:#10221c; }
   .vname { font-size:12.5px; font-weight:600; margin-bottom:4px; }
   .vid { color:var(--muted); font-weight:400; font-size:11.5px; }
   .voice-pill audio { width:100%; height:32px; }
@@ -91,50 +91,29 @@
 <body>
 <header>
   <div class="hero-inner">
-    <h1>AION Studio · Propuesta Maestra (Visual + Audio + Redacción) · 10 Familias / 20 Canales</h1>
-    <div class="subtitle">Actualizado 2026-12-13 09:45 COT · Ingeniería inversa cuadro por cuadro sin ruido, sin miniaturas falsas y sin subagentes (DIR-RULE-010) · $0.00 USD</div>
+    <h1>AION Studio V2 · Muestras Reales en Video + Montaje Completo (10 Familias / 20 Canales)</h1>
+    <div class="subtitle">Actualizado 2026-12-13 11:09 COT · Voces 100% únicas en su idioma real (0 español en columnas EN) · Dirección de Arte real · 0 subagentes · $0.00 USD</div>
     <div class="kpi-grid">
-      <div class="kpi"><span>Videos auditados (fotograma real)</span><strong>41 / 41</strong></div>
-      <div class="kpi"><span>Canales puros Reddit depurados</span><strong>50</strong></div>
-      <div class="kpi"><span>Créditos Google Flow (Veo 3.1)</span><strong>23,851</strong></div>
-      <div class="kpi safe"><span>Hold Producción / YouTube</span><strong>ACTIVO (0 renders)</strong></div>
+      <div class="kpi safe"><span>Muestras reales en video</span><strong>3 listas</strong></div>
+      <div class="kpi"><span>Voces únicas verificadas</span><strong>14 ES · 18 EN</strong></div>
+      <div class="kpi"><span>Referentes auditados</span><strong>41 / 41</strong></div>
+      <div class="kpi safe"><span>Hold Subidas YouTube</span><strong>ACTIVO (0 subidas)</strong></div>
     </div>
   </div>
 </header>
 
 <nav class="sticky-nav">
   <div class="nav-inner">
-    <a class="pill gold" href="#decisiones">⚡ 3 Decisiones</a><a class="pill" href="#stack">🛠️ Stack y Repos</a><a class="pill" href="#par-01">Par 01</a><a class="pill" href="#par-02">Par 02</a><a class="pill" href="#par-03">Par 03</a><a class="pill" href="#par-04">Par 04</a><a class="pill" href="#par-05">Par 05</a><a class="pill" href="#par-06">Par 06</a><a class="pill" href="#par-07">Par 07</a><a class="pill" href="#par-08">Par 08</a><a class="pill" href="#par-09">Par 09</a><a class="pill" href="#par-10">Par 10</a>
+    <a class="pill gold" href="#muestras">🎬 Muestras en Video</a><a class="pill" href="#stack">🛠️ Stack</a><a class="pill" href="#par-01">Par 01</a><a class="pill" href="#par-02">Par 02</a><a class="pill" href="#par-03">Par 03</a><a class="pill" href="#par-04">Par 04</a><a class="pill" href="#par-05">Par 05</a><a class="pill" href="#par-06">Par 06</a><a class="pill" href="#par-07">Par 07</a><a class="pill" href="#par-08">Par 08</a><a class="pill" href="#par-09">Par 09</a><a class="pill" href="#par-10">Par 10</a>
     <a class="pill" href="index.html">🎙️ 136 Voces</a>
   </div>
 </nav>
 
 <main>
-  <section class="panel decisions" id="decisiones">
-    <h2>⚡ 3 Decisiones Rápidas para Dar Luz Verde Antes de Renderizar</h2>
-    <div class="dec-grid">
-      <div class="dec-card">
-        <h3>1 · Par 04 (Paciente Cero / Patient Zero)</h3>
-        <p><strong>4 de 4</strong> canales millonarios usan <strong>Diario de Supervivencia 2D Animado</strong>. ¿Arrancamos con <strong>Opción A (2D Animado con rigor biológico)</strong> o <strong>Opción B (Realismo Clínico Hospitalario con Veo 3.1)</strong>?</p>
-      </div>
-      <div class="dec-card">
-        <h3>2 · Par 05 (SCP 2D vs. Curiosidades 2D)</h3>
-        <p>Confirmaste que <strong>Archivo 2D SCP</strong> va en 2D explicativo, y los slots 09/10 eran originalmente <strong>Curiosidades 2D</strong>. ¿Dejamos 09/10 para <strong>SCP 2D</strong> y abrimos <strong>Curiosidades 2D como Par 11</strong>, o devolvemos 09/10 a Curiosidades?</p>
-      </div>
-      <div class="dec-card">
-        <h3>3 · Par 10 (Nuevo nombre Doramas Hiperrealistas)</h3>
-        <p>Eliminamos por completo <em>Drama Inflado 3D</em>. Elige nombre para los micro-dramas IA hiperrealistas: <strong>A)</strong> Seúl en Secreto / Velvet Drama Shorts · <strong>B)</strong> Corazón de Medianoche / Midnight K-Drama AI · <strong>C)</strong> Tu nombre.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="stack">
-    <h2>🛠️ Veredicto de Repositorios y Stack de Video (Hardware Local: Ryzen 7 5700X · 32 GB · RX 6600)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Herramienta / Repositorio</th><th>Veredicto</th><th>Rol exacto en el nuevo pipeline (0 slideshows estáticos)</th></tr></thead>
-        <tbody><tr><td><strong>Google Flow · Veo 3.1 Fast + Nano Banana 2.1</strong><div class="small-title">Suscripción activa ($0.00 extra · 23,851 créditos)</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Motor central de animación real de video para los 10 pares (elimina slideshows estáticos PNG). Nano Banana fija identidad de personajes; Veo 3.1 genera movimiento real de cámara y actuación.</td></tr><tr><td><strong>Remotion + Three.js + R3F + @react-three/postprocessing</strong><div class="small-title">MIT (Comercial OK · Node v25.9.0 listo)</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Ensamblaje programático con subtítulos exactos, postprocesado VHS/grano/viñeta/bloom (Asilo Blackwood y Makerulers) y escenarios 3D ligeros en la RX 6600.</td></tr><tr><td><strong>Librosa (Python)</strong><div class="small-title">ISC (Comercial OK)</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Detección de onsets, silencios y picos emocionales en la narración/música para disparar cortes exactos, sacudidas de cámara e impactos sin edición manual.</td></tr><tr><td><strong>JohnHeibel/ClaudeAnimationBase (p5.js + p5.brush)</strong><div class="small-title">MIT (Comercial OK)</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Trazos de tinta orgánica, dibujos revelados a mano y escenas 2D dinámicas para Archivo 2D SCP, Paciente Cero 2D, Bestiario Prohibido y Curiosidades 2D.</td></tr><tr><td><strong>patch-gg/pixelfx</strong><div class="small-title">Open-Source VFX procedurales</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Biblioteca de 244 efectos visuales procedurales (chispas, explosiones, fuego, niebla, rayos, plasma) en WebGL/Canvas para Warhammer 40K, Lord of Lore y Bestiario.</td></tr><tr><td><strong>ahujasid/mcp-for-blender</strong><div class="small-title">MIT (Requiere instalar Blender local)</div></td><td><span class="vbadge warn">FASE 2</span></td><td>Excelente para construir pasillos 3D liminales, habitaciones cerradas y tomas de cámara realistas en Asilo Blackwood y Makerulers sin depender solo de prompts de video.</td></tr><tr><td><strong>lemomo-ai/lemo-opuscar + video-shotcraft</strong><div class="small-title">MIT (código) / Remotion UI promos</div></td><td><span class="vbadge warn">FASE 2 (EDUCACIÓN / LAB)</span></td><td>video-shotcraft es ideal para demos limpias y tutoriales de IBS/BETCA/IB (no para ficción narrativa). lemo-opuscar sirve como referencia técnica de pipelines.</td></tr><tr><td><strong>lemomo-ai/lemo-animi + Packs &#x27;+700 prompts&#x27;</strong><div class="small-title">CC BY-NC 4.0 (NO COMERCIAL)</div></td><td><span class="vbadge bad">DESCARTAR / BLOQUEADO</span></td><td>lemo-animi tiene licencia estrictamente NO COMERCIAL (prohibido en canales monetizados de YouTube). Los packs genéricos de 700 prompts se sustituyen por nuestra ingeniería inversa real.</td></tr></tbody>
-      </table>
+  <section class="panel showcase" id="muestras">
+    <h2>🎬 Muestras Reales en Video (Dale Play Directo Desde tu Celular)</h2>
+    <div class="vid-grid">
+      <div class="vid-card"><div class="vid-title">🔥 Muestra #1 · Warhammer 40K: Los Tiránidos (ES)</div><div class="vid-sub">100% animado real en Veo 3.1 Fast + voz Puck bloqueada · 0 imágenes quietas</div><video controls playsinline preload="metadata" src="video_samples/sample_13_warhammer40k_veo31_es.mp4"></video><div class="vid-actions"><a href="video_samples/sample_13_warhammer40k_veo31_es.mp4" target="_blank" rel="noopener">Abrir MP4 directo</a> · <a href="#par-07">Ver ficha del par</a></div></div><div class="vid-card"><div class="vid-title">✨ Muestra #2 · Arde el Grupo (ES)</div><div class="vid-sub">Dalia a 1.2x + 16 cortes táctiles luminosos cada 2.1s · Cero barro ni slime</div><video controls playsinline preload="metadata" src="video_samples/sample_01_arde_el_grupo_es.mp4"></video><div class="vid-actions"><a href="video_samples/sample_01_arde_el_grupo_es.mp4" target="_blank" rel="noopener">Abrir MP4 directo</a> · <a href="#par-01">Ver ficha del par</a></div></div><div class="vid-card"><div class="vid-title">⚡ Muestra #3 · Burning Group (EN)</div><div class="vid-sub">Voz nativa EN real (Steffan 1.15x) + Minecraft Parkour 60fps limpio</div><video controls playsinline preload="metadata" src="video_samples/sample_02_burning_group_en.mp4"></video><div class="vid-actions"><a href="video_samples/sample_02_burning_group_en.mp4" target="_blank" rel="noopener">Abrir MP4 directo</a> · <a href="#par-01">Ver ficha del par</a></div></div>
     </div>
   </section>
 
@@ -146,619 +125,589 @@
       <h2>Par 01 · Historias de Reddit (ES / EN)</h2>
       <div class="handles">ES: <code>@ArdeElGrupoReddit</code> · EN: <code>@BurningGroupUncensored</code></div>
     </div>
-    <div class="status-pill">ACTIVO · REINGENIERÍA DE FONDOS</div>
+    <div class="status-pill">☑️ APROBADO · 2 MUESTRAS REALES LISTAS</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>16.0</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>140.4</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>24.11</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>5/5</strong></div>
-  </div>
+  <div class="inline-vid-grid"><div class="inline-vid"><div class="vid-title">🎬 Muestra Real 01 · Arde el Grupo (ES · Dalia 1.2x · 16 cortes táctiles luminosos)</div><div class="vid-sub">31s · 16 cortes cada 2.1s · Cero barro/slime/planetas · Voz aprobada Dalia +20%</div><video controls playsinline preload="metadata" src="video_samples/sample_01_arde_el_grupo_es.mp4"></video></div><div class="inline-vid"><div class="vid-title">🎬 Muestra Real 02 · Burning Group (EN · Steffan 1.15x · Minecraft Parkour 60fps limpio)</div><div class="vid-sub">34s · Gameplay vertical sin copyright · Voz nativa EN real · Subtítulos cinéticos</div><video controls playsinline preload="metadata" src="video_samples/sample_02_burning_group_en.mp4"></video></div></div>
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Se depuraron los 122 videos previos (eliminando gatos/Shrek/GTA 6) quedando más de 50 canales puros de historias de Reddit (26 destacados en la tabla inferior). El diagnóstico visual en cuadro real explica por qué fallaba nuestro piloto anterior: nosotros reciclábamos un tubo repetitivo de canicas/planetas de noviembre, mientras los ganadores reales en Shorts ES (Soy Koa: 681K vistas, 27.3 cortes/min, luma 163.9; Reddicuentos: 31.3 cortes/min, luma 158.2) usan clips táctiles reales luminosos (carpintería, pintura, cerámica, caramelo, restauración/limpieza satisfactoria) que cambian de acción cada 2.0–2.3 segundos. En Shorts EN, Am I the Jerk? (12.22M, 16.0 cortes/min, mov 42.5) domina con gameplay cinético veloz (Riders Republic / MTB / wingsuit / parkour limpio). En videos largos (10+ min), Que Rollo R (2.80M ES) y rSlash (3.21M EN) cambian por completo de gramática: lectura limpia sobre tarjetas dark-mode de Reddit con foco total en la historia.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_01_REDDIT_ES_EN.png" alt="Par 01 · Historias de Reddit (ES / EN)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=Avnd0Vhr46w" target="_blank" rel="noopener">Soy Koa (ES · 681K)</a></td><td class="num">480×854 (9:16)</td><td class="num"><strong>27.3</strong></td><td class="num">163.9</td><td class="num">23.43</td></tr><tr><td><a href="https://www.youtube.com/watch?v=0b_o7Eym-9w" target="_blank" rel="noopener">Reddicuentos (ES · Short)</a></td><td class="num">240×426 (9:16)</td><td class="num"><strong>31.3</strong></td><td class="num">158.2</td><td class="num">30.02</td></tr><tr><td><a href="https://www.youtube.com/watch?v=nm92yfD_8HA" target="_blank" rel="noopener">Que Rollo R (ES · 2.80M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>2.7</strong></td><td class="num">52.6</td><td class="num">24.11</td></tr><tr><td><a href="https://www.youtube.com/watch?v=3x-Yfw6ea94" target="_blank" rel="noopener">Am I the Jerk? (EN · 12.22M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">140.4</td><td class="num">42.49</td></tr><tr><td><a href="https://www.youtube.com/watch?v=vym3QgMZo4o" target="_blank" rel="noopener">rSlash (EN · 3.21M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>0.7</strong></td><td class="num">55.0</td><td class="num">0.24</td></tr></tbody>
-      </table>
-    </div>
-    <details class="reddit-corpus"><summary>📋 Ver los 26 canales puros de Reddit auditados (de 50 limpios ES/EN sin ruido)</summary><div class="table-wrap"><table><thead><tr><th>Idioma</th><th>Canal</th><th>Vistas</th><th>Dur.</th><th>WPM</th><th>Video muestra</th></tr></thead><tbody><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=nm92yfD_8HA" target="_blank" rel="noopener">Que Rollo R</a></td><td class="num">2.80M</td><td class="num">8:12</td><td class="num">172.3</td><td class="small-title">Hackers: What made you immediately log off a device? - Reddit Questions in Spani</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=Avnd0Vhr46w" target="_blank" rel="noopener">Soy Koa</a></td><td class="num">681K</td><td class="num">0:58</td><td class="num">198.0</td><td class="small-title">Short viral ES táctil (27.3 cortes/min · auditado Wave 3)</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=-h4m2coCPnQ" target="_blank" rel="noopener">Reddicuentos</a></td><td class="num">219K</td><td class="num">18:22</td><td class="num">199.9</td><td class="small-title">Me Negué a Darle Todo Mi Dinero a Mi Hermano, así Que Mi Madre Me Tachó De Egoís</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=Wap18VyxBgE" target="_blank" rel="noopener">NarraReddit</a></td><td class="num">202K</td><td class="num">8:56</td><td class="num">178.2</td><td class="small-title">Ser MÁS ATRACTIVO fácilmente 😏🥵 | Reddit en español |</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=wmgOqnEZOgE" target="_blank" rel="noopener">Radio COW</a></td><td class="num">124K</td><td class="num">19:05</td><td class="num">179.8</td><td class="small-title">¿Qué tan RÁPIDO Alguien ARRUINÓ su VIDA? | Historias de Reddit</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=37OSHBAtJkQ" target="_blank" rel="noopener">Voz de Reddit</a></td><td class="num">117K</td><td class="num">10:51</td><td class="num">190.0</td><td class="small-title">Redditores que dejaron el trabajo sin pensarlo, qué fue lo que pasó?</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=zBO0TwwwPHE" target="_blank" rel="noopener">Cultura a Bocados</a></td><td class="num">107K</td><td class="num">12:38</td><td class="num">165.0</td><td class="small-title">What&#x27;s your best Instant Karma story? (Reddit Stories)</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=VoX2JBC3slQ" target="_blank" rel="noopener">fizzle drizzle</a></td><td class="num">105K</td><td class="num">12:42</td><td class="num">—</td><td class="small-title">Recopilación de historias de TikTok de Subway Surfers✨❤️ (parte #1)</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=m3sH3trPoK0" target="_blank" rel="noopener">Voz de Historias</a></td><td class="num">52K</td><td class="num">8:12</td><td class="num">—</td><td class="small-title">No debería haberle dicho la verdad, pero lo hice. ¿Soy yo el malo?</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=U8mWQNRmtYo" target="_blank" rel="noopener">Elisa Storytime</a></td><td class="num">48K</td><td class="num">13:28</td><td class="num">199.2</td><td class="small-title">💀😰If you hear it...RUN | New Horror Stories with Subway Surfers | 🌹Elisa Storyti</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=gGextBVf2WQ" target="_blank" rel="noopener">Posts de:</a></td><td class="num">45K</td><td class="num">15:17</td><td class="num">192.7</td><td class="small-title">¿Cuál es tu historia de karma instantáneo? Reddit español, posts de Reddit.</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=wAc2qOgEiCw" target="_blank" rel="noopener">Max IV</a></td><td class="num">41K</td><td class="num">11:53</td><td class="num">165.2</td><td class="small-title">Historias de KARMA INSTANTÁNEO y VENGANZA r/AskReddit ESPAÑOL</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=9NkPZF-eUCc" target="_blank" rel="noopener">Crónicas de Reddit</a></td><td class="num">41K</td><td class="num">19:57</td><td class="num">157.5</td><td class="small-title">Ella dijo: “La BODA sigue en pie, pero pasaré 2 NOCHES con mi EX para CERRAR el </td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=3x-Yfw6ea94" target="_blank" rel="noopener">Am I the Jerk?</a></td><td class="num">12.22M</td><td class="num">15:30</td><td class="num">203.4</td><td class="small-title">Entitled Mother DEMANDS I give MY HOUSE to her because my sister is Pregnant - E</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=vym3QgMZo4o" target="_blank" rel="noopener">rSlash</a></td><td class="num">3.21M</td><td class="num">16:48</td><td class="num">—</td><td class="small-title">r/ProRevenge - The GREATEST Revenge Story of All Time</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=708SLGjViC0" target="_blank" rel="noopener">UE Stories</a></td><td class="num">1.25M</td><td class="num">13:43</td><td class="num">190.2</td><td class="small-title">Multiple Employees All Quit At Once At Your Job - What Happend? (Reddit Stories </td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=WUd7AUkspPY" target="_blank" rel="noopener">Charlotte Dobre</a></td><td class="num">989K</td><td class="num">19:52</td><td class="num">209.5</td><td class="small-title">reddit stories that make you wish you could choose your family - REACTION</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=5fAHapUWAAI" target="_blank" rel="noopener">Kallmekris2</a></td><td class="num">911K</td><td class="num">15:12</td><td class="num">198.0</td><td class="small-title">People Who Got The Best PETTY REVENGE</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=kN07IwSMR4U" target="_blank" rel="noopener">Reddit &amp; Chill</a></td><td class="num">407K</td><td class="num">17:07</td><td class="num">—</td><td class="small-title">Whats The Dumbest Thing You&#x27;ve Ever Done While High? (r/AskReddit)</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=zI0Gbjfqe3Y" target="_blank" rel="noopener">Nolan&#x27;s Revenge Stories</a></td><td class="num">377K</td><td class="num">11:36</td><td class="num">172.3</td><td class="small-title">After Moving Into New House, The Former Owner Called &quot;I Forgot To Disconnect The</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=S3JJB9Ha_bc" target="_blank" rel="noopener">Reddit Family</a></td><td class="num">298K</td><td class="num">18:18</td><td class="num">258.5</td><td class="small-title">(Full story) After Years of Jokes About My Singleness, I Arrived at Christmas En</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=b67wwgJOG9M" target="_blank" rel="noopener">Anya Diary</a></td><td class="num">251K</td><td class="num">14:33</td><td class="num">254.5</td><td class="small-title">(Full story) My husband spent the whole wedding ignoring me and making cruel jok</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=yejEbFJZu_0" target="_blank" rel="noopener">Requested Reads</a></td><td class="num">182K</td><td class="num">13:58</td><td class="num">—</td><td class="small-title">[FULL STORY] My aunt told me I was ruining family gatherings because I wouldn&#x27;t </td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=IFSlcya210U" target="_blank" rel="noopener">Updoot Studios</a></td><td class="num">179K</td><td class="num">18:17</td><td class="num">191.6</td><td class="small-title">Your Worst Moment WIth A Toilet (r/AskReddit)</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=BmEp0vgnAj4" target="_blank" rel="noopener">RedditTalks</a></td><td class="num">168K</td><td class="num">18:14</td><td class="num">245.0</td><td class="small-title">Days Before My Birthday, I Knew My Sister Would Make Something Up To Make My Par</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=oHxgIHLaM5o" target="_blank" rel="noopener">rSpace</a></td><td class="num">162K</td><td class="num">17:09</td><td class="num">235.9</td><td class="small-title">Wife Cheated On Me &amp; Planned to Divorce Me, so I Ghosted Her and Divorced Her In</td></tr></tbody></table></div></details>
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Shorts ES: Banco curado 100% libre de regalías de clips táctiles reales (artesanía, arcilla, madera, caramelo, restauración) + micro-cortes sincronizados con Librosa cada 2.0–2.5s (PROHIBIDO repetir bucles de canicas 3D). Shorts EN: Gameplay cinético limpio 60fps (MTB/parkour/rampas limpias) + Remotion captions. Largos 10+ min (ES/EN): Tarjetas dark-mode limpias estilo Reddit con resaltado palabra por palabra y saltos visuales en cada actualización.</p>
-      <p><strong>Métricas objetivo:</strong> Shorts: 9:16 · 22–30 cortes/min (ES) / 15–20 cortes/min (EN) · Luma 140–165 (alta claridad). Largos: 16:9 · Luma 45–60 (dark mode reposado).</p>
-      <p><strong>Subtítulos:</strong> 1 a 3 palabras centradas en zona segura media, tipografía blanca gruesa con contorno oscuro fino y resalte amarillo únicamente en la palabra activa. Cero barras HUD superiores ni cajas que tapen el fondo.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> En Arde el Grupo (ES): estética limpia, muy iluminada y satisfactoria — arte fluido turquesa/naranja/amarillo, tallado de jabón limpio, esculturas pastel, origami y textiles cambiando de escena cada 2.1 segundos (prohibido barro opaco, slime y tubos de canicas). En Burning Group (EN): recorrido vertical fluido a 60fps de parkour/velocidad limpio sin marcas de agua. En videos largos (10+ min ES/EN): lectura limpia sobre tarjetas oscuras estilo Reddit con cambios visuales en cada actualización del hilo.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Ritmo ágil que cambia de plano visual justo antes de que el ojo se acostumbre (cada ~2.1s en Shorts ES), con subtítulos grandes centrados de 1–2 palabras (blanco + amarillo vibrante en palabras clave de conflicto) y cero barras superiores.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (01 · Arde el Grupo)</div>
-      <div class="voice-pill locked"><div class="vname">🔒 BLOQUEADA OFICIAL · Dalia (es-MX) <span class="vid">(edge:es-MX-DaliaNeural)</span></div><audio controls preload="none" src="audio/edge_es-MX-DaliaNeural.mp3"></audio></div>
+      <div class="voice-pill locked"><div class="vname">🔒 APROBADA POR EDY · Dalia (es-MX · velocidad 1.2x en producción) <span class="vid">(edge:es-MX-DaliaNeural)</span></div><audio controls preload="none" src="audio/edge_es-MX-DaliaNeural.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (02 · Burning Group - Reddit Uncensored)</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · Gemini Aoede (narrativa ágil) <span class="vid">(gemini:Aoede)</span></div><audio controls preload="none" src="audio/gemini_Aoede_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Andrew (natural y directo) <span class="vid">(edge:en-US-AndrewNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-AndrewNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Emma (storytime cercano) <span class="vid">(edge:en-US-EmmaNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-EmmaNeural.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 185–210 WPM en Shorts (recorte estricto de silencios &gt;0.20s), -14 LUFS / -1.0 dBTP, cambio sutil de intención al citar diálogos entre familiares/jefes, cama musical lo-fi/tensión mínima (-26 dB) que jamás compita con la voz.</p>
+      <div class="voice-pill"><div class="vname">⭐ Usada en Muestra EN · Steffan (nativo US · 1.15x ágil) <span class="vid">(edge:en-US-SteffanNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-SteffanNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Brian (nativo US · claro y natural) <span class="vid">(edge:en-US-BrianNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-BrianNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Emma (nativa US · storytime femenino) <span class="vid">(edge:en-US-EmmaNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-EmmaNeural.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Dalia a 1.2x (+20%) en ES y voz nativa US a 1.15x en EN, cero pausas muertas &gt;0.20s, mezcla limpia a -14 LUFS y cama de tensión mínima que nunca tapa la narración.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Segundo 0–2 sin saludos ni contexto tibio: soltar directamente la línea moral más explosiva del conflicto (&#x27;Mi cuñada quiso que pagáramos su fiesta de 8 millones porque yo no tengo hijos…&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> 1) Detonante con cifras/edades/vínculos concretos (presentes en el 92% del corpus ganador) → 2) Escalada con diálogo directo citado entre comillas (86% del corpus) → 3) Quiebre o evidencia silenciosa que invierte el poder → 4) Giro de karma limpio (72% del corpus) + pregunta genuina que divida opiniones en comentarios.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Soltar la traición o el golpe moral en los primeros 2 segundos con cifras y vínculos reales (&#x27;Mi cuñada borró mi nombre del pastel de bodas que yo pagué completo, así que cancelé el banquete diez minutos antes…&#x27;).</p>
+      <p><strong>Estructura:</strong> Detonante inmediato → escalada con diálogo citado → jugada silenciosa que invierte el poder → karma satisfactorio + pregunta directa que enciende debate en comentarios.</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “Mi hermana exigió que le cediera mi casa porque tiene tres hijos, así que llevé las escrituras a la cena familiar”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “My sister demanded I sign over my house because she has three kids, so I brought the deed to Sunday dinner”</div>
+        <div><strong>Título muestra ES:</strong> “Mi cuñada borró mi nombre del pastel que yo pagué, así que cancelé el banquete diez minutos antes”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “My boss stole my first-class seat for his fiancee, so I canceled my miles right at the gate”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (5/5 referentes · mediana 16.0 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Auditoría directa en YouTube Studio de Arde el Grupo confirmada hoy: el canal está SANO (0 strikes, 0 sanciones, 3,000 vistas en 28 días, dos Shorts en 1.1K y 1.0K y comentarios reales recientes — NO se borra ni se pierde cupo telefónico). Los últimos 6 Shorts cayeron a 0–3 vistas por los fondos viejos marrones de barro/arcilla y duraciones &gt;2:15 en ráfaga. Con el formato nuevo validado cuadro por cuadro sobre 50 canales puros de Reddit (Soy Koa 681K, Reddicuentos, Am I the Jerk 12.22M): cortes táctiles ultra-luminosos y coloridos cada 2.1s en ES y gameplay 60fps limpio en EN.</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_01_REDDIT_ES_EN.png" alt="Par 01 · Historias de Reddit (ES / EN)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=Avnd0Vhr46w" target="_blank" rel="noopener">Soy Koa (ES · 681K)</a></td><td class="num">480×854 (9:16)</td><td class="num"><strong>27.3</strong></td><td class="num">163.9</td><td class="num">23.43</td></tr><tr><td><a href="https://www.youtube.com/watch?v=0b_o7Eym-9w" target="_blank" rel="noopener">Reddicuentos (ES · Short)</a></td><td class="num">240×426 (9:16)</td><td class="num"><strong>31.3</strong></td><td class="num">158.2</td><td class="num">30.02</td></tr><tr><td><a href="https://www.youtube.com/watch?v=nm92yfD_8HA" target="_blank" rel="noopener">Que Rollo R (ES · 2.80M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>2.7</strong></td><td class="num">52.6</td><td class="num">24.11</td></tr><tr><td><a href="https://www.youtube.com/watch?v=3x-Yfw6ea94" target="_blank" rel="noopener">Am I the Jerk? (EN · 12.22M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">140.4</td><td class="num">42.49</td></tr><tr><td><a href="https://www.youtube.com/watch?v=vym3QgMZo4o" target="_blank" rel="noopener">rSlash (EN · 3.21M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>0.7</strong></td><td class="num">55.0</td><td class="num">0.24</td></tr></tbody>
+        </table>
+      </div>
+      <details class="reddit-corpus"><summary>📋 Ver los 26 canales puros de Reddit auditados (de 50 limpios ES/EN sin ruido)</summary><div class="table-wrap"><table><thead><tr><th>Idioma</th><th>Canal</th><th>Vistas</th><th>Dur.</th><th>WPM</th><th>Video muestra</th></tr></thead><tbody><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=nm92yfD_8HA" target="_blank" rel="noopener">Que Rollo R</a></td><td class="num">2.80M</td><td class="num">8:12</td><td class="num">172.3</td><td class="small-title">Hackers: What made you immediately log off a device? - Reddit Questions in Spani</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=Avnd0Vhr46w" target="_blank" rel="noopener">Soy Koa</a></td><td class="num">681K</td><td class="num">0:58</td><td class="num">198.0</td><td class="small-title">Short viral ES táctil (27.3 cortes/min · auditado Wave 3)</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=-h4m2coCPnQ" target="_blank" rel="noopener">Reddicuentos</a></td><td class="num">219K</td><td class="num">18:22</td><td class="num">199.9</td><td class="small-title">Me Negué a Darle Todo Mi Dinero a Mi Hermano, así Que Mi Madre Me Tachó De Egoís</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=Wap18VyxBgE" target="_blank" rel="noopener">NarraReddit</a></td><td class="num">202K</td><td class="num">8:56</td><td class="num">178.2</td><td class="small-title">Ser MÁS ATRACTIVO fácilmente 😏🥵 | Reddit en español |</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=wmgOqnEZOgE" target="_blank" rel="noopener">Radio COW</a></td><td class="num">124K</td><td class="num">19:05</td><td class="num">179.8</td><td class="small-title">¿Qué tan RÁPIDO Alguien ARRUINÓ su VIDA? | Historias de Reddit</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=37OSHBAtJkQ" target="_blank" rel="noopener">Voz de Reddit</a></td><td class="num">117K</td><td class="num">10:51</td><td class="num">190.0</td><td class="small-title">Redditores que dejaron el trabajo sin pensarlo, qué fue lo que pasó?</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=zBO0TwwwPHE" target="_blank" rel="noopener">Cultura a Bocados</a></td><td class="num">107K</td><td class="num">12:38</td><td class="num">165.0</td><td class="small-title">What&#x27;s your best Instant Karma story? (Reddit Stories)</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=VoX2JBC3slQ" target="_blank" rel="noopener">fizzle drizzle</a></td><td class="num">105K</td><td class="num">12:42</td><td class="num">—</td><td class="small-title">Recopilación de historias de TikTok de Subway Surfers✨❤️ (parte #1)</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=m3sH3trPoK0" target="_blank" rel="noopener">Voz de Historias</a></td><td class="num">52K</td><td class="num">8:12</td><td class="num">—</td><td class="small-title">No debería haberle dicho la verdad, pero lo hice. ¿Soy yo el malo?</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=U8mWQNRmtYo" target="_blank" rel="noopener">Elisa Storytime</a></td><td class="num">48K</td><td class="num">13:28</td><td class="num">199.2</td><td class="small-title">💀😰If you hear it...RUN | New Horror Stories with Subway Surfers | 🌹Elisa Storyti</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=gGextBVf2WQ" target="_blank" rel="noopener">Posts de:</a></td><td class="num">45K</td><td class="num">15:17</td><td class="num">192.7</td><td class="small-title">¿Cuál es tu historia de karma instantáneo? Reddit español, posts de Reddit.</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=wAc2qOgEiCw" target="_blank" rel="noopener">Max IV</a></td><td class="num">41K</td><td class="num">11:53</td><td class="num">165.2</td><td class="small-title">Historias de KARMA INSTANTÁNEO y VENGANZA r/AskReddit ESPAÑOL</td></tr><tr><td><span class="lang-tag es">ES</span></td><td><a href="https://www.youtube.com/watch?v=9NkPZF-eUCc" target="_blank" rel="noopener">Crónicas de Reddit</a></td><td class="num">41K</td><td class="num">19:57</td><td class="num">157.5</td><td class="small-title">Ella dijo: “La BODA sigue en pie, pero pasaré 2 NOCHES con mi EX para CERRAR el </td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=3x-Yfw6ea94" target="_blank" rel="noopener">Am I the Jerk?</a></td><td class="num">12.22M</td><td class="num">15:30</td><td class="num">203.4</td><td class="small-title">Entitled Mother DEMANDS I give MY HOUSE to her because my sister is Pregnant - E</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=vym3QgMZo4o" target="_blank" rel="noopener">rSlash</a></td><td class="num">3.21M</td><td class="num">16:48</td><td class="num">—</td><td class="small-title">r/ProRevenge - The GREATEST Revenge Story of All Time</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=708SLGjViC0" target="_blank" rel="noopener">UE Stories</a></td><td class="num">1.25M</td><td class="num">13:43</td><td class="num">190.2</td><td class="small-title">Multiple Employees All Quit At Once At Your Job - What Happend? (Reddit Stories </td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=WUd7AUkspPY" target="_blank" rel="noopener">Charlotte Dobre</a></td><td class="num">989K</td><td class="num">19:52</td><td class="num">209.5</td><td class="small-title">reddit stories that make you wish you could choose your family - REACTION</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=5fAHapUWAAI" target="_blank" rel="noopener">Kallmekris2</a></td><td class="num">911K</td><td class="num">15:12</td><td class="num">198.0</td><td class="small-title">People Who Got The Best PETTY REVENGE</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=kN07IwSMR4U" target="_blank" rel="noopener">Reddit &amp; Chill</a></td><td class="num">407K</td><td class="num">17:07</td><td class="num">—</td><td class="small-title">Whats The Dumbest Thing You&#x27;ve Ever Done While High? (r/AskReddit)</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=zI0Gbjfqe3Y" target="_blank" rel="noopener">Nolan&#x27;s Revenge Stories</a></td><td class="num">377K</td><td class="num">11:36</td><td class="num">172.3</td><td class="small-title">After Moving Into New House, The Former Owner Called &quot;I Forgot To Disconnect The</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=S3JJB9Ha_bc" target="_blank" rel="noopener">Reddit Family</a></td><td class="num">298K</td><td class="num">18:18</td><td class="num">258.5</td><td class="small-title">(Full story) After Years of Jokes About My Singleness, I Arrived at Christmas En</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=b67wwgJOG9M" target="_blank" rel="noopener">Anya Diary</a></td><td class="num">251K</td><td class="num">14:33</td><td class="num">254.5</td><td class="small-title">(Full story) My husband spent the whole wedding ignoring me and making cruel jok</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=yejEbFJZu_0" target="_blank" rel="noopener">Requested Reads</a></td><td class="num">182K</td><td class="num">13:58</td><td class="num">—</td><td class="small-title">[FULL STORY] My aunt told me I was ruining family gatherings because I wouldn&#x27;t </td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=IFSlcya210U" target="_blank" rel="noopener">Updoot Studios</a></td><td class="num">179K</td><td class="num">18:17</td><td class="num">191.6</td><td class="small-title">Your Worst Moment WIth A Toilet (r/AskReddit)</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=BmEp0vgnAj4" target="_blank" rel="noopener">RedditTalks</a></td><td class="num">168K</td><td class="num">18:14</td><td class="num">245.0</td><td class="small-title">Days Before My Birthday, I Knew My Sister Would Make Something Up To Make My Par</td></tr><tr><td><span class="lang-tag en">EN</span></td><td><a href="https://www.youtube.com/watch?v=oHxgIHLaM5o" target="_blank" rel="noopener">rSpace</a></td><td class="num">162K</td><td class="num">17:09</td><td class="num">235.9</td><td class="small-title">Wife Cheated On Me &amp; Planned to Divorce Me, so I Ghosted Her and Divorced Her In</td></tr></tbody></table></div></details>
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-02">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 02 · 03 Asilo Blackwood / 04 Blackwood Asylum</div>
-      <h2>Par 02 · Terror Clínico SCP Realista (SEPARADO 100% DEL 2D)</h2>
+      <h2>Par 02 · Terror Psicológico y Expedientes Clínicos (Asilo Blackwood)</h2>
       <div class="handles">ES: <code>@AsiloBlackwoodSCP</code> · EN: <code>@BlackwoodAsylumSCP</code></div>
     </div>
-    <div class="status-pill">ACTIVO · REDISEÑO CINEMATOGRÁFICO REAL</div>
+    <div class="status-pill">LIBERTAD CREATIVA · TERROR REAL · VOCES EN NUEVAS</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>12.7</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>73.4</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>30.23</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Los 4 referentes millonarios auditados cuadro por cuadro (Blackout Broadcast 17.41M con 29.3 cortes/min y mov 51.3; SCP Orientation Live Action 9.49M con mov 30.2; Crawford Films 3.07M; Ruster Found Footage 2.75M) demuestran una regla tajante: el SCP cinematográfico ganador es 100% realista / live-action / cinta de cámara de vigilancia y bodycam (vidrio de contención verde-cian, batas clínicas, overoles naranjas Clase-D, marcas de tiempo VHS tipo &#x27;AM 01:10 Jun. 25 1993&#x27;, cámara en mano con respiración). Jamás usa dibujos 2D ni diapositivas quietas. Así queda 100% separado de Archivo 2D SCP (Par 05).</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_02_BLACKWOOD_SCP_CINEMATIC.png" alt="Par 02 · Terror Clínico SCP Realista (SEPARADO 100% DEL 2D)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=_n9ePmaWoOQ" target="_blank" rel="noopener">Blackout Broadcast (ES · 17.41M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>29.3</strong></td><td class="num">73.4</td><td class="num">51.28</td></tr><tr><td><a href="https://www.youtube.com/watch?v=9-gDUShVhrk" target="_blank" rel="noopener">SCP Orientation Live Action (EN · 9.49M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>12.7</strong></td><td class="num">66.2</td><td class="num">30.23</td></tr><tr><td><a href="https://www.youtube.com/watch?v=-7-p-iT8nm0" target="_blank" rel="noopener">Crawford Films SCP Doctor (EN · 3.07M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>10.7</strong></td><td class="num">72.9</td><td class="num">20.91</td></tr><tr><td><a href="https://www.youtube.com/watch?v=wCOhj--bas4" target="_blank" rel="noopener">Ruster SCP-173 Found Footage (EN · 2.75M)</a></td><td class="num">640×480 (16:9)</td><td class="num"><strong>8.3</strong></td><td class="num">80.2</td><td class="num">20.11</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Veo 3.1 Fast (clips animados fotorrealistas en Google Flow usando nuestros 23,851 créditos) + Nano Banana 2.1 para consistencia de laboratorio/personal + postprocesado real en Remotion con @react-three/postprocessing (grano 16mm/VHS, aberración cromática leve, timestamp de cámara de seguridad) + escenarios de pasillo 3D en Blender MCP en Fase 2.</p>
-      <p><strong>Métricas objetivo:</strong> Shorts: 9:16 · 14–22 cortes/min · Luma 65–82 (sombras frías azul-esmeralda legibles, cero pantalla negra muerta) · Movimiento real 20–40 (cámara en mano / paneos de seguridad).</p>
-      <p><strong>Subtítulos:</strong> Subtítulos discretos en tercio inferior con estética de transcripción de archivo desclasificado (sans limpia blanca/gris claro, sin cajas neón ni barras de estado HUD).</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estética &#x27;Cinta de Archivo Clínico 1993&#x27;: nada de dibujos planos ni monstruos baratos de CGI. Vemos habitaciones acolchadas bajo luz fluorescente verde-fría que parpadea, ventanas de observación con vidrio rayado y empañado, expedientes manuscritos con notas tachadas en tinta roja, siluetas humanas inmóviles en esquinas donde la cámara marca &#x27;CELDA VACÍA&#x27; y pacientes que miran fijo al lente sin parpadear.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Cada escena se anima en video real (Veo 3.1 Fast) como grabación real de cámara fija de vigilancia o cámara en mano de un enfermero nocturno: una puerta metálica que se entreabre sola un centímetro, una sombra que sigue moviéndose cuando el paciente ya está quieto, el monitor cardíaco marcando pulso dentro de un cuarto sellado hace 20 años. El terror nace de la incomodidad real y lo que apenas se alcanza a distinguir en la penumbra, jamás de gore barato.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (03 · Asilo Blackwood)</div>
-      <div class="voice-pill"><div class="vname">Recomendada ES · Gemini Orus (sobrio 2 a. m.) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Gemini Fenrir (grave clínico) <span class="vid">(gemini:Fenrir)</span></div><audio controls preload="none" src="audio/gemini_Fenrir_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Álvaro (documental contenido) <span class="vid">(edge:es-ES-AlvaroNeural)</span></div><audio controls preload="none" src="audio/edge_es-ES-AlvaroNeural.mp3"></audio></div>
+      <div class="voice-pill"><div class="vname">⭐ Gustó a Edy · Gemini Charon (terror frío 3:00 a. m.) <span class="vid">(gemini:Charon)</span></div><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><div class="vname">⭐ Gustó a Edy · Gemini Orus (médico / investigador nocturno) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (04 · Blackwood Asylum)</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · Gemini Charon (estilo informe real) <span class="vid">(gemini:Charon)</span></div><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Gemini Orus (investigador nocturno) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · George UK (registro archivo británico) <span class="vid">(kokoro:bm_george)</span></div><audio controls preload="none" src="audio/kokoro_bm_george.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 145–165 WPM pausado y contenido (como investigador cansado leyendo un expediente a las 2:00 a. m., cero voz sobreactuada de tráiler), -14 LUFS, zumbido sutil de tubo fluorescente, estática de intercomunicador y golpes metálicos lejanos sincronizados con Librosa.</p>
+      <div class="voice-pill"><div class="vname">Nueva EN nativa · George UK (informe clínico británico helado) <span class="vid">(kokoro:bm_george)</span></div><audio controls preload="none" src="audio/kokoro_bm_george.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa · Christopher US (grave contenido, cero exageración) <span class="vid">(edge:en-US-ChristopherNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-ChristopherNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa · Onyx US (profundo y opresivo) <span class="vid">(kokoro:am_onyx)</span></div><audio controls preload="none" src="audio/kokoro_am_onyx.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Ritmo pausado e inquietante de expediente leído a las 2:30 a. m., zumbido eléctrico real de tubo fluorescente, estática de intercomunicador, respiración lejana y silencios incómodos justo antes del hallazgo.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Entrar directamente en la evidencia física anómala en los primeros 3 segundos (&#x27;La cámara del pasillo 4 siguió grabando tres minutos después de que cortáramos la luz de toda el ala…&#x27;), jamás abrir recitando &#x27;SCP-XXX es clase Euclid&#x27;.</p>
-      <p><strong>Arco narrativo:</strong> 1) Hallazgo de campo / cinta recuperada → 2) Protocolo concreto que alguien rompió por error mínimo → 3) Escalada clínica sin gore gratuito (sonidos, lecturas de sensores, grabaciones incompletas) → 4) Anexo censurado final que obliga a volver a ver el segundo 2 + atribución sobria CC BY-SA 3.0 al pie de la descripción.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Arrancar directo dentro de la prueba perturbadora (&#x27;En la cinta del pabellón 4, el paciente de la habitación 19 conversa durante seis minutos con alguien sentado en la silla vacía frente a él… hasta que la silla se arrastra sola&#x27;).</p>
+      <p><strong>Estructura:</strong> 1) Fecha y evidencia clínica recuperada del Asilo Blackwood → 2) El comportamiento aparentemente inofensivo del interno → 3) El detalle en la grabación que hiela la sangre → 4) Nota final del psiquiatra que desapareció esa misma noche.</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “La cámara del pabellón 4 grabó a alguien que no estaba en la celda: el expediente prohibido de Blackwood”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Containment camera 04 recorded a voice inside an empty cell: the Blackwood Basement Tape”</div>
+        <div><strong>Título muestra ES:</strong> “El paciente del cuarto 19 dibujaba puertas en la pared hasta que una noche el guardia lo vio cruzar una”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Patient 19 kept drawing doors on his padded wall until the night camera caught one opening from the inside”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 12.7 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Corregido el fallo de V1 (donde se colaron audios en español dentro de la columna EN). Tomando tu libertad creativa para un asilo real que de verdad dé terror: fusionamos el horror clínico de cinta recuperada (Blackout Broadcast 17.41M, SCP Orientation Live Action 9.49M) con atmósfera psicológica perturbadora de pabellón psiquiátrico abandonado, separado al 100% del estilo dibujo 2D del Par 05.</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_02_BLACKWOOD_SCP_CINEMATIC.png" alt="Par 02 · Terror Psicológico y Expedientes Clínicos (Asilo Blackwood)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=_n9ePmaWoOQ" target="_blank" rel="noopener">Blackout Broadcast (ES · 17.41M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>29.3</strong></td><td class="num">73.4</td><td class="num">51.28</td></tr><tr><td><a href="https://www.youtube.com/watch?v=9-gDUShVhrk" target="_blank" rel="noopener">SCP Orientation Live Action (EN · 9.49M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>12.7</strong></td><td class="num">66.2</td><td class="num">30.23</td></tr><tr><td><a href="https://www.youtube.com/watch?v=-7-p-iT8nm0" target="_blank" rel="noopener">Crawford Films SCP Doctor (EN · 3.07M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>10.7</strong></td><td class="num">72.9</td><td class="num">20.91</td></tr><tr><td><a href="https://www.youtube.com/watch?v=wCOhj--bas4" target="_blank" rel="noopener">Ruster SCP-173 Found Footage (EN · 2.75M)</a></td><td class="num">640×480 (16:9)</td><td class="num"><strong>8.3</strong></td><td class="num">80.2</td><td class="num">20.11</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-03">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 03 · 05 Historias de los Makerulers / 06 Tales of the Makerulers</div>
-      <h2>Par 03 · Terror de Reglas Extrañas (Makerulers / After Eight)</h2>
+      <h2>Par 03 · Terror de Reglas Extrañas (Makerulers / Universo After Eight)</h2>
       <div class="handles">ES: <code>@HistoriasMakerulers</code> · EN: <code>@TalesOfTheMakerulers</code></div>
     </div>
-    <div class="status-pill">ACTIVO · FORMATO LIMINAL 3D/2.5D</div>
+    <div class="status-pill">DIRECCIÓN DE ARTE REESCRITA · VOCES EN NUEVAS</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>11.3</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>73.6</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>6.73</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>La comparación directa entre los 4 referentes destapa la clave del salto de calidad: mientras Voces del Abismo (4.58M ES) y Jason Thores (2.80M EN) dependen casi solo de voz oscura sobre fondo estático o semilento (0 a 6.7 cortes/min), Final Sight (981K, 31.3 cortes/min, mov 23.2, luma 147.7) arrasa en retención moderna con recorridos 3D/2.5D liminales en primera persona (supermercado vacío, hospital nocturno, figuras en traje hazmat tras un vidrio, señales visuales de cada regla). Por eso nuestro prototipo de anoche falló: 11 PNGs quietos con zoompan mataban el suspenso.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_03_MAKERULERS_RULES_HORROR.png" alt="Par 03 · Terror de Reglas Extrañas (Makerulers / After Eight)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=UgOAIxjyDhQ" target="_blank" rel="noopener">Llama Arts Night Shift (EN · 7.93M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>11.3</strong></td><td class="num">73.6</td><td class="num">1.99</td></tr><tr><td><a href="https://www.youtube.com/watch?v=mjadOE4oGKA" target="_blank" rel="noopener">Voces del Abismo Reglas (ES · 4.58M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>0.0</strong></td><td class="num">32.6</td><td class="num">3.94</td></tr><tr><td><a href="https://www.youtube.com/watch?v=ffD4CvPkYsU" target="_blank" rel="noopener">Jason Thores Cafeteria Rules (EN · 2.80M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>6.7</strong></td><td class="num">68.7</td><td class="num">6.73</td></tr><tr><td><a href="https://www.youtube.com/watch?v=qQA3tzgokw8" target="_blank" rel="noopener">Final Sight Hazmat Rules (EN · 981K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>31.3</strong></td><td class="num">147.7</td><td class="num">23.24</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Recorridos liminales animados en primera persona con Veo 3.1 Fast (cámara avanzando por pasillos vacíos, relojes detenidos en 7:48–8:15 p. m., luces parpadeantes, notas sobre mostradores) + Three.js/R3F + @react-three/postprocessing (niebla volumétrica, neón frío) + Blender MCP en Fase 2. Cero PNGs quietos.</p>
-      <p><strong>Métricas objetivo:</strong> Shorts (1:30–2:30 min según F5 #78): 9:16 · 14–22 cortes/min · Luma 75–125 (contraste neón frío / sombra limpia) · Movimiento continuo de cámara &gt;15.</p>
-      <p><strong>Subtítulos:</strong> Subtítulos inferiores minimalistas nítidos + tarjetas diegéticas integradas en escena (hoja de papel real o letrero del lugar mostrando la regla, jamás etiquetas flotantes genéricas).</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estética &#x27;Pesadilla Cotidiana Liminal&#x27;: lugares que cualquiera conoce de noche (una lavandería 24 horas vacía bajo lluvia, un supermercado sin clientes con música de ascensor, una estación de bus neblinosa, un hotel con pasillos demasiado largos). Paleta cinematográfica realista-oscura de lluvia fría, neón pálido, lámparas de sodio ámbar y sombras profundas donde todo parece normal… hasta que notas un detalle imposible (un maniquí que cambió de pose, un reloj congelado en las 8:14, un cliente sin reflejo en el vidrio).</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Cámara animada en primera persona (tú eres el trabajador del turno nocturno): al leer la Regla 1 ves tus manos sosteniendo la hoja arrugada junto a la caja registradora; al llegar la Regla 2 la cámara gira lento hacia el cristal empañado afuera donde una figura alta espera bajo el farol; en la Regla 3 los bombillos del fondo se apagan uno tras otro acercándose hacia ti. Cada regla se vive visualmente en movimiento continuo — nunca una imagen congelada.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (05 · Historias de los Makerulers)</div>
-      <div class="voice-pill"><div class="vname">Recomendada ES · Gemini Charon (tensión contenida) <span class="vid">(gemini:Charon)</span></div><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Gemini Despina (inquietante y clara) <span class="vid">(gemini:Despina)</span></div><audio controls preload="none" src="audio/gemini_Despina_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Tomás (relato nocturno íntimo) <span class="vid">(edge:es-AR-TomasNeural)</span></div><audio controls preload="none" src="audio/edge_es-AR-TomasNeural.mp3"></audio></div>
+      <div class="voice-pill"><div class="vname">⭐ Gustó a Edy (Masculina) · Gonzalo (relato nocturno real) <span class="vid">(edge:es-CO-GonzaloNeural)</span></div><audio controls preload="none" src="audio/edge_es-CO-GonzaloNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">⭐ Gustó a Edy (Femenina) · Gemini Despina (calma perturbadora) <span class="vid">(gemini:Despina)</span></div><audio controls preload="none" src="audio/gemini_Despina_es.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (06 · Tales of the Makerulers)</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · Gemini Orus (narrador de turno nocturno) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Gemini Despina (calma perturbadora) <span class="vid">(gemini:Despina)</span></div><audio controls preload="none" src="audio/gemini_Despina_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Michael (tono relato americano) <span class="vid">(kokoro:am_michael)</span></div><audio controls preload="none" src="audio/kokoro_am_michael.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 155–175 WPM con silencios medidos justo antes de revelar la trampa de una regla, -14 LUFS, diseño sonoro diegético (timbre de ascensor, lluvia sobre vidrio, tic-tac que se atrasa a las 8:14 p. m.).</p>
+      <div class="voice-pill"><div class="vname">Nueva EN nativa (Masculina) · Michael US (testigo de turno nocturno) <span class="vid">(kokoro:am_michael)</span></div><audio controls preload="none" src="audio/kokoro_am_michael.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa (Femenina) · Sonia UK (serena e inquietante) <span class="vid">(edge:en-GB-SoniaNeural)</span></div><audio controls preload="none" src="audio/edge_en-GB-SoniaNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN nativa · Eric US (tensión seca) <span class="vid">(kokoro:am_eric)</span></div><audio controls preload="none" src="audio/kokoro_am_eric.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Sonido ambiental real del lugar (lluvia golpeando vidrio, timbre de puerta automática abriéndose sola, zumbido de nevera, tic-tac que se frena a las 8:14 p. m.) y silencios abruptos justo cuando se rompe una regla.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Abrir con la regla más extraña y cotidiana a la vez (&#x27;Si aceptas el turno de madrugada en la estación de Alder City y el reloj llega a las 8:14, jamás le respondas al guardia que te llama por tu nombre…&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> Conectado orgánicamente al universo After Eight (Alder City, 7:48→8:15 p. m., cero creepypastas recicladas y cero gore barato): 3 a 5 reglas donde dos parecen burocracia normal y una contradice sutilmente a otra, creando una trampa lógica que el espectador intenta descifrar en comentarios, con cierre helado o enlace al video largo.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Ponerte la regla más incómoda en la cara al segundo 0 (&#x27;Si aceptas el turno nocturno en la lavandería de Alder City y la secadora 7 empieza a girar sola a las 8:14, no la abras ni aunque escuches que alguien golpea desde adentro&#x27;).</p>
+      <p><strong>Estructura:</strong> De 3 a 5 reglas conectadas con lógica perversa (una regla contradice sutilmente a otra o te obliga a decidir en quién confiar) + giro final helado que deja al espectador debatiendo en comentarios qué regla rompió el protagonista.</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “Reglas para sobrevivir al turno nocturno en la lavandería de Alder City (la regla 4 contradice a la 1)”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Night-shift rules for the 24-hour diner in Alder City (read rule 4 twice before 8:14 PM)”</div>
+        <div><strong>Título muestra ES:</strong> “Reglas para sobrevivir al turno de madrugada en la lavandería de Alder City (la regla 4 contradice a la 1)”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Night-shift rules for the 24-hour laundromat in Alder City (do not trust rule 4 after 8:14 PM)”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 11.3 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Tiramos a la basura la redacción técnica seca de V1. Aquí va la verdadera dirección artística y narrativa para que Historias de los Makerulers dé auténtico escalofrío y conecte el universo de Alder City (7:48→8:15 p. m.) con AION Games.</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_03_MAKERULERS_RULES_HORROR.png" alt="Par 03 · Terror de Reglas Extrañas (Makerulers / Universo After Eight)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=UgOAIxjyDhQ" target="_blank" rel="noopener">Llama Arts Night Shift (EN · 7.93M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>11.3</strong></td><td class="num">73.6</td><td class="num">1.99</td></tr><tr><td><a href="https://www.youtube.com/watch?v=mjadOE4oGKA" target="_blank" rel="noopener">Voces del Abismo Reglas (ES · 4.58M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>0.0</strong></td><td class="num">32.6</td><td class="num">3.94</td></tr><tr><td><a href="https://www.youtube.com/watch?v=ffD4CvPkYsU" target="_blank" rel="noopener">Jason Thores Cafeteria Rules (EN · 2.80M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>6.7</strong></td><td class="num">68.7</td><td class="num">6.73</td></tr><tr><td><a href="https://www.youtube.com/watch?v=qQA3tzgokw8" target="_blank" rel="noopener">Final Sight Hazmat Rules (EN · 981K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>31.3</strong></td><td class="num">147.7</td><td class="num">23.24</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-04">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 04 · 07 Paciente Cero / 08 Patient Zero</div>
-      <h2>Par 04 · Brote Zombi y Supervivencia (DECISIÓN VISUAL PENDIENTE)</h2>
+      <h2>Par 04 · Brote Zombi y Supervivencia 2D (Paciente Cero / Patient Zero)</h2>
       <div class="handles">ES: <code>@PacienteCeroZombies</code> · EN: <code>@PatientZeroOutbreakFiles</code></div>
     </div>
-    <div class="status-pill">ACTIVO · ELEGIR OPCIÓN A (2D VIRAL) O B (CLÍNICO)</div>
+    <div class="status-pill">☑️ 2D ANIMADO APROBADO · VOZ EN GUY APROBADA</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>18.0</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>131.9</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>18.44</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Hallazgo más sorprendente de toda la auditoría: 4 de 4 ganadores virales de alto alcance tanto en inglés como en español (Nobody Gets In 5.13M con 18.0 cortes/min; Beanie Survives 3.06M con 16.0 cortes/min y mov 30.5; Sr Apocalips1s 545K ES con 21.3 cortes/min; Ultimo refugio zm 128K ES con 16.0 cortes/min) usan exactamente el mismo formato imán: DIARIO DE SUPERVIVENCIA EN 2D EXPRESIVO (un protagonista icónico fácil de reconocer con gorro/bata, alertas de emergencia en el celular, barricadas en puertas/ventanas, inventario de agua y comida, y contador de días). Además tú tienes una ventaja única como biólogo: el rigor epidemiológico real que ningún competidor tiene.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_04_PACIENTE_CERO_ZOMBIES.png" alt="Par 04 · Brote Zombi y Supervivencia (DECISIÓN VISUAL PENDIENTE)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=oXj7bWgRX_I" target="_blank" rel="noopener">Nobody Gets In 30 Days (EN · 5.13M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>18.0</strong></td><td class="num">112.2</td><td class="num">6.62</td></tr><tr><td><a href="https://www.youtube.com/watch?v=1AF04-V4Yao" target="_blank" rel="noopener">Beanie Survives 30th Floor (EN · 3.06M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">138.1</td><td class="num">30.47</td></tr><tr><td><a href="https://www.youtube.com/watch?v=nU7shqbIh8w" target="_blank" rel="noopener">Sr Apocalips1s Escuela (ES · 545K)</a></td><td class="num">854×476 (16:9)</td><td class="num"><strong>21.3</strong></td><td class="num">131.9</td><td class="num">18.44</td></tr><tr><td><a href="https://www.youtube.com/watch?v=jkI9XTwGMRc" target="_blank" rel="noopener">Ultimo refugio zm 7 Días (ES · 128K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">87.0</td><td class="num">10.21</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> OPCIÓN A (Recomendada por datos 4/4): Diario de Supervivencia 2D Animado con ClaudeAnimationBase (p5.brush) + clips 2D de Veo 3.1 + Remotion (personaje icónico recurrente con bata/mochila médica, alertas de celular animadas, planos de barricada y siluetas tras el vidrio, 16–21 cortes/min). OPCIÓN B (Alternativa realista): Diario Clínico Hospitalario realista en Veo 3.1 + postprocesado de cámara médica.</p>
-      <p><strong>Métricas objetivo:</strong> 9:16 y 16:9 · 16–21 cortes/min · Luma 105–138 (alta legibilidad en celular incluso en escenas nocturnas) · Contador diegético sobrio &#x27;Día 1 / Día 4&#x27; sin sobrecargar la pantalla.</p>
-      <p><strong>Subtítulos:</strong> Subtítulos nítidos y rápidos al centro-abajo, combinados con mensajes breves en pantalla de celular/radio dentro de la propia animación.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estilo &#x27;Diario Animado de Supervivencia 2D&#x27;: un protagonista reconocible al instante en todos los capítulos (un joven biólogo/médico con gorro o bata manchada y mochila táctica) dibujado en trazo 2D limpio y muy expresivo sobre escenarios urbanos/hospitalarios en cuarentena. Combinamos escenas animadas de acción (sellando puertas, mirando siluetas por la mirilla, recibiendo alertas de emergencia en la pantalla del celular) con mini-esquemas claros de por qué una decisión te salva o te condena.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Montaje dinámico de 16–20 cambios de escena por minuto con contador limpio de &#x27;Día 1 / Día 4&#x27;, reacciones faciales animadas, barricadas temblando bajo golpes y el sello único tuyo como biólogo: patógenos, vías de contagio, incubación y supervivencia real que ningún otro canal domina.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (07 · Paciente Cero)</div>
-      <div class="voice-pill"><div class="vname">Recomendada ES · Gemini Fenrir (diario tenso de sobreviviente) <span class="vid">(gemini:Fenrir)</span></div><audio controls preload="none" src="audio/gemini_Fenrir_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Jorge (ritmo ágil 2D supervivencia) <span class="vid">(edge:es-MX-JorgeNeural)</span></div><audio controls preload="none" src="audio/edge_es-MX-JorgeNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Gonzalo (tono médico/cercano) <span class="vid">(edge:es-CO-GonzaloNeural)</span></div><audio controls preload="none" src="audio/edge_es-CO-GonzaloNeural.mp3"></audio></div>
+      <div class="voice-pill"><div class="vname">Nueva ES sin repetir · Tomás (diario cercano, tenso y natural) <span class="vid">(edge:es-AR-TomasNeural)</span></div><audio controls preload="none" src="audio/edge_es-AR-TomasNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva ES sin repetir · Gemini Fenrir (superviviente bajo presión) <span class="vid">(gemini:Fenrir)</span></div><audio controls preload="none" src="audio/gemini_Fenrir_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva ES sin repetir · Luis (ritmo rápido y claro latino) <span class="vid">(edge:es-EC-LuisNeural)</span></div><audio controls preload="none" src="audio/edge_es-EC-LuisNeural.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (08 · Patient Zero)</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · Gemini Orus (diario de campo) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Guy (ritmo estilo Beanie Survives) <span class="vid">(edge:en-US-GuyNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-GuyNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Fenrir EN (tensión sobria) <span class="vid">(kokoro:am_fenrir)</span></div><audio controls preload="none" src="audio/kokoro_am_fenrir.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 170–190 WPM en Shorts (sensación de urgencia contenida), -14 LUFS, alertas de emergencia EAS lejanas, golpes en puertas, respiración controlada y radio entrecortada.</p>
+      <div class="voice-pill locked"><div class="vname">🔒 APROBADA POR EDY · Guy US (ritmo estilo Beanie Survives) <span class="vid">(edge:en-US-GuyNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-GuyNeural.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Cadencia ágil de diario grabado a escondidas, alertas EAS breves, golpes secos en puertas metálicas, estática de radio y mezcla limpia a -14 LUFS.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Abrir con la hora exacta y el primer síntoma biológicamente verosímil que nadie en el edificio entiende todavía (&#x27;Día 1, 6:12 a. m.: el paciente de la cama 4 tiene 39.8 °C, pulso en cero y acaba de pedir agua…&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> Estructura por días/horas con decisiones reales de supervivencia (ventilación, vector de contagio, reservas de agua potable, errores humanos creíbles) aprovechando rigor biológico real (periodo de incubación, barreras físicas, triaje) sin sonar a clase teórica.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Entrar por el primer síntoma biológicamente aterrador en el segundo 0 (&#x27;Día 1, 6:12 a. m.: el paciente de la cama 4 tiene 39.8 de fiebre, pulso en cero… y acaba de pedir agua&#x27;).</p>
+      <p><strong>Estructura:</strong> Crónica por días con decisiones tácticas reales (agua potable, ventilación, aislamiento de aerosoles, errores humanos creíbles) y final en tensión que engancha al Día 2.</p>
       <div class="sample-box">
         <div><strong>Título muestra ES:</strong> “Día 1 atrapado en el piso 12 de un hospital durante un brote: por qué sellar las rejillas me salvó la vida”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Day 1 locked on the 12th floor of a quarantine hospital: why taping the vents saved me”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Day 1 trapped on the 12th floor of a quarantine hospital: why taping the air vents kept me alive”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 18.0 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Aprobaste la Opción A (Animación 2D de supervivencia, avalada 4/4 por los referentes millonarios Nobody Gets In 5.13M y Beanie Survives 3.06M) y aprobaste la voz EN Guy. Aquí tienes 3 voces ES completamente frescas y sin repetir en ningún otro canal para cerrar el par.</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_04_PACIENTE_CERO_ZOMBIES.png" alt="Par 04 · Brote Zombi y Supervivencia 2D (Paciente Cero / Patient Zero)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=oXj7bWgRX_I" target="_blank" rel="noopener">Nobody Gets In 30 Days (EN · 5.13M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>18.0</strong></td><td class="num">112.2</td><td class="num">6.62</td></tr><tr><td><a href="https://www.youtube.com/watch?v=1AF04-V4Yao" target="_blank" rel="noopener">Beanie Survives 30th Floor (EN · 3.06M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">138.1</td><td class="num">30.47</td></tr><tr><td><a href="https://www.youtube.com/watch?v=nU7shqbIh8w" target="_blank" rel="noopener">Sr Apocalips1s Escuela (ES · 545K)</a></td><td class="num">854×476 (16:9)</td><td class="num"><strong>21.3</strong></td><td class="num">131.9</td><td class="num">18.44</td></tr><tr><td><a href="https://www.youtube.com/watch?v=jkI9XTwGMRc" target="_blank" rel="noopener">Ultimo refugio zm 7 Días (ES · 128K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">87.0</td><td class="num">10.21</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-05">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 05 · 09 Archivo 2D — Expedientes SCP / 10 SCP Sketch Files 2D</div>
-      <h2>Par 05 · Expedientes SCP 2D Explicativo (+ Nota sobre Curiosidades 2D)</h2>
+      <h2>Par 05 · Expedientes SCP 2D Explicativo (Voz Puck ORDENADA · Cero Reciclaje 096)</h2>
       <div class="handles">ES: <code>Pendiente crear canal YT</code> · EN: <code>Pendiente crear canal YT</code></div>
     </div>
-    <div class="status-pill">2D APROBADO · DECIDIR SLOT CURIOSIDADES 2D</div>
+    <div class="status-pill">☑️ 2D Y VOZ PUCK APROBADOS · ROTACIÓN REAL SCP</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>6.0</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>167.8</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>12.77</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Confirmaste hoy (08:33) que este canal sí va en 2D explicativo, totalmente aparte de Asilo Blackwood. Los 4 videos millonarios auditados (TheRubber 12.02M y 4.88M; SCP Explained 6.61M; SCP Realised 3.74M) muestran por qué ganan: trazo 2D limpio y brillante (luma 158–171), un personaje/narrador 2D recurrente fácil de leer, diagramas sencillos de cómo funciona la anomalía y movimiento constante de viñetas/personajes (mov 11.7–46.4) — nunca fotos estáticas pegadas. Nota importante: estos slots 09/10 pertenecían originalmente a Curiosidades 2D (Cibertales Curiosidades); arriba queda la tarjeta para que decidas si Curiosidades 2D entra como Par 11.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_05_ARCHIVO2D_SCP_EXPLICATIVO.png" alt="Par 05 · Expedientes SCP 2D Explicativo (+ Nota sobre Curiosidades 2D)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=XEjrSZLFxUY" target="_blank" rel="noopener">TheRubber SCP-096 2D (EN · 12.02M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>4.0</strong></td><td class="num">171.4</td><td class="num">11.66</td></tr><tr><td><a href="https://www.youtube.com/watch?v=0qcNiHBvMWM" target="_blank" rel="noopener">SCP Explained SCP-096 2D (EN · 6.61M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>6.0</strong></td><td class="num">158.6</td><td class="num">12.77</td></tr><tr><td><a href="https://www.youtube.com/watch?v=NSK2CC4HXw4" target="_blank" rel="noopener">TheRubber Foundation 2D (EN · 4.88M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>3.3</strong></td><td class="num">167.8</td><td class="num">3.5</td></tr><tr><td><a href="https://www.youtube.com/watch?v=7FBySiRSwsg" target="_blank" rel="noopener">SCP Realised Espacio (ES · 3.74M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>10.2</strong></td><td class="num">80.2</td><td class="num">46.39</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Estilo &#x27;Tinta Editorial Animada&#x27; (híbrido entre TheRubber + SCP Explained): personajes y diagramas consistentes vía Nano Banana 2.1 animados con Veo 3.1 Fast 2D + revelados de trazo con ClaudeAnimationBase (p5.brush) + diagramas limpios en Remotion sincronizados con Librosa. Cero diapositivas muertas.</p>
-      <p><strong>Métricas objetivo:</strong> 9:16 y 16:9 · 12–18 cortes/min en Shorts / 6–10 cambios de plano/min en Largos · Luma 150–175 (papel claro/color plano vibrante para diferenciarlo visualmente al instante de Asilo Blackwood).</p>
-      <p><strong>Subtítulos:</strong> Subtítulos limpios de alto contraste (negro sobre pastel o blanco con borde oscuro nítido), integrando etiquetas minimalistas solo cuando explican una escala o distancia real del expediente.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estilo &#x27;Cómic Explicativo Limpio 2D&#x27; (nivel visual TheRubber / SCP Explained pero con identidad propia): fondos claros y colores sólidos muy legibles en celular (totalmente opuesto a la oscuridad clínica de Asilo Blackwood). Un personaje investigador 2D expresivo y diagramas claros te muestran paso a paso cómo funciona cada anomalía sin jamás caer en diapositivas quietas.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Escenas 2D animadas con movimiento real (pasillos del IKEA infinito alargándose cuando apagan las luces, puertas cerrándose, flechas simples de escala) + cortes limpios cada 3–4 segundos que hacen que hasta alguien que nunca oyó hablar de SCP se enganche en el segundo 1.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (09 · Archivo 2D — Expedientes SCP)</div>
-      <div class="voice-pill"><div class="vname">Recomendada ES · Gemini Zephyr (explicador ágil y claro) <span class="vid">(gemini:Zephyr)</span></div><audio controls preload="none" src="audio/gemini_Zephyr_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Lorenzo (didáctico dinámico) <span class="vid">(edge:es-CL-LorenzoNeural)</span></div><audio controls preload="none" src="audio/edge_es-CL-LorenzoNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Jorge (estilo explicativo popular) <span class="vid">(edge:es-MX-JorgeNeural)</span></div><audio controls preload="none" src="audio/edge_es-MX-JorgeNeural.mp3"></audio></div>
+      <div class="voice-pill locked"><div class="vname">🔒 ORDENADA POR EDY · Gemini Puck (ES vivo, ágil y curioso) <span class="vid">(gemini:Puck)</span></div><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (10 · SCP Sketch Files 2D)</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · Andrew Multilingual (claridad tipo SCP Explained) <span class="vid">(edge:en-US-AndrewMultilingualNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-AndrewMultilingualNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Gemini Zephyr (ritmo ágil) <span class="vid">(gemini:Zephyr)</span></div><audio controls preload="none" src="audio/gemini_Zephyr_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Kokoro Puck EN (narración vivaz) <span class="vid">(kokoro:am_puck)</span></div><audio controls preload="none" src="audio/kokoro_am_puck.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 175–195 WPM, articulación cristalina de divulgador curioso (cero tono fúnebre), -14 LUFS, efectos suaves de trazo de lápiz/papel, sello de carpeta y transiciones sutiles.</p>
+      <div class="voice-pill locked"><div class="vname">🔒 Referencia EN real · Puck EN (producción final en Gemini Puck EN) <span class="vid">(kokoro:am_puck)</span></div><audio controls preload="none" src="audio/kokoro_am_puck.mp3"></audio></div><div class="voice-pill locked"><div class="vname">Alternativa EN nativa · Andrew Multilingual (divulgación clara) <span class="vid">(edge:en-US-AndrewMultilingualNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-AndrewMultilingualNeural.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Tono de divulgador curioso y ágil (jamás fúnebre), efectos sutiles de tinta/carpeta/sello y mezcla nítida a -14 LUFS.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Abrir con una pregunta visual irresistible (&#x27;¿Qué pasa si ves una foto donde SCP-096 mide solo cuatro píxeles en el fondo de una montaña?&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> Explicación clara en 4 pasos: 1) Premisa imposible → 2) Cómo opera la anomalía con ejemplos visuales cotidianos → 3) El incidente real más loco del expediente → 4) Conclusión memorable que invita a ver el siguiente archivo.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Gancho directo de curiosidad universal desde el segundo 0 (&#x27;¿Alguna vez has escuchado del almacén de muebles del que nadie logra salir porque al caer la noche los empleados sin rostro empiezan a cazar?&#x27;).</p>
+      <p><strong>Estructura:</strong> 1) Pregunta irresistible sin jerga rara → 2) Cómo opera el SCP con ejemplos visuales claros → 3) El incidente más increíble registrado en el expediente → 4) Cierre que deja ganas de descubrir el siguiente archivo (rotando miles de SCPs distintos).</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “Por qué 4 píxeles bastaron para desatar a SCP-096: el incidente que cambió el protocolo para siempre”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Why four pixels were enough to trigger SCP-096: the containment failure explained in 2D”</div>
+        <div><strong>Título muestra ES:</strong> “¿Alguna vez escuchaste de SCP-3008? El almacén infinito donde los empleados cazan cuando se apaga la luz”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Have you ever heard of SCP-3008? The infinite store where faceless staff hunt you after closing time”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 6.0 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Aplicadas tus 3 órdenes exactas: (1) formato 2D explicativo aprobado, (2) voz fijada en Puck, y (3) PROHIBIDO repetir siempre a SCP-096 — rotamos por los miles de expedientes fascinantes del universo SCP (SCP-3008 el IKEA infinito, SCP-049 el Doctor de la Plaga, SCP-087 la escalera sin fondo, SCP-5000 por qué la Fundación declaró la guerra a la humanidad, SCP-093 el espejo del disco rojo, SCP-106, SCP-1471, SCP-1730).</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_05_ARCHIVO2D_SCP_EXPLICATIVO.png" alt="Par 05 · Expedientes SCP 2D Explicativo (Voz Puck ORDENADA · Cero Reciclaje 096)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=XEjrSZLFxUY" target="_blank" rel="noopener">TheRubber SCP-096 2D (EN · 12.02M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>4.0</strong></td><td class="num">171.4</td><td class="num">11.66</td></tr><tr><td><a href="https://www.youtube.com/watch?v=0qcNiHBvMWM" target="_blank" rel="noopener">SCP Explained SCP-096 2D (EN · 6.61M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>6.0</strong></td><td class="num">158.6</td><td class="num">12.77</td></tr><tr><td><a href="https://www.youtube.com/watch?v=NSK2CC4HXw4" target="_blank" rel="noopener">TheRubber Foundation 2D (EN · 4.88M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>3.3</strong></td><td class="num">167.8</td><td class="num">3.5</td></tr><tr><td><a href="https://www.youtube.com/watch?v=7FBySiRSwsg" target="_blank" rel="noopener">SCP Realised Espacio (ES · 3.74M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>10.2</strong></td><td class="num">80.2</td><td class="num">46.39</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-06">
   <div class="pair-head">
     <div>
-      <div class="pair-kicker">PAR 06 · 11 La Huerta Arde / 12 Juicy Drama (o Orchard After Dark)</div>
-      <h2>Par 06 · Frutinovelas 3D Serializadas (ES / EN)</h2>
+      <div class="pair-kicker">PAR 06 · 11 La Huerta Arde / 12 Juicy Drama</div>
+      <h2>Par 06 · Frutinovelas 3D Serializadas (Audio Actuado Nativo Veo 3.1)</h2>
       <div class="handles">ES: <code>Pendiente crear canal YT</code> · EN: <code>Pendiente crear canal YT</code></div>
     </div>
-    <div class="status-pill">POR ABRIR · REINGENIERÍA 3D LISTA</div>
+    <div class="status-pill">☑️ AUTONOMÍA CREATIVA · AUDIO NATIVO VEO 3.1</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>21.3</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>143.6</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>20.71</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Los 4 canales de referencia auditados cuadro por cuadro (Fruti Novelas 2.41M con 21.3 cortes/min; El Mundo Fruti Novela 913K; Deon 587K con 22.4 cortes/min; frutapolis 340K) comparten una firma visual y rítmica idéntica: iluminación cálida tipo Pixar/DreamWorks (luma exacto 137–145 en todos), cocina/mercado/plaza hiperdetallada, planos muy cerrados a las expresiones exageradas de las frutas hablando con sincronía labial, y cortes veloces de plano/contraplano (18–23 cortes/min) en cada réplica dramática.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_06_FRUTINOVELAS_3D.png" alt="Par 06 · Frutinovelas 3D Serializadas (ES / EN)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=NR3aQdMGUfs" target="_blank" rel="noopener">Fruti Novelas Mandy (ES · 2.41M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>21.3</strong></td><td class="num">143.6</td><td class="num">20.32</td></tr><tr><td><a href="https://www.youtube.com/watch?v=OtdhY8oJ4mQ" target="_blank" rel="noopener">El Mundo Fruti Novela (ES · 913K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>3.3</strong></td><td class="num">136.9</td><td class="num">11.34</td></tr><tr><td><a href="https://www.youtube.com/watch?v=R7VJG8kLJ3g" target="_blank" rel="noopener">Deon Cocardo y Mangoberto (ES · 587K)</a></td><td class="num">640×480 (16:9)</td><td class="num"><strong>22.4</strong></td><td class="num">144.9</td><td class="num">22.83</td></tr><tr><td><a href="https://www.youtube.com/watch?v=CWIzHDLdXuM" target="_blank" rel="noopener">frutapolis Cocardo (ES/EN · 340K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>5.3</strong></td><td class="num">137.9</td><td class="num">20.71</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Hojas de personaje fijas en Nano Banana 2.1 (3 a 4 frutas protagonistas recurrentes con atuendos/rasgos inconfundibles) + animación 3D hablada con Veo 3.1 Fast (modo Ingredients/Reference para mantener la cara exacta de cada fruta entre tomas) + montaje plano/contraplano en Remotion al ritmo de cada diálogo.</p>
-      <p><strong>Métricas objetivo:</strong> 9:16 prioritario (Shorts serializados Cap. 1, 2, 3) · 18–23 cortes/min · Luma 135–150 (colores saturados jugosos) · Movimiento expresivo 18–25.</p>
-      <p><strong>Subtítulos:</strong> Subtítulos grandes legibles con color distinto por personaje (ej. blanco protagonista, amarillo rival) para que se entienda la discusión incluso sin sonido.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Telenovela 3D cálida estilo película animada Pixar/DreamWorks ambientada en cocinas, mercados, neveras-mansión y licuadoras peligrosas. Elenco fijo de 4 frutas con rostros, vestuario y personalidades inconfundibles (Don Aguacate millonario, Doña Fresa traicionera, el Mango galán del frutero y Doña Cebolla la vecina chismosa) que el público reconoce al instante episodio tras episodio.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Montaje ágil plano/contraplano (18–22 cortes por minuto): primeros planos exagerados de ojos llorosos, cejas levantadas, cachetadas dramáticas con rodajas, zooms súbitos de telenovela y sincronía labial real nativa de Veo 3.1.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (11 · La Huerta Arde)</div>
-      <div class="voice-pill"><div class="vname">Protagonista ES · Gemini Kore (expresiva/telenovela) <span class="vid">(gemini:Kore)</span></div><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Rival/Villano ES · Gemini Gacrux (grave dramático) <span class="vid">(gemini:Gacrux)</span></div><audio controls preload="none" src="audio/gemini_Gacrux_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Chismosa/Amiga ES · Gemini Leda (chispa rápida) <span class="vid">(gemini:Leda)</span></div><audio controls preload="none" src="audio/gemini_Leda_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Salomé CO (calidez caribeña) <span class="vid">(edge:es-CO-SalomeNeural)</span></div><audio controls preload="none" src="audio/edge_es-CO-SalomeNeural.mp3"></audio></div>
-      <div class="voice-col-title" style="margin-top:10px;">Inglés (12 · Juicy Drama (o Orchard After Dark))</div>
-      <div class="voice-pill"><div class="vname">Lead EN · Gemini Kore (soap-opera drama) <span class="vid">(gemini:Kore)</span></div><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Villain EN · Gemini Charon (rich dramatic bass) <span class="vid">(gemini:Charon)</span></div><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alt EN · Kokoro Kore (punchy dialogue) <span class="vid">(kokoro:af_kore)</span></div><audio controls preload="none" src="audio/kokoro_af_kore.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> Reparto multi-voz real (mínimo 2–3 voces por episodio, jamás un solo narrador plano), 175–200 WPM, -14 LUFS, acordes de guitarra/violín de telenovela, golpes cómicos de sartén y gasp dramáticos sincronizados con Librosa.</p>
+      <div class="voice-pill native-veo"><div class="vname">🎙️ AUDIO ACTUADO NATIVO DE VEO 3.1 (ES) — Las frutas hablan y actúan directamente en el render de Google Flow con sincronía labial exacta (0 TTS encima).</div></div>
+      <div class="voice-col-title" style="margin-top:10px;">Inglés (12 · Juicy Drama)</div>
+      <div class="voice-pill native-veo"><div class="vname">🎙️ NATIVE ACTED VEO 3.1 DIALOGUE (EN) — Full lip-synced soap-opera acting directly inside each Flow video clip ($0.00 extra).</div></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Actuación multi-personaje nativa en Veo 3.1 + subtítulos de color por personaje (blanco protagonista / amarillo rival) + acordes cortos de guitarra/violín de telenovela en los giros.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Entrar en medio de la traición o el escándalo en el segundo 0 (&#x27;¡Te vi entrando a la licuadora con el Mango de la esquina, Aguacate!&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> Melodrama latino en episodios de 45–65 segundos con elenco recurrente reconocible (el público vuelve por los personajes, no por chistes sueltos), 2 giros absurdos pero emocionalmente serios y cierre en suspenso exacto (&#x27;Parte 2 mañana&#x27;).</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Entrar en pleno escándalo en el segundo 0 (&#x27;¡Te vi entrando a la licuadora con el Mango de la esquina, Aguacate!&#x27;).</p>
+      <p><strong>Estructura:</strong> Micro-capítulos serializados de 45–60s con drama exagerado pero tomado completamente en serio por las frutas, 2 giros cómico-dramáticos y cierre en suspenso (&#x27;Capítulo 2 mañana&#x27;).</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “Don Aguacate descubre que su novia Fresa se fue a vivir al refrigerador del vecino · Cap. 1”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Mr. Avocado catches Strawberry moving into the Mango&#x27;s penthouse fridge · Ep. 1”</div>
+        <div><strong>Título muestra ES:</strong> “Don Aguacate descubre a Fresa saliendo de la nevera del vecino · Cap. 1”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Mr. Avocado catches Strawberry sneaking out of Mango&#x27;s penthouse fridge · Ep. 1”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 21.3 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Aplicamos tu decisión brillante: en lugar de pegar TTS encima de frutas 3D, producimos los diálogos directamente con el AUDIO ACTUADO NATIVO DE VEO 3.1 en Google Flow (sincronía labial exacta, tonos dramáticos reales en español e inglés y SFX ambientales integrados dentro de tus créditos actuales a $0.00 extra).</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_06_FRUTINOVELAS_3D.png" alt="Par 06 · Frutinovelas 3D Serializadas (Audio Actuado Nativo Veo 3.1)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=NR3aQdMGUfs" target="_blank" rel="noopener">Fruti Novelas Mandy (ES · 2.41M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>21.3</strong></td><td class="num">143.6</td><td class="num">20.32</td></tr><tr><td><a href="https://www.youtube.com/watch?v=OtdhY8oJ4mQ" target="_blank" rel="noopener">El Mundo Fruti Novela (ES · 913K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>3.3</strong></td><td class="num">136.9</td><td class="num">11.34</td></tr><tr><td><a href="https://www.youtube.com/watch?v=R7VJG8kLJ3g" target="_blank" rel="noopener">Deon Cocardo y Mangoberto (ES · 587K)</a></td><td class="num">640×480 (16:9)</td><td class="num"><strong>22.4</strong></td><td class="num">144.9</td><td class="num">22.83</td></tr><tr><td><a href="https://www.youtube.com/watch?v=CWIzHDLdXuM" target="_blank" rel="noopener">frutapolis Cocardo (ES/EN · 340K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>5.3</strong></td><td class="num">137.9</td><td class="num">20.71</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-07">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 07 · 13 Warhammer 40K — Lore Files (ES) / 14 Warhammer 40K — Lore Files (EN)</div>
-      <h2>Par 07 · Warhammer 40K Grimdark 2D Animado (Voz Puck BLOQUEADA)</h2>
+      <h2>Par 07 · Warhammer 40K Grimdark 2D Animado (MUESTRA REAL VEO 3.1 + PUCK)</h2>
       <div class="handles">ES: <code>@Warhammer40KLoreFilesES</code> · EN: <code>@Warhammer40KLoreFilesEN</code></div>
     </div>
-    <div class="status-pill">ACTIVO · REEMPLAZAR SLIDESHOW POR ANIMACIÓN REAL</div>
+    <div class="status-pill">🔥 MUESTRA REAL ANIMADA VEO 3.1 LISTA</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>22.9</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>140.5</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>27.2</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  <div class="inline-vid-grid"><div class="inline-vid"><div class="vid-title">🎬 Muestra Real #1 · Warhammer 40K: Los Tiránidos (ES · Veo 3.1 Fast ANIMADO + Puck)</div><div class="vid-sub">28s · 4 escenas 100% animadas en Google Flow Veo 3.1 Fast (0 imágenes quietas!) · Voz Puck bloqueada</div><video controls playsinline preload="metadata" src="video_samples/sample_13_warhammer40k_veo31_es.mp4"></video></div></div>
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Limpiado 100% del ruido absurdo anterior (Vegeta Dragon Ball y talking heads de 256×144). Los 4 referentes reales auditados (CarbotAnimations 3.13M con 30.0 cortes/min y mov 41.3; Spine_apples 2.59M con 22.9 cortes/min y luma 78.5; Mini Lore ES 1.08M con 22.4 cortes/min y mov 27.2; KrakDuk 1.84M) muestran por qué nuestro prototipo de los Tiránidos salió tan flojo: nosotros pusimos 12 PNGs quietos (8 cortes/min) mientras los ganadores mantienen 22–30 cortes/min con acción animada real, siluetas icónicas de facciones (Tiránidos, Marines Espaciales, Necrones, Guardias) e ironía grimdark filosa.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_07_WARHAMMER40K_2D_ANIM.png" alt="Par 07 · Warhammer 40K Grimdark 2D Animado (Voz Puck BLOQUEADA)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=LSM7AF2Rvbc" target="_blank" rel="noopener">CarbotAnimations SM2 2D (EN · 3.13M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>30.0</strong></td><td class="num">140.5</td><td class="num">41.26</td></tr><tr><td><a href="https://www.youtube.com/watch?v=eExoHe4XxvA" target="_blank" rel="noopener">Spine_apples Lore vs Play (EN · 2.59M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>22.9</strong></td><td class="num">78.5</td><td class="num">16.84</td></tr><tr><td><a href="https://www.youtube.com/watch?v=Qn4ZC0ykkq0" target="_blank" rel="noopener">KrakDuk Fall of Cadia 2D (EN · 1.84M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>4.7</strong></td><td class="num">206.4</td><td class="num">0.0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=uCVzdxGriz0" target="_blank" rel="noopener">Mini Lore Emperador 2D (ES · 1.08M)</a></td><td class="num">480×854 (9:16)</td><td class="num"><strong>22.4</strong></td><td class="num">94.5</td><td class="num">27.2</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Hojas de facción grimdark en Nano Banana 2.1 (estética 2D cartoon adulto oscuro con línea gruesa + sombras marcadas) + ANIMACIÓN REAL con Veo 3.1 Fast (23,851 créditos disponibles en Flow: hordas moviéndose, bólteres disparando, naves colmena entrando a órbita) + VFX procedurales de patch-gg/pixelfx (chispas, plasma, explosiones) + impactos sincronizados con Librosa en Remotion. CERO slideshows estáticos.</p>
-      <p><strong>Métricas objetivo:</strong> Shorts (60–90s) y Largos (8–12 min): 20–26 cortes/min en Shorts · Luma 80–115 (atmósfera grimdark con acentos de plasma/fuego/biómasa muy contrastados) · Movimiento real 20–35.</p>
-      <p><strong>Subtítulos:</strong> Tipografía limpia de impacto estilo cómic/militar en tercio inferior sin recuadros ni barras HUD.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estética &#x27;Novela Gráfica Grimdark Adulta en Movimiento&#x27;: tinta negra marcada, catedrales góticas oscuras, oro desgastado, fuego carmesí y siluetas inconfundibles de cada facción (Tiránidos hueso y violeta, Marines Espaciales cobalto/oro, Necrones esmeralda, Orkos brutales) — fiel al lore y al filo visual de CarbotAnimations / Spine_apples / Mini Lore.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Animación real escena por escena en Veo 3.1 Fast con humo, chispas, ráfagas de bólter, criaturas abalanzándose y cámara dinámica + subtítulos de impacto blanco/dorado en tercio inferior sin ninguna barra HUD.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (13 · Warhammer 40K — Lore Files (ES))</div>
-      <div class="voice-pill locked"><div class="vname">🔒 BLOQUEADA OFICIAL · Gemini Puck (ES) <span class="vid">(gemini:Puck)</span></div><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div>
+      <div class="voice-pill locked"><div class="vname">🔒 BLOQUEADA OFICIAL · Gemini Puck (ES — escuchable ya en el video muestra) <span class="vid">(gemini:Puck)</span></div><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (14 · Warhammer 40K — Lore Files (EN))</div>
-      <div class="voice-pill locked"><div class="vname">🔒 BLOQUEADA OFICIAL · Gemini Puck (EN) <span class="vid">(gemini:Puck)</span></div><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> Voz Gemini Puck inamovible (DIR-RULE-001) en ambos idiomas, 175–195 WPM, -14 LUFS, percusión industrial grave baja, descargas de bólter y rugidos xenos sincronizados al frame de impacto.</p>
+      <div class="voice-pill locked"><div class="vname">🔒 Referencia EN real · Puck EN (producción final en Gemini Puck EN) <span class="vid">(kokoro:am_puck)</span></div><audio controls preload="none" src="audio/kokoro_am_puck.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Voz Gemini Puck bloqueada (DIR-RULE-001) en ambos idiomas, -14 LUFS, percusión industrial grave baja y efectos de combate sincronizados en cada golpe.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Abrir con la brutalidad absurda del universo 40K en 2 segundos (&#x27;Los Tiránidos no conquistan planetas para gobernarlos: se beben hasta el océano y dejan una roca pelada…&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> Rigurosidad total de lore (sin inventar términos falsos del canon 40K) explicada con ironía ácida y comparaciones humanas memorables: 1) Concepto salvaje → 2) Escala absurda en números reales del lore → 3) Ejemplo de batalla icónica (Macragge, Cadia, Baal) → 4) Remate irónico que activa el debate fanático en comentarios.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Soltar la escala absurda y brutal de 40K en 2 segundos (&#x27;Si el cielo de tu planeta se queda sin estrellas en pleno mediodía, ya estás muerto: acaba de llegar una Flota Enjambre Tiránida&#x27;).</p>
+      <p><strong>Estructura:</strong> Rigor real de lore (sin inventar términos) + ritmo afilado: premisa salvaje → mecánica letal de la facción → detalle aterrador del canon → cierre épico que enciende debate entre fans.</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “Por qué los Tiránidos son la única facción de Warhammer 40K que ya viene huyendo de algo peor”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Why the Tyranids don&#x27;t want your planet — they want the oceans, the dirt, and your bones”</div>
+        <div><strong>Título muestra ES:</strong> “Si el cielo pierde las estrellas al mediodía, ya estás muerto: así devoran un planeta los Tiránidos”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “If the sky loses every star at noon, you are already dead: how Tyranids strip a planet bare”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 22.9 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Enterramos para siempre los slideshows estáticos de PNGs. Aquí arriba puedes reproducir la primera prueba real de Warhammer 40K hecha con 4 escenas completamente animadas en Veo 3.1 Fast (bionaves descendiendo entre relámpagos, Tirano de Enjambre rugiendo, Marines disparando lanzallamas contra hordas y la galaxia rodeada por el Gran Devorador) junto a tu voz bloqueada Puck.</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_07_WARHAMMER40K_2D_ANIM.png" alt="Par 07 · Warhammer 40K Grimdark 2D Animado (MUESTRA REAL VEO 3.1 + PUCK)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=LSM7AF2Rvbc" target="_blank" rel="noopener">CarbotAnimations SM2 2D (EN · 3.13M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>30.0</strong></td><td class="num">140.5</td><td class="num">41.26</td></tr><tr><td><a href="https://www.youtube.com/watch?v=eExoHe4XxvA" target="_blank" rel="noopener">Spine_apples Lore vs Play (EN · 2.59M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>22.9</strong></td><td class="num">78.5</td><td class="num">16.84</td></tr><tr><td><a href="https://www.youtube.com/watch?v=Qn4ZC0ykkq0" target="_blank" rel="noopener">KrakDuk Fall of Cadia 2D (EN · 1.84M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>4.7</strong></td><td class="num">206.4</td><td class="num">0.0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=uCVzdxGriz0" target="_blank" rel="noopener">Mini Lore Emperador 2D (ES · 1.08M)</a></td><td class="num">480×854 (9:16)</td><td class="num"><strong>22.4</strong></td><td class="num">94.5</td><td class="num">27.2</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-08">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 08 · 15 Lord of Lore (ES) / 16 Lord of Lore (EN)</div>
-      <h2>Par 08 · Lore de Videojuegos 2D (Lord of Lore ES / EN)</h2>
+      <h2>Par 08 · Lord of Lore — Libros, Películas, Series Y Videojuegos (ES / EN)</h2>
       <div class="handles">ES: <code>Pendiente crear canal YT</code> · EN: <code>Pendiente crear canal YT</code></div>
     </div>
-    <div class="status-pill">POR ABRIR · 2D ESTILIZADO + PIXELFX</div>
+    <div class="status-pill">REFORMULADO · LIBROS + CINE + SERIES + JUEGOS</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>26.2</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>116.9</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>30.65</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Los 4 referentes de alto alcance verificados cuadro por cuadro (Brawl Stars Sirius Lore 11.86M con 26.2 cortes/min y mov 53.1; ViperSLASH FNAF 9.46M con 32.0 cortes/min; Ninja Kiwi Bloons Lore 1.18M; ComicHenry Hollow Knight ES 244K con 23.3 cortes/min y mov 30.7) confirman que el nicho de lore gamer 2D vive de dos cosas: ritmo frenético de montaje (23–32 cortes/min) y siluetas/estéticas instantáneamente reconocibles del juego que ama la comunidad (Hollow Knight, Elden Ring, FNAF, Resident Evil, Dark Souls).</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_08_LORD_OF_LORE_GAMING_2D.png" alt="Par 08 · Lore de Videojuegos 2D (Lord of Lore ES / EN)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=d-NtBVjvP6Y" target="_blank" rel="noopener">Brawl Stars Sirius Lore 2D (EN · 11.86M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>26.2</strong></td><td class="num">64.8</td><td class="num">53.11</td></tr><tr><td><a href="https://www.youtube.com/watch?v=vPU1qOPU9v0" target="_blank" rel="noopener">ViperSLASH FNAF Lore 2D (EN · 9.46M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>32.0</strong></td><td class="num">116.9</td><td class="num">15.77</td></tr><tr><td><a href="https://www.youtube.com/watch?v=ju4n5PmjhSM" target="_blank" rel="noopener">Ninja Kiwi Bloons Lore 2D (EN · 1.18M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>7.3</strong></td><td class="num">189.1</td><td class="num">20.09</td></tr><tr><td><a href="https://www.youtube.com/watch?v=cvbMklCHM8o" target="_blank" rel="noopener">ComicHenry Hollow Knight (ES · 244K)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>23.3</strong></td><td class="num">98.9</td><td class="num">30.65</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Animación 2D estilizada en Veo 3.1 Fast a partir de keyframes de personajes/jefes en Nano Banana 2.1 + insertos cinéticos tipo mapa/pixel-art con Remotion + destellos/hechizos/partículas con patch-gg/pixelfx + cortes al beat con Librosa.</p>
-      <p><strong>Métricas objetivo:</strong> 9:16 y 16:9 · 22–28 cortes/min en Shorts · Luma 85–135 (contraste fuerte silueta + luz de jefe/escenario) · Movimiento 25–45.</p>
-      <p><strong>Subtítulos:</strong> Subtítulos ágiles con micro-énfasis en nombres de jefes, objetos y lugares del lore para fijar retención en audiencia gamer.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estética &#x27;Crónica Épica Híbrida&#x27;: alterna ilustraciones animadas de alta fantasía/ciencia ficción (mostrando cómo describe el LIBRO original a los Caminantes Blancos, a Euron Greyjoy o a los Gusanos de Arena de Dune) con cortes ágiles de comparación visual contra la versión de la serie/película o el videojuego.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Escenas animadas en Veo 3.1 Fast con mapas que se iluminan, armaduras heladas brillando en tormentas de nieve, comparaciones lado a lado &#x27;En la serie vs. En el libro&#x27; y ritmo atrapante sin tiempos muertos.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (15 · Lord of Lore (ES))</div>
-      <div class="voice-pill"><div class="vname">Recomendada ES · Gemini Algenib (narrador gamer con carácter) <span class="vid">(gemini:Algenib)</span></div><audio controls preload="none" src="audio/gemini_Algenib_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Gemini Zephyr (ágil y cercano) <span class="vid">(gemini:Zephyr)</span></div><audio controls preload="none" src="audio/gemini_Zephyr_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Jorge (estilo comunidad gamer latam) <span class="vid">(edge:es-MX-JorgeNeural)</span></div><audio controls preload="none" src="audio/edge_es-MX-JorgeNeural.mp3"></audio></div>
+      <div class="voice-pill"><div class="vname">Nueva ES sin repetir · Gemini Algenib (narrador de sagas épicas) <span class="vid">(gemini:Algenib)</span></div><audio controls preload="none" src="audio/gemini_Algenib_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva ES sin repetir · Álvaro (cronista literario y cine) <span class="vid">(edge:es-ES-AlvaroNeural)</span></div><audio controls preload="none" src="audio/edge_es-ES-AlvaroNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva ES sin repetir · Sebastián (ágil y envolvente) <span class="vid">(edge:es-VE-SebastianNeural)</span></div><audio controls preload="none" src="audio/edge_es-VE-SebastianNeural.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (16 · Lord of Lore (EN))</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · Andrew (lore directo y atrapante) <span class="vid">(edge:en-US-AndrewNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-AndrewNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Gemini Algenib (épico contenido) <span class="vid">(gemini:Algenib)</span></div><audio controls preload="none" src="audio/gemini_Algenib_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Kokoro Puck EN (dinámico) <span class="vid">(kokoro:am_puck)</span></div><audio controls preload="none" src="audio/kokoro_am_puck.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 180–200 WPM, -14 LUFS, cama synthwave/orquestal oscura libre de copyright según el juego + efectos sonoros tipo interfaz/espada/ambiente con Librosa.</p>
+      <div class="voice-pill"><div class="vname">Nueva EN nativa · Ryan UK (cronista de fantasía y cine) <span class="vid">(edge:en-GB-RyanNeural)</span></div><audio controls preload="none" src="audio/edge_en-GB-RyanNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa · Daniel UK (profundo estilo documental lore) <span class="vid">(kokoro:bm_daniel)</span></div><audio controls preload="none" src="audio/kokoro_bm_daniel.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa · Roger US (narrador épico sólido) <span class="vid">(edge:en-US-RogerNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-RogerNeural.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Narración apasionada de conocedor real de sagas (cero tono robótico), música orquestal/synth sutil libre de derechos adaptada al universo del episodio y mezcla a -14 LUFS.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Destapar un secreto oculto en un detalle que casi todos los jugadores pasaron de largo (&#x27;El jefe más fácil de Hollow Knight en realidad te está pidiendo que lo detengas antes de que pierda la mente…&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> 1) Dato oculto o tragedia desconocida del personaje/jefe → 2) Pista real dentro del juego (diálogo, descripción de ítem o escenario) → 3) Reconstrucción rápida del pasado → 4) Giro emocional que te hace mirar esa batalla distinto.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Contrastar lo que el público vio en pantalla contra el secreto brutal del libro o del lore oculto (&#x27;En la serie parecían zombis de hielo, pero en los libros de George R. R. Martin los Caminantes Blancos hablan, se ríen de los humanos y visten armaduras que desaparecen en la nieve…&#x27;).</p>
+      <p><strong>Estructura:</strong> 1) Lo que todos creen por la película/serie/juego → 2) Lo que dice de verdad el libro o el lore profundo → 3) La escena o dato más impactante que dejaron fuera → 4) Pregunta que divide al fandom en comentarios.</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “El secreto más triste de Hollow Knight estaba escondido en la música del jefe final”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “The darkest secret in Hollow Knight was hiding inside the final boss theme all along”</div>
+        <div><strong>Título muestra ES:</strong> “Qué son en realidad los Caminantes Blancos en los libros frente a la serie (mucho más aterradores)”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “What the White Walkers actually are in the books vs the TV show — and why HBO cut the scariest part”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 26.2 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Aplicada tu corrección al 100%: descartamos reducir este canal a referentes débiles como Brawl Stars o Bloons. Lord of Lore es un canal mayor de LORE PROFUNDO UNIVERSAL: compara y revela secretos de libros vs películas, series y grandes videojuegos (Canción de Hielo y Fuego / Caminantes Blancos en los libros frente a la serie, Dune, El Señor de los Anillos, Star Wars, Elden Ring, Berserk, Witcher, Halo).</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_08_LORD_OF_LORE_GAMING_2D.png" alt="Par 08 · Lord of Lore — Libros, Películas, Series Y Videojuegos (ES / EN)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=d-NtBVjvP6Y" target="_blank" rel="noopener">Brawl Stars Sirius Lore 2D (EN · 11.86M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>26.2</strong></td><td class="num">64.8</td><td class="num">53.11</td></tr><tr><td><a href="https://www.youtube.com/watch?v=vPU1qOPU9v0" target="_blank" rel="noopener">ViperSLASH FNAF Lore 2D (EN · 9.46M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>32.0</strong></td><td class="num">116.9</td><td class="num">15.77</td></tr><tr><td><a href="https://www.youtube.com/watch?v=ju4n5PmjhSM" target="_blank" rel="noopener">Ninja Kiwi Bloons Lore 2D (EN · 1.18M)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>7.3</strong></td><td class="num">189.1</td><td class="num">20.09</td></tr><tr><td><a href="https://www.youtube.com/watch?v=cvbMklCHM8o" target="_blank" rel="noopener">ComicHenry Hollow Knight (ES · 244K)</a></td><td class="num">426×240 (16:9)</td><td class="num"><strong>23.3</strong></td><td class="num">98.9</td><td class="num">30.65</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-09">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 09 · 17 Bestiario Prohibido / 18 Forbidden Bestiary</div>
-      <h2>Par 09 · Mitología y Monstruos 2D (Bestiario Prohibido / Forbidden Bestiary)</h2>
+      <h2>Par 09 · Mitología y Monstruos 2D (Bestiario Prohibido · Tono Vivo Tipo Puck)</h2>
       <div class="handles">ES: <code>Pendiente crear canal YT</code> · EN: <code>Pendiente crear canal YT</code></div>
     </div>
-    <div class="status-pill">POR ABRIR · CÓDICE OSCURO ANIMADO 2D</div>
+    <div class="status-pill">CORREGIDO · ESTILO VIVO ANIMADO (CERO SUSURRO)</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>8.0</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>197.3</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>26.52</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Los 4 referentes millonarios auditados muestran las 4 técnicas ganadoras del nicho: TED-Ed (9.46M, animación 2D editorial de museo, mov 26.5), Mythology &amp; Fiction Explained (9.12M, arte fantástico pictórico oscuro con paneos, luma 102.8), TikTak Draw (5.36M ES, trazo vivo dibujado a mano en pantalla) y Palito-Logía (1.95M ES, 20.7 cortes/min, mov 47.3, alternando pintura clásica con golpes tipográficos rojo/negro de alto impacto). Unir el arte de códice ilustrado con movimiento real 2D y golpes tipográficos nos da identidad única superior.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_09_BESTIARIO_MITOLOGIA_2D.png" alt="Par 09 · Mitología y Monstruos 2D (Bestiario Prohibido / Forbidden Bestiary)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=XvUHcsZOhJ8" target="_blank" rel="noopener">TED-Ed Myth of Arachne 2D (EN · 9.46M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>8.0</strong></td><td class="num">182.4</td><td class="num">26.52</td></tr><tr><td><a href="https://www.youtube.com/watch?v=Q9pr2Xxaagw" target="_blank" rel="noopener">Mythology &amp; Fiction Medusa (EN · 9.12M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>2.7</strong></td><td class="num">102.8</td><td class="num">18.22</td></tr><tr><td><a href="https://www.youtube.com/watch?v=E8Fek_32tIc" target="_blank" rel="noopener">TikTak Draw Medusa 2D (ES · 5.36M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>6.7</strong></td><td class="num">225.1</td><td class="num">15.26</td></tr><tr><td><a href="https://www.youtube.com/watch?v=4Zznp8q9JTA" target="_blank" rel="noopener">Palito-Logia Criaturas 2D (ES · 1.95M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>20.7</strong></td><td class="num">197.3</td><td class="num">47.3</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Estilo &#x27;Códice Vivo&#x27;: ilustraciones de criaturas míticas en Nano Banana 2.1 animadas con Veo 3.1 Fast (ojos brillando, alas, fuego, agua, niebla) + revelados de trazo en tinta con ClaudeAnimationBase (p5.brush) + brasas/partículas de patch-gg/pixelfx + breves golpes tipográficos limpios en Remotion al estilo Palito-Logía (máx. 2–3 palabras clave).</p>
-      <p><strong>Métricas objetivo:</strong> 9:16 y 16:9 · 14–20 cortes/min en Shorts · Luma 95–135 (pergamino sombrío / oro / carmesí / tinta negra) · Movimiento real 18–30.</p>
-      <p><strong>Subtítulos:</strong> Tipografía serif/editorial elegante de alta legibilidad con acento dorado o carmesí en el nombre de la criatura y la mitología de origen.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estilo &#x27;Bestiario Ilustrado que Cobra Vida&#x27;: criaturas mitológicas de todo el mundo (japonesas, griegas, nórdicas, aztecas, andinas/caribeñas) dibujadas en arte 2D expresivo con colores ricos (oro, tinta, carmesí, turquesa) sobre fondos de códice antiguo que se transforman en acción animada real.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Combinamos criaturas en movimiento real (alas batiendo, ojos encendiéndose, un esqueleto gigante asomando sobre un pueblo japonés) con golpes tipográficos rápidos de 2 palabras y comparaciones de tamaño divertidas/impactantes que retienen al instante.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (17 · Bestiario Prohibido)</div>
-      <div class="voice-pill"><div class="vname">Recomendada ES · Gemini Achernar (códice mítico envolvente) <span class="vid">(gemini:Achernar)</span></div><audio controls preload="none" src="audio/gemini_Achernar_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Gemini Charon (cronista oscuro) <span class="vid">(gemini:Charon)</span></div><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Álvaro (documental mitológico) <span class="vid">(edge:es-ES-AlvaroNeural)</span></div><audio controls preload="none" src="audio/edge_es-ES-AlvaroNeural.mp3"></audio></div>
+      <div class="voice-pill"><div class="vname">⭐ Referencia pedida por Edy · Gemini Puck (energía viva y carismática) <span class="vid">(gemini:Puck)</span></div><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva ES sin repetir · Gemini Zephyr (brillante, ágil y expresiva) <span class="vid">(gemini:Zephyr)</span></div><audio controls preload="none" src="audio/gemini_Zephyr_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva ES sin repetir · Alex (narrador animado entusiasta) <span class="vid">(edge:es-PE-AlexNeural)</span></div><audio controls preload="none" src="audio/edge_es-PE-AlexNeural.mp3"></audio></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (18 · Forbidden Bestiary)</div>
-      <div class="voice-pill"><div class="vname">Recomendada EN · George UK (cronista de bestiario) <span class="vid">(kokoro:bm_george)</span></div><audio controls preload="none" src="audio/kokoro_bm_george.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Gemini Achernar (atmósfera mítica) <span class="vid">(gemini:Achernar)</span></div><audio controls preload="none" src="audio/gemini_Achernar_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa EN · Ryan UK (narración clásica) <span class="vid">(edge:en-GB-RyanNeural)</span></div><audio controls preload="none" src="audio/edge_en-GB-RyanNeural.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 160–180 WPM con cadencia narrativa de leyenda oral, -14 LUFS, cuerdas étnicas/percusión ritual suave según cultura (nórdica, griega, japonesa, andina/caribeña) + SFX orgánicos.</p>
+      <div class="voice-pill"><div class="vname">Nueva EN nativa · Liam CA (energía animada tipo storyteller) <span class="vid">(edge:en-CA-LiamNeural)</span></div><audio controls preload="none" src="audio/edge_en-CA-LiamNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa · Fable UK (espíritu vivo de fábulas y bestias) <span class="vid">(kokoro:bm_fable)</span></div><audio controls preload="none" src="audio/kokoro_bm_fable.mp3"></audio></div><div class="voice-pill"><div class="vname">Nueva EN nativa · Natasha AU (chispa narrativa brillante) <span class="vid">(edge:en-AU-NatashaNeural)</span></div><audio controls preload="none" src="audio/edge_en-AU-NatashaNeural.mp3"></audio></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> 175–195 WPM con energía alta, ironía ligera y asombro real (cero susurro fúnebre), percusión étnica ligera según la mitología y mezcla a -14 LUFS.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Derribar el mito popular de Disney/Hollywood en el segundo 0 (&#x27;Medusa no nació monstruo ni fue la villana: la castigaron por sobrevivir a un dios…&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> 1) Contraste inmediato contra la versión comercial → 2) Rasgo físico/regla aterradora de la criatura según la fuente antigua real → 3) Cómo la enfrentaban o temían los antiguos → 4) Moraleja oscura o paralelo con otras mitologías del mundo.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Romper el mito suavizado de Hollywood en el segundo 0 (&#x27;Si crees que los unicornios eran caballos tiernos con brillitos, espera a ver qué hacía el original en los textos antiguos…&#x27;).</p>
+      <p><strong>Estructura:</strong> 1) Choque inmediato contra la versión Disney → 2) Habilidades y reglas locas de la criatura según el mito real → 3) Cómo intentaban sobrevivir los antiguos → 4) Remate memorable comparándolo con otra cultura.</p>
       <div class="sample-box">
-        <div><strong>Título muestra ES:</strong> “El Gashadokuro de Japón: el esqueleto de 15 metros que solo escuchas cuando ya es tarde”</div>
-        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Japan&#x27;s Gashadokuro: the 50-foot starving skeleton you only hear when it is already behind you”</div>
+        <div><strong>Título muestra ES:</strong> “El Gashadokuro de Japón: el esqueleto gigante de 15 metros que solo escuchas cuando ya está detrás de ti”</div>
+        <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “Japan&#x27;s Gashadokuro: the 50-foot starving skeleton you only hear when it is already right behind you”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 8.0 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Corregido exactamente como pediste: en un canal animado de mitología y criaturas NO encajan voces de terror susurrado. Cambiamos a narración viva, brillante y carismática (con la energía de Puck, al estilo dinámico de Palito-Logía 1.95M y TikTak Draw 5.36M pero con arte de bestiario animado mucho más rico).</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_09_BESTIARIO_MITOLOGIA_2D.png" alt="Par 09 · Mitología y Monstruos 2D (Bestiario Prohibido · Tono Vivo Tipo Puck)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=XvUHcsZOhJ8" target="_blank" rel="noopener">TED-Ed Myth of Arachne 2D (EN · 9.46M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>8.0</strong></td><td class="num">182.4</td><td class="num">26.52</td></tr><tr><td><a href="https://www.youtube.com/watch?v=Q9pr2Xxaagw" target="_blank" rel="noopener">Mythology &amp; Fiction Medusa (EN · 9.12M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>2.7</strong></td><td class="num">102.8</td><td class="num">18.22</td></tr><tr><td><a href="https://www.youtube.com/watch?v=E8Fek_32tIc" target="_blank" rel="noopener">TikTak Draw Medusa 2D (ES · 5.36M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>6.7</strong></td><td class="num">225.1</td><td class="num">15.26</td></tr><tr><td><a href="https://www.youtube.com/watch?v=4Zznp8q9JTA" target="_blank" rel="noopener">Palito-Logia Criaturas 2D (ES · 1.95M)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>20.7</strong></td><td class="num">197.3</td><td class="num">47.3</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
 <article class="pair-card" id="par-10">
   <div class="pair-head">
     <div>
       <div class="pair-kicker">PAR 10 · 19 Propuesta: Seúl en Secreto (o tu nombre) / 20 Propuesta: Velvet Drama Shorts (o tu nombre)</div>
-      <h2>Par 10 · Doramas / Micro-Dramas Hiperrealistas (REEMPLAZA &#x27;DRAMA INFLADO 3D&#x27;)</h2>
+      <h2>Par 10 · Doramas Hiperrealistas (Audio Actuado Nativo Veo 3.1 · Cero TTS de Terror)</h2>
       <div class="handles">ES: <code>Pendiente crear canal YT</code> · EN: <code>Pendiente crear canal YT</code></div>
     </div>
-    <div class="status-pill">REDISEÑO TOTAL · HIPERREALISMO VALIDADO</div>
+    <div class="status-pill">☑️ AUDIO ACTUADO NATIVO VEO 3.1 · SIN TTS DE TERROR</div>
   </div>
 
-  <div class="metric-strip">
-    <div class="mchip"><span>Mediana cortes/min</span><strong>18.0</strong></div>
-    <div class="mchip"><span>Mediana luma</span><strong>88.5</strong></div>
-    <div class="mchip"><span>Movimiento real (0.5s)</span><strong>19.74</strong></div>
-    <div class="mchip"><span>Videos reales</span><strong>4/4</strong></div>
-  </div>
+  
 
-  <div class="re-block">
-    <h3>1 · Ingeniería Inversa Real (Fotogramas de Video Verificados)</h3>
-    <p>Tu instinto acertó al 100% al descartar &#x27;Drama Inflado 3D&#x27;. La hoja de contacto real de este par demuestra un nicho explosivo en 2026: micro-dramas cinematográficos hiperrealistas generados con IA (Archive Number 90: 809K vistas, 23.3 cortes/min; Theoretically Media: 560K, 16.0 cortes/min; RUTHERMONT: 410K romance de época a la luz de velas; HushBloom: 319K serie romántica moderna serializada Ep. 1A con 18.0 cortes/min y subtítulos blancos limpios abajo). El público se queda por la química visual realista, miradas en primer plano con poca profundidad de campo y arcos románticos/venganza en 3 partes.</p>
-    <div class="sheet-wrap">
-      <img class="sheet-img" src="rival_sheets/SHEET_10_DORAMAS_HIPERREALISTAS.png" alt="Par 10 · Doramas / Micro-Dramas Hiperrealistas (REEMPLAZA &#x27;DRAMA INFLADO 3D&#x27;)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
-      <div class="sheet-caption">Toca la hoja de contacto para abrirla a pantalla completa y hacer zoom en los fotogramas reales.</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
-        <tbody><tr><td><a href="https://www.youtube.com/watch?v=y7aMNPBtTsE" target="_blank" rel="noopener">Archive Number 90 AI Drama (EN · 809K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>23.3</strong></td><td class="num">88.5</td><td class="num">19.74</td></tr><tr><td><a href="https://www.youtube.com/watch?v=f8FHas1dmt8" target="_blank" rel="noopener">Theoretically Media AI Film (EN · 560K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">61.8</td><td class="num">20.38</td></tr><tr><td><a href="https://www.youtube.com/watch?v=kmStSog5aaI" target="_blank" rel="noopener">RUTHERMONT AI Romance (EN · 410K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>10.0</strong></td><td class="num">100.3</td><td class="num">7.71</td></tr><tr><td><a href="https://www.youtube.com/watch?v=we-I3_yR0x4" target="_blank" rel="noopener">HushBloom AI Drama Series (EN · 319K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>18.0</strong></td><td class="num">83.6</td><td class="num">9.19</td></tr></tbody>
-      </table>
-    </div>
-    
-  </div>
-
-  <div class="pillars-grid">
+  <div class="pillars-grid" style="margin-top:14px;">
     <section class="pillar visual">
-      <h3>🎬 2 · Propuesta Visual</h3>
-      <p><strong>Motor real:</strong> Cast consistente de 2–3 actores ficticios fijados en hojas de referencia de Nano Banana 2.1 (mismo rostro/vestuario en todo el arco) + escenas emotivas fotorrealistas en Veo 3.1 Fast (luz dorada de atardecer, lluvia nocturna en ciudad, interiores cálidos de café/mansión, bokeh cinematográfico 35mm/85mm) + etalonaje sutil y cortes emocionales con Remotion + Librosa. CERO estética inflada/caricaturesca.</p>
-      <p><strong>Métricas objetivo:</strong> 9:16 prioritario (micro-episodios serializados 60–90s) · 12–20 cortes/min · Luma 75–105 (luz cálida cinematográfica de dorama real, tonos piel naturales) · Movimiento sutil realista 8–20.</p>
-      <p><strong>Subtítulos:</strong> Subtítulos elegantes en blanco suave limpio en tercio inferior (idénticos al estándar de doramas reales / HushBloom), cero colores chillones ni tipografía gamer.</p>
+      <h3>🎨 Dirección de Arte y Animación</h3>
+      <p><strong>Estética y personajes:</strong> Estética pura de K-Drama / cine romántico moderno en lente 35mm y 85mm: atardeceres dorados en cafeterías de vidrio, lluvia nocturna reflejando luces de ciudad, mansiones cálidas, miradas contenidas en primer plano y un elenco fijo de 2–3 actores ficticios que mantienen exactamente el mismo rostro y estilo durante toda una mini-serie de 3 partes.</p>
+      <p><strong>Cómo se mueve y cuenta la historia:</strong> Planos cinematográficos reales en Veo 3.1 Fast con micro-expresiones auténticas (una mano dudando antes de firmar un divorcio, una mirada que cambia al reconocer a alguien después de cinco años, un paraguas inclinándose bajo la lluvia) y subtítulos blancos suaves y limpios en el borde inferior.</p>
     </section>
 
     <section class="pillar audio">
-      <h3>🎙️ 3 · Propuesta de Audio y Voz</h3>
+      <h3>🎙️ Voces Únicas en su Idioma Real</h3>
       <div class="voice-col-title">Español (19 · Propuesta: Seúl en Secreto (o tu nombre))</div>
-      <div class="voice-pill"><div class="vname">Protagonista ES · Gemini Sulafat (cálida/emocional) <span class="vid">(gemini:Sulafat)</span></div><audio controls preload="none" src="audio/gemini_Sulafat_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa Femenina ES · Gemini Leda (íntima) <span class="vid">(gemini:Leda)</span></div><audio controls preload="none" src="audio/gemini_Leda_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Protagonista Masculino ES · Gemini Orus (contenido) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alternativa ES · Salomé (naturalidad emocional) <span class="vid">(edge:es-CO-SalomeNeural)</span></div><audio controls preload="none" src="audio/edge_es-CO-SalomeNeural.mp3"></audio></div>
+      <div class="voice-pill native-veo"><div class="vname">🎙️ AUDIO ACTUADO NATIVO DE VEO 3.1 (ES) — Los actores hablan directamente con emoción, respiración y sincronía labial real dentro de cada plano (cero TTS robótico ni voces de terror).</div></div>
       <div class="voice-col-title" style="margin-top:10px;">Inglés (20 · Propuesta: Velvet Drama Shorts (o tu nombre))</div>
-      <div class="voice-pill"><div class="vname">Lead Female EN · Kokoro Heart (cine romántico) <span class="vid">(kokoro:af_heart)</span></div><audio controls preload="none" src="audio/kokoro_af_heart.mp3"></audio></div><div class="voice-pill"><div class="vname">Alt Female EN · Gemini Sulafat (soft drama) <span class="vid">(gemini:Sulafat)</span></div><audio controls preload="none" src="audio/gemini_Sulafat_es.mp3"></audio></div><div class="voice-pill"><div class="vname">Alt Female EN · Aria (diálogo emotivo) <span class="vid">(edge:en-US-AriaNeural)</span></div><audio controls preload="none" src="audio/edge_en-US-AriaNeural.mp3"></audio></div><div class="voice-pill"><div class="vname">Lead Male EN · Gemini Orus (deep calm) <span class="vid">(gemini:Orus)</span></div><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div>
-      <p class="audio-specs"><strong>Dirección sonora:</strong> 135–160 WPM con pausas respiratorias emocionales reales (no correr el diálogo como en Reddit), -14 LUFS, piano íntimo / cuerdas cinematográficas estilo OST coreano libre de regalías que sube exactamente en el plano final.</p>
+      <div class="voice-pill native-veo"><div class="vname">🎙️ NATIVE ACTED VEO 3.1 DIALOGUE (EN) — Real whispered emotional acting &amp; ambient rain/city audio generated natively per scene + soft white cinema subtitles.</div></div>
+      <p class="audio-specs"><strong>Dirección sonora:</strong> Diálogo actuado nativo de Veo 3.1 + piano íntimo / cuerdas suaves estilo OST coreano entrando exactamente en el giro final.</p>
     </section>
 
     <section class="pillar writing">
-      <h3>🖋️ 4 · Propuesta de Redacción y Guion</h3>
-      <p><strong>Gancho 0–3 s:</strong> Abrir con un silencio roto por una frase devastadora o un encuentro imposible en los primeros 3 segundos (&#x27;Firmó el divorcio sin mirarme… hasta que vio el nombre del nuevo dueño de la empresa en la portada&#x27;).</p>
-      <p><strong>Arco narrativo:</strong> Micro-doramas serializados en 3 episodios (Parte 1: humillación o secreto / Parte 2: giro de identidad o protección inesperada / Parte 3: confrontación frente a todos y resolución romántica). Diálogo corto, subtexto en las miradas y cliffhanger exacto al segundo 58.</p>
+      <h3>🖋️ Guion y Gancho</h3>
+      <p><strong>Gancho 0–3 s:</strong> Romper el silencio con una frase devastadora o un reencuentro imposible en los primeros 3 segundos (&#x27;Firmó el divorcio sin mirarme… hasta que vio mi apellido en la escritura de su propia empresa&#x27;).</p>
+      <p><strong>Estructura:</strong> Mini-serie romántica o de revancha elegante en 3 episodios de 60s (Ep. 1 humillación/secreto → Ep. 2 giro de identidad/protección → Ep. 3 revelación pública y cierre emotivo).</p>
       <div class="sample-box">
         <div><strong>Título muestra ES:</strong> “Ella sirvió el café en la boda de su ex… sin saber que el padrino la había buscado cinco años · Ep. 1”</div>
         <div style="margin-top:6px;"><strong>Título muestra EN:</strong> “She poured coffee at her ex&#x27;s wedding — until the billionaire best man finally recognized her · Ep. 1”</div>
       </div>
     </section>
   </div>
+
+  <details class="re-details">
+    <summary>🔍 Ver Ingeniería Inversa Real y Hoja de Contacto (4/4 referentes · mediana 18.0 cortes/min)</summary>
+    <div class="re-block" style="margin-top:10px;margin-bottom:0;">
+      <p>Retiradas al 100% las muestras de Salomé/Sulafat leyendo guiones de terror que no pegaban aquí. Igual que los canales referentes exitosos (HushBloom 319K, Archive Number 90 809K, RUTHERMONT 410K), cada micro-episodio se genera con los ACTORES HABLANDO DIRECTAMENTE EN VEO 3.1 (sincronía labial exacta, susurros emocionales, lluvia y ambiente real) + subtítulos blancos elegantes abajo.</p>
+      <div class="sheet-wrap">
+        <img class="sheet-img" src="rival_sheets/SHEET_10_DORAMAS_HIPERREALISTAS.png" alt="Par 10 · Doramas Hiperrealistas (Audio Actuado Nativo Veo 3.1 · Cero TTS de Terror)" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+        <div class="sheet-caption">Toca la hoja de contacto para abrirla en pantalla completa.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referente auditado</th><th>Formato</th><th>Cortes/min</th><th>Luma</th><th>Mov (0.5s)</th></tr></thead>
+          <tbody><tr><td><a href="https://www.youtube.com/watch?v=y7aMNPBtTsE" target="_blank" rel="noopener">Archive Number 90 AI Drama (EN · 809K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>23.3</strong></td><td class="num">88.5</td><td class="num">19.74</td></tr><tr><td><a href="https://www.youtube.com/watch?v=f8FHas1dmt8" target="_blank" rel="noopener">Theoretically Media AI Film (EN · 560K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>16.0</strong></td><td class="num">61.8</td><td class="num">20.38</td></tr><tr><td><a href="https://www.youtube.com/watch?v=kmStSog5aaI" target="_blank" rel="noopener">RUTHERMONT AI Romance (EN · 410K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>10.0</strong></td><td class="num">100.3</td><td class="num">7.71</td></tr><tr><td><a href="https://www.youtube.com/watch?v=we-I3_yR0x4" target="_blank" rel="noopener">HushBloom AI Drama Series (EN · 319K)</a></td><td class="num">854×480 (16:9)</td><td class="num"><strong>18.0</strong></td><td class="num">83.6</td><td class="num">9.19</td></tr></tbody>
+        </table>
+      </div>
+      
+    </div>
+  </details>
 </article>
 
+
+  <section class="panel" id="stack">
+    <h2>🛠️ Stack Técnico Local Verificado (Ryzen 7 5700X · 32 GB · RX 6600 · Google Flow ULTRA)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Herramienta / Motor</th><th>Estado</th><th>Rol exacto en producción diaria autónoma (7:00 a. m.)</th></tr></thead>
+        <tbody><tr><td><strong>Google Flow · Veo 3.1 Fast + Nano Banana 2.1</strong><div class="small-title">Suscripción activa ($0.00 extra · ~23,800 créditos)</div></td><td><span class="vbadge ok">ACTIVO Y VERIFICADO</span></td><td>Motor central de animación real en video (ya probado hoy en la muestra real de Warhammer 40K con movimiento verificado y usado con audio actuado nativo lip-sync en Frutinovelas y Doramas).</td></tr><tr><td><strong>Remotion + Three.js + R3F + @react-three/postprocessing</strong><div class="small-title">MIT (Comercial OK · Node v25.9.0 listo)</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Postprocesado cinematográfico (grano VHS 1993, niebla liminal, subtítulos exactos y gráficos 2D/3D) sobre la RX 6600.</td></tr><tr><td><strong>Librosa + faster-whisper (Python local)</strong><div class="small-title">ISC / MIT (Comercial OK)</div></td><td><span class="vbadge ok">ACTIVO Y VERIFICADO</span></td><td>Alineación exacta palabra por palabra y sincronía de cortes/impactos al ritmo real de la narración.</td></tr><tr><td><strong>JohnHeibel/ClaudeAnimationBase (p5.js + p5.brush)</strong><div class="small-title">MIT (Comercial OK)</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>Trazos de tinta y dibujos 2D animados con personalidad editorial para Paciente Cero 2D, Archivo 2D SCP y Bestiario Prohibido.</td></tr><tr><td><strong>patch-gg/pixelfx</strong><div class="small-title">Open-Source VFX procedurales</div></td><td><span class="vbadge ok">ADOPTAR YA</span></td><td>244 efectos visuales procedurales (fuego, chispas, plasma, niebla, relámpagos) para Warhammer 40K, Lord of Lore y Bestiario.</td></tr><tr><td><strong>ahujasid/mcp-for-blender</strong><div class="small-title">MIT (Requiere instalar Blender local)</div></td><td><span class="vbadge warn">FASE 2</span></td><td>Escenarios 3D propios (pasillos liminales, celdas y salas cerradas) para Asilo Blackwood y Makerulers en la segunda ola.</td></tr><tr><td><strong>lemomo-ai/lemo-animi + Packs &#x27;+700 prompts&#x27;</strong><div class="small-title">CC BY-NC 4.0 (NO COMERCIAL)</div></td><td><span class="vbadge bad">DESCARTAR / BLOQUEADO</span></td><td>Prohibido por licencia no comercial en YouTube monetizado; los packs genéricos se reemplazan por nuestra ingeniería inversa real.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <div id="lightbox" onclick="closeLightbox(event)">
