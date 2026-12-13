@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AION Studio — Auditoría 20 Canales y Propuestas de Identidad (2026-12-12)</title>
+<style>
+  :root { --bg:#0c0f16; --card:#141a24; --box:#1b2332; --border:#2b364d; --text:#eef2ff; --muted:#9fb0cc; --gold:#f5c451; --green:#44d19c; --amber:#f59e0b; --blue:#60a5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { position:sticky; top:0; z-index:20; background:rgba(12,15,22,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:16px 24px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+  h1 { margin:0; font-size:20px; color:var(--gold); }
+  .sub { font-size:13px; color:var(--muted); margin-top:2px; }
+  .nav-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .btn { display:inline-block; padding:8px 14px; border-radius:8px; background:#23314a; color:#fff; text-decoration:none; font-size:13px; font-weight:600; border:1px solid #384d73; cursor:pointer; }
+  .btn:hover { background:#2f4263; }
+  .btn.primary { background:#d99a1e; color:#111; border-color:#f5c451; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; padding:18px 24px 6px; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .stat .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:24px; font-weight:700; color:var(--gold); margin-top:4px; }
+  main { padding:8px 24px 48px; display:flex; flex-direction:column; gap:24px; }
+  .pair-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+  .pair-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px; }
+  .pair-header h2 { margin:0; font-size:18px; color:#fff; }
+  .funnel-tag { font-size:12px; padding:4px 10px; border-radius:999px; background:#1e2b42; color:var(--blue); border:1px solid #31486e; }
+  .insight-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-bottom:16px; }
+  .insight-box { background:var(--box); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .insight-box.accent { border-color:#705825; background:#1c1b18; }
+  .insight-box h4 { margin:0 0 6px; font-size:13px; color:var(--gold); text-transform:uppercase; letter-spacing:.04em; }
+  .insight-box p { margin:0; font-size:14px; color:#dfe7f5; }
+  .table-wrap { overflow-x:auto; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+  td.num { text-align:right; white-space:nowrap; }
+  td a { color:var(--blue); text-decoration:none; font-weight:600; }
+  .small-title { font-size:12px; color:var(--muted); }
+  .hook-cell { max-width:260px; font-size:12px; color:#d7e1f4; }
+  .sheet-thumb { width:150px; border-radius:6px; border:1px solid var(--border); display:block; }
+  .ch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+  .ch-box { background:var(--box); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .ch-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap; margin-bottom:10px; }
+  .slot-tag { font-size:11px; font-weight:700; color:var(--gold); letter-spacing:.06em; }
+  .ch-box h3 { margin:2px 0; font-size:17px; }
+  .handle { font-size:12px; color:var(--muted); }
+  .badges { display:flex; gap:6px; flex-wrap:wrap; }
+  .badge { font-size:11px; padding:3px 8px; border-radius:999px; font-weight:600; }
+  .badge.ok { background:rgba(68,209,156,.15); color:var(--green); border:1px solid rgba(68,209,156,.4); }
+  .badge.warn { background:rgba(245,158,11,.15); color:var(--amber); border:1px solid rgba(245,158,11,.45); }
+  .badge.todo { background:rgba(96,165,250,.15); color:var(--blue); border:1px solid rgba(96,165,250,.4); }
+  .bio, .sample-title, .grammar { font-size:13px; margin:8px 0; color:#dce4f2; }
+  .voices-wrap { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
+  .voices-label { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .voice-pill { display:flex; flex-direction:column; gap:4px; margin-bottom:8px; background:#121823; padding:8px 10px; border-radius:8px; border:1px solid #263147; font-size:12px; }
+  .voice-pill audio { width:100%; height:30px; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AION Studio · Auditoría Forense y 20 Identidades Originales</h1>
+    <div class="sub">Actualizado 2026-12-12 18:51 COT · 33 rivales de alto alcance (&gt;=10,000 vistas) · 7 muestras de bajas vistas descartadas · $0.00 USD</div>
+  </div>
+  <div class="nav-actions">
+    <a class="btn primary" href="index.html">🎙️ Abrir Estudio de 136 Voces Reproducibles</a>
+    <button class="btn" onclick="filterPairs('all')">Ver 10 pares (20 canales)</button>
+    <button class="btn" onclick="filterPairs('missing')">Solo los 10 canales por abrir</button>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat"><div class="k">Rivales auditados (&gt;=10K vistas)</div><div class="v">33</div></div>
+  <div class="stat"><div class="k">Canales YT activos</div><div class="v">10 / 20</div></div>
+  <div class="stat"><div class="k">Canales YT por abrir</div><div class="v">10 / 20</div></div>
+  <div class="stat"><div class="k">Canales con MP4 en disco</div><div class="v">14 / 20</div></div>
+  <div class="stat"><div class="k">Voces reproducibles listas</div><div class="v">136</div></div>
+</section>
+
+<main>
+
+        <section class="pair-card" id="pair-01" data-has-missing="0">
+          <div class="pair-header">
+            <h2>Par 01 · Dramas y Sagas de Reddit (ES / EN)</h2>
+            <span class="funnel-tag">STANDALONE_DAILY_SHORTS_PLUS_WEEKLY_LONG</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Conflicto moral inmediato en los primeros 2 segundos (&#x27;AITA / ¿Soy el malo?&#x27;), giros de karma limpio donde el abusivo recibe consecuencias reales, lectura ágil sin pausas muertas (185–210 WPM), y un entorno visual cinético limpio sin distracciones de texto basura. En ES, Soy Koa (681K vistas) sostiene 26.4 cortes/min con tensión constante; en EN, rSlash (240K+ vistas) triunfa cambiando la inflexión entre personajes al citar diálogos.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Sello propio &#x27;Conflicto + Justicia Emocional en 3 Actos&#x27;: abrir en el segundo 0 con la frase más incómoda del drama (sin saludos), cambiar claramente el registro vocal al citar diálogos, subtítulos karaoke limpios de 2–3 palabras sincronizados al milisegundo y cierre con pregunta genuina que parte en dos la caja de comentarios. Cero títulos con guiones bajos, cero relleno ensayístico.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=Avnd0Vhr46w" target="_blank">Soy Koa</a><br><span class="small-title">Convencí a mi esposo de probar un simulador de dolores de parto.</span></td>
+              <td class="num"><strong>681,277</strong></td>
+              <td class="num">177.0s</td>
+              <td class="num">26.4/m</td>
+              <td class="num">348.8</td>
+              <td class="num">-21.4 LUFS</td>
+              <td class="hook-cell">Convencí a mi esposo de probar un simulador de dolores de parto y su reacción no fue para nada lo que esperaba. Mi esposo, Barak, siempre ha</td>
+              <td><a href="rival_sheets/sheet_Avnd0Vhr46w.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_Avnd0Vhr46w.png" alt="Contact sheet Soy Koa" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=sMSbdE2VJ4c" target="_blank">rSlash</a><br><span class="small-title">r/AITA I Won the Lottery by Accident</span></td>
+              <td class="num"><strong>240,471</strong></td>
+              <td class="num">776.0s</td>
+              <td class="num">0.2/m</td>
+              <td class="num">217.4</td>
+              <td class="num">-15.8 LUFS</td>
+              <td class="hook-cell">welcome to r/ am I the butthole where op wins prize money for a game that she</td>
+              <td><a href="rival_sheets/sheet_sMSbdE2VJ4c.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_sMSbdE2VJ4c.png" alt="Contact sheet rSlash" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=lfdSGnFKsTo" target="_blank">Redditor</a><br><span class="small-title">She said my work was MID 😳😡 #reddit #workplacedrama #storytime #revenge</span></td>
+              <td class="num"><strong>32,745</strong></td>
+              <td class="num">129.0s</td>
+              <td class="num">0.0/m</td>
+              <td class="num">193.0</td>
+              <td class="num">-16.6 LUFS</td>
+              <td class="hook-cell">A colleague spent months calling my work &quot;basic&quot; in meetings. So I</td>
+              <td><a href="rival_sheets/sheet_lfdSGnFKsTo.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_lfdSGnFKsTo.png" alt="Contact sheet Redditor" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=n3Sg07x22wQ" target="_blank">yReddit</a><br><span class="small-title">Ranking Silliest Cat Moments 🥸 #ranked #cat #silly</span></td>
+              <td class="num"><strong>10,008</strong></td>
+              <td class="num">20.0s</td>
+              <td class="num">12.0/m</td>
+              <td class="num">18.0</td>
+              <td class="num">-16.8 LUFS</td>
+              <td class="hook-cell">Achl lå selling aus! Achl иск!</td>
+              <td><a href="rival_sheets/sheet_n3Sg07x22wQ.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_n3Sg07x22wQ.png" alt="Contact sheet yReddit" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 01 · ES</span>
+                  <h3>Arde el Grupo</h3>
+                  <div class="handle">@ArdeElGrupoReddit · 5 Shorts/día + 1 largo/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCIrErk-bJXKApvDqsLoRFzQ</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">27 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Historias reales que hicieron explotar a media familia, oficinas enteras y grupos de WhatsApp. Aquí no suavizamos los giros ni alargamos el chisme con relleno: vas directo al conflicto, al momento exacto en que todo se rompe y al desenlace que nadie vio venir.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Mi cuñada exigió dividir la cuenta de su fiesta de lujo entre todos y le dejé el recibo en la mesa»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Vertical 9:16 cinético limpio, 24–28 cortes/min o transiciones suaves de ritmo alto, subtítulos karaoke nítidos sin barras superiores.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Aoede</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Aoede_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-BO-Sofia</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-BO-SofiaNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-BO-Marcelo</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-BO-MarceloNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-CL-Lorenzo</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-CL-LorenzoNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 02 · EN</span>
+                  <h3>Burning Group - Reddit Uncensored</h3>
+                  <div class="handle">@BurningGroupUncensored · 5 Shorts/día + 1 largo/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UC7uMIe-Ml2cEqEpKTXn1lbQ</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">22 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> High-stakes confessions, family blowups, and workplace karma told without filler. Sharp pacing, clear character contrast, and the exact twist that turned the whole room silent.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «My coworker took credit for my entire client pitch until the CEO asked one question»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Vertical 9:16 clean kinetic visuals, tight audio trim (0% dead pauses &gt;0.25s), crisp centered karaoke captions.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Aoede</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Aoede_es.mp3"></audio></div><div class="voice-pill"><span><strong>en-US-Andrew</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_en-US-AndrewNeural.mp3"></audio></div><div class="voice-pill"><span><strong>en-US-Emma</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_en-US-EmmaNeural.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · af_heart</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_af_heart.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-02" data-has-missing="0">
+          <div class="pair-header">
+            <h2>Par 02 · SCP Cinematográfico / Expedientes Oscuros Realistas (ES / EN)</h2>
+            <span class="funnel-tag">LONG_12_13M_TO_3_HOOK_SHORT_PARTS</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Credibilidad de archivo desclasificado real: TheVolgun (1.83M vistas) hipnotiza con voz contenida de investigador que lee un informe perturbador sin sobreactuar como locutor de radio; en ES, AncarTosh (41.8K) y d3rkchains (34.1K) muestran que el público hispano premia el contexto completo de contención con ritmo visual de 16–17 cortes/min cuando hay narrativa inmersiva.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Estética &#x27;Cinta de Campo Desclasificada&#x27;: iluminación fría de laboratorio y pasillos húmedos (luma controlada sin negros ilegibles), voz natural y sobria de 2:00 a. m. sin jadeos artificiales, apertura directa en la anomalía física antes de explicar la ficha técnica, y atribución CC BY-SA 3.0 sobria al pie de la descripción (jamás encabezados robóticos en mayúsculas).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=XEjrSZLFxUY" target="_blank">TheRubber</a><br><span class="small-title">SCP-096 The Shy Guy (SCP Animated)</span></td>
+              <td class="num"><strong>12,017,910</strong></td>
+              <td class="num">333.0s</td>
+              <td class="num">4.3/m</td>
+              <td class="num">81.6</td>
+              <td class="num">-15.8 LUFS</td>
+              <td class="hook-cell">They fired one bullet after another, but it didn&#x27;t feel the slightest.</td>
+              <td><a href="rival_sheets/sheet_XEjrSZLFxUY.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_XEjrSZLFxUY.png" alt="Contact sheet TheRubber" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=FJH8dMWXol8" target="_blank">TheVolgun</a><br><span class="small-title">SCP-2662 - Cthulhu ██████ : Object Class: Keter : Cognitohazard SCP</span></td>
+              <td class="num"><strong>1,838,692</strong></td>
+              <td class="num">882.0s</td>
+              <td class="num">0.6/m</td>
+              <td class="num">114.8</td>
+              <td class="num">-17.8 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_FJH8dMWXol8.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_FJH8dMWXol8.png" alt="Contact sheet TheVolgun" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=aJmK-3v_BA4" target="_blank">AncarTosh</a><br><span class="small-title">La historia Completa - SCP Containment Breach | AncarTosh</span></td>
+              <td class="num"><strong>41,824</strong></td>
+              <td class="num">537.0s</td>
+              <td class="num">16.8/m</td>
+              <td class="num">169.8</td>
+              <td class="num">-11.3 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_aJmK-3v_BA4.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_aJmK-3v_BA4.png" alt="Contact sheet AncarTosh" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=p4glIBXb14Q" target="_blank">d3rkchains</a><br><span class="small-title">La historia de SCP Contaiment breach En un video #scpcountaimentbreach #</span></td>
+              <td class="num"><strong>34,141</strong></td>
+              <td class="num">636.0s</td>
+              <td class="num">17.1/m</td>
+              <td class="num">183.6</td>
+              <td class="num">-9.4 LUFS</td>
+              <td class="hook-cell">para ti Cuál es el juego que más da miedo tal vez se te venga la mente Silent Hill outless Resident Evil hasta</td>
+              <td><a href="rival_sheets/sheet_p4glIBXb14Q.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_p4glIBXb14Q.png" alt="Contact sheet d3rkchains" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 03 · ES</span>
+                  <h3>Asilo Blackwood</h3>
+                  <div class="handle">@AsiloBlackwoodSCP · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCIt46IWqL2-hAXva-Q3NmmQ</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">12 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Cintas recuperadas, protocolos de contención y anomalías que nunca debieron salir del sótano. Cada expediente del universo SCP contado como un hallazgo real de madrugada, con pulso lento, detalle clínico y atmósfera cinematográfica.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «La cinta que nunca debió reproducirse en el Sector 4: el caso de la anomalía que imita tu voz»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Planos realistas oscuros 9:16 (Shorts gancho) y 16:9 (largos 12–13m), 12–16 cortes/min en Shorts, cero barras HUD.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Orus</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Fenrir</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Fenrir_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-ES-Alvaro</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-ES-AlvaroNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-CO-Gonzalo</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-CO-GonzaloNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 04 · EN</span>
+                  <h3>Blackwood Asylum</h3>
+                  <div class="handle">@BlackwoodAsylumSCP · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCDmDwxlmlNUHG0Y8hTiesWw</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">11 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Declassified field tapes, containment failures, and quiet dread from the SCP archive. Told in a grounded late-night voice with cinematic realism and zero radio-announcer theatrics.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «The tape we locked inside Sector 4: why nobody answers the basement intercom anymore»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Grounded dark cinematic realism, slow atmospheric push-ins, clean karaoke subs, natural CC BY-SA credit at bottom.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Orus</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><span><strong>en-GB-Ryan</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_en-GB-RyanNeural.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · bm_george</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_bm_george.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-03" data-has-missing="0">
+          <div class="pair-header">
+            <h2>Par 03 · Terror Atmosférico de Reglas Extrañas / After Eight (ES / EN)</h2>
+            <span class="funnel-tag">LONG_12_13M_TO_3_HOOK_SHORT_PARTS</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Reglas cotidianas que empiezan lógicas y se vuelven imposibles: Juioos Geriasd (62.8K vistas, 16 cortes/min) e INSTITUTE 19 (75.5K vistas, 11.2 cortes/min) enganchan con el formato &#x27;Si trabajas en el turno nocturno… sigue estas reglas&#x27; y dejan que la imaginación complete el horror sin necesidad de gore barato.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Universo propietario conectado a After Eight (Alder City, 7:48 a 8:15 p. m.): cada regla tiene una consecuencia concreta y una trampa lógica que el espectador intenta descifrar en comentarios. Cero clichés de creepypasta gastada, cero sangre gratuita, tensión elegante al estilo Lovecraft + King.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=C1g3nYI616g" target="_blank">INSTITUTE 19</a><br><span class="small-title">If You Work the Night Shift… FOLLOW THE RULES - Soviet Analog Horror</span></td>
+              <td class="num"><strong>75,564</strong></td>
+              <td class="num">283.0s</td>
+              <td class="num">11.2/m</td>
+              <td class="num">103.3</td>
+              <td class="num">-13.6 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_C1g3nYI616g.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_C1g3nYI616g.png" alt="Contact sheet INSTITUTE 19" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=acKhh3KERoI" target="_blank">Juioos Geriasd</a><br><span class="small-title">Si Todos En Tu Vuelo Cierran La Ventanilla... NO MIRES AFUERA</span></td>
+              <td class="num"><strong>62,863</strong></td>
+              <td class="num">659.0s</td>
+              <td class="num">16.0/m</td>
+              <td class="num">151.8</td>
+              <td class="num">-17.0 LUFS</td>
+              <td class="hook-cell">Si alguna vez vas en un avión y todos los pasajeros cierran su ventanilla</td>
+              <td><a href="rival_sheets/sheet_acKhh3KERoI.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_acKhh3KERoI.png" alt="Contact sheet Juioos Geriasd" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 05 · ES</span>
+                  <h3>Historias de los Makerulers</h3>
+                  <div class="handle">@HistoriasMakerulers · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCRjmmosottOhofcaPrEt66g</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">13 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Hay lugares donde el manual de bienvenida no es burocracia: es lo único que te mantiene entero hasta el amanecer. Relatos originales de reglas extrañas, turnos nocturnos y umbrales que jamás deben cruzarse después de las ocho.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Si el reloj del metro marca las 8:14 y las puertas no abren, jamás mires el reflejo del cristal»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Liminal nocturno (neón frío, lluvia, relojes y notas manuscritas), 12–16 cortes/min en Shorts, cero texto quemado invasivo.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Despina</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Despina_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-AR-Tomas</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-AR-TomasNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-CO-Gonzalo</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-CO-GonzaloNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 06 · EN</span>
+                  <h3>Tales of the Makerulers</h3>
+                  <div class="handle">@TalesOfTheMakerulers · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCfLmNWiz0ipBmxkrgqtklQw</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">5 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Some lists of rules sound absurd until the second night on the job. Original atmospheric horror built on quiet dread, liminal corridors, and survival rules where one broken line changes everything.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «If your night-shift lobby clock freezes at 8:14 PM, do not answer the elevator bell»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Atmospheric liminal horror, subtle handheld drift, clean minimal captions, 0 gore.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Orus</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Orus_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Despina</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Despina_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · am_michael</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_am_michael.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-04" data-has-missing="0">
+          <div class="pair-header">
+            <h2>Par 04 · Zombies, Brotes y Diarios Médicos/Epidemiológicos (ES / EN)</h2>
+            <span class="funnel-tag">LONG_12_13M_TO_3_HOOK_SHORT_PARTS</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Inmersión cronológica día por día y realismo científico: Beanie Survives (3.05M vistas, 14.4 cortes/min), Melvin Wont Die (771K, 15.8 cortes/min), Zombie Days Diaries (118K, 19.1 cortes/min) y en ES SeryoMont (2.47M) + TikTak Draw (2.43M). La audiencia adora sentir que está sobreviviendo desde adentro con un reloj corriendo y detalles biológicos verosímiles.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Ventaja irrepetible del Director (biólogo real): diarios clínicos de cuarentena con rigor epidemiológico auténtico (tiempos de incubación, bioseguridad real, triage hospitalario) + apertura in media res sin prólogo + cadencia visual de 15–19 cortes/min y voces femeninas clínicas firmes (Erinome ES / Despina EN) respetando las elecciones aprobadas de Edy.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=1AF04-V4Yao" target="_blank">Beanie Survives</a><br><span class="small-title">Zombie Outbreak: 30 Days Trapped On The 30th Floor | S1E1</span></td>
+              <td class="num"><strong>3,055,820</strong></td>
+              <td class="num">492.0s</td>
+              <td class="num">14.4/m</td>
+              <td class="num">158.3</td>
+              <td class="num">-24.6 LUFS</td>
+              <td class="hook-cell">You live on the 30th floor. Until tonight, that was the worst thing about</td>
+              <td><a href="rival_sheets/sheet_1AF04-V4Yao.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_1AF04-V4Yao.png" alt="Contact sheet Beanie Survives" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=FKddDcsa8gc" target="_blank">SeryoMont</a><br><span class="small-title">¿Qué inició el virus en Guerra Mundial Z?</span></td>
+              <td class="num"><strong>2,478,273</strong></td>
+              <td class="num">655.0s</td>
+              <td class="num">3.9/m</td>
+              <td class="num">140.4</td>
+              <td class="num">-19.9 LUFS</td>
+              <td class="hook-cell">[Aplausos] y la ley marcial ha sido declarada en</td>
+              <td><a href="rival_sheets/sheet_FKddDcsa8gc.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_FKddDcsa8gc.png" alt="Contact sheet SeryoMont" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=eW2wNKaKwQQ" target="_blank">TikTak Draw</a><br><span class="small-title">LA Hª VUDÚ DEL ORIGEN DE LOS ZOMBIES | Drawing About</span></td>
+              <td class="num"><strong>2,432,411</strong></td>
+              <td class="num">306.0s</td>
+              <td class="num">2.2/m</td>
+              <td class="num">186.5</td>
+              <td class="num">-20.9 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_eW2wNKaKwQQ.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_eW2wNKaKwQQ.png" alt="Contact sheet TikTak Draw" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=inqryYWrVzc" target="_blank">Melvin Wont Die</a><br><span class="small-title">Zombie Outbreak Starts In 6 Days And Only YOU Know (Animated)</span></td>
+              <td class="num"><strong>771,758</strong></td>
+              <td class="num">591.0s</td>
+              <td class="num">15.8/m</td>
+              <td class="num">176.8</td>
+              <td class="num">-14.6 LUFS</td>
+              <td class="hook-cell">It&#x27;s Friday, 3:00 in the morning, and you have 6 days left before the zombie</td>
+              <td><a href="rival_sheets/sheet_inqryYWrVzc.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_inqryYWrVzc.png" alt="Contact sheet Melvin Wont Die" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=P1mc9Rl4oiM" target="_blank">Zombie Days Diaries</a><br><span class="small-title">Someone Else Woke Up Before the Zombie Apocalypse (Tiny House Part 2)</span></td>
+              <td class="num"><strong>118,558</strong></td>
+              <td class="num">517.0s</td>
+              <td class="num">19.1/m</td>
+              <td class="num">171.5</td>
+              <td class="num">-15.2 LUFS</td>
+              <td class="hook-cell">the alert.</td>
+              <td><a href="rival_sheets/sheet_P1mc9Rl4oiM.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_P1mc9Rl4oiM.png" alt="Contact sheet Zombie Days Diaries" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 07 · ES</span>
+                  <h3>Paciente Cero</h3>
+                  <div class="handle">@PacienteCeroZombies · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCXMCWgyroFenvB7gjqMjjwQ</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">6 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Bitácoras médicas de brotes imposibles, cuarentenas selladas y las primeras 72 horas antes de que caigan las comunicaciones. Ficción de supervivencia contada con precisión biológica y pulso de sala de urgencias.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Hora 04 del brote en el Hospital San Rafael: el paciente llegó sin pulso pero seguía respirando»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Estética clínica nocturna (luces fluorescentes, microscopía, pasillos de triage), 15–19 cortes/min, cero HUD cursi.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Erinome</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Erinome_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Sulafat</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Sulafat_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Kore</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-CO-Salome</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-CO-SalomeNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 08 · EN</span>
+                  <h3>Patient Zero</h3>
+                  <div class="handle">@PatientZeroOutbreakFiles · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m/sem</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UC1gnU7Za4iFJxl9ZNx5MjhA</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">4 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Quarantine voice logs, biological outbreaks, and the first 72 hours before the grid goes dark. Survival fiction grounded in real epidemiology and relentless minute-by-minute tension.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Hour 04 of the St. Raphael quarantine: every blood test came back clean except one»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Hospital quarantine realism, crisp 1–2 word centered captions, brisk 3–4s shot cadence.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Despina</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Despina_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Erinome</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Erinome_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Kore</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · bf_emma</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_bf_emma.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-05" data-has-missing="1">
+          <div class="pair-header">
+            <h2>Par 05 · SCP en Animación 2D Cartoon Oscura (ES / EN · Canales Nuevos)</h2>
+            <span class="funnel-tag">HYBRID_LONG_12_13M_TO_3_HOOK_SHORT_PARTS</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Accesibilidad visual masiva: TheRubber (12.01M y 4.87M vistas) y SCP Explained ES (6.61M vistas) convierten expedientes densos en animación 2D limpia con personajes icónicos fáciles de seguir en pantalla pequeña, contrastando líneas limpias con giros perturbadores.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Frente hermano 2D de Asilo Blackwood sin pisarse: mientras 03/04 es realismo nocturno lento, 09/10 es animación 2D oscura de alto contraste con ritmo ágil, humor negro contenido y explicación cristalina de anomalías en 60–90 s (Shorts) + largos híbridos semanales (6 clips Flow + láminas 2D Nano Banana).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=XEjrSZLFxUY" target="_blank">TheRubber</a><br><span class="small-title">SCP-096 The Shy Guy (SCP Animated)</span></td>
+              <td class="num"><strong>12,017,910</strong></td>
+              <td class="num">333.0s</td>
+              <td class="num">4.3/m</td>
+              <td class="num">81.6</td>
+              <td class="num">-15.8 LUFS</td>
+              <td class="hook-cell">They fired one bullet after another, but it didn&#x27;t feel the slightest.</td>
+              <td><a href="rival_sheets/sheet_XEjrSZLFxUY.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_XEjrSZLFxUY.png" alt="Contact sheet TheRubber" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=0qcNiHBvMWM" target="_blank">SCP Explained - Story &amp; Animation</a><br><span class="small-title">SCP-096 - The Shy Guy (SCP Animation)</span></td>
+              <td class="num"><strong>6,612,207</strong></td>
+              <td class="num">736.0s</td>
+              <td class="num">4.6/m</td>
+              <td class="num">179.8</td>
+              <td class="num">-19.8 LUFS</td>
+              <td class="hook-cell">When an anomaly is first detected by an SCP Foundation Field Agent, it’s up to the Foundation’s</td>
+              <td><a href="rival_sheets/sheet_0qcNiHBvMWM.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_0qcNiHBvMWM.png" alt="Contact sheet SCP Explained - Story &amp; Animation" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=NSK2CC4HXw4" target="_blank">TheRubber</a><br><span class="small-title">SCP Foundation Explained (SCP Animated)</span></td>
+              <td class="num"><strong>4,876,465</strong></td>
+              <td class="num">427.0s</td>
+              <td class="num">6.9/m</td>
+              <td class="num">66.3</td>
+              <td class="num">-14.7 LUFS</td>
+              <td class="hook-cell">The SCP Foundation is a major organization, which catalogues, studies, and secures thousands of phenomena, artifacts, beings, and many more.</td>
+              <td><a href="rival_sheets/sheet_NSK2CC4HXw4.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_NSK2CC4HXw4.png" alt="Contact sheet TheRubber" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="missing" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 09 · ES</span>
+                  <h3>Archivo 2D — Expedientes SCP</h3>
+                  <div class="handle">@Archivo2DSCP · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m híbrido/sem</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge ok">7 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Las anomalías más peligrosas de la Fundación SCP explicadas en animación 2D oscura, directa y con pulso ágil. Cada expediente contado en minutos, con trazo propio y el giro exacto que vuelve aterrador lo absurdo.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Por qué jamás debes mirar una fotografía de cuatro píxeles en los archivos SCP»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Animación 2D adulta de línea firme y sombras profundas, ritmo ágil 14–18 cortes/min, cero estética infantil.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Achird</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Achird_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Algenib</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Algenib_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-MX-Jorge</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-MX-JorgeNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-ES-Alvaro</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-ES-AlvaroNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="missing" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 10 · EN</span>
+                  <h3>SCP Sketch Files 2D</h3>
+                  <div class="handle">@SCPSketchFiles2D · 3 Shorts/sem (3 partes del largo) + 1 largo 12-13m híbrido/sem</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge ok">4 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> The darkest containment breaches and bizarre anomalies of the SCP universe brought to life in sharp adult 2D animation. Fast pacing, wry edge, and unforgettable twists.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Four pixels on a mountain photo: why this SCP anomaly can never be outrun»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Sharp dark adult 2D cartoon animation, high visual clarity on mobile, clean karaoke captions.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Achird</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Achird_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Algenib</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Algenib_es.mp3"></audio></div><div class="voice-pill"><span><strong>en-US-Christopher</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_en-US-ChristopherNeural.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · am_adam</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_am_adam.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-06" data-has-missing="1">
+          <div class="pair-header">
+            <h2>Par 06 · Frutinovelas / Melodrama de Frutas 3D (ES / EN · Canales Nuevos)</h2>
+            <span class="funnel-tag">3_SERIAL_SHORTS_TO_1_COMPILED_LONG</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Choque cómico irresistible entre frutas 3D expresivas estilo Pixar y drama telenovelero al límite: Fruti Novelas (2.40M y 911K vistas en Shorts de 101–158 s) retiene al público con nombres memorables, expresiones exageradas en los primeros 1.5 segundos, pruebas de ADN falsas, traiciones en la mansión y capítulos encadenados.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Elenco fijo propietario con biblia visual bloqueada en Nano Banana 2.1 + Veo 3.1 Ingredients (para que las frutas JAMÁS cambien de cara entre cortes): Doña Fresa, Don Aguacate (sin semilla), Señorita Mango, Don Banano e Inspector Limón. Cada Short (48–64 s) resuelve un escándalo real y suelta la bomba del siguiente episodio. En EN evitamos la colisión con &#x27;@ItsFruitAfterDark&#x27; proponiendo &#x27;Juicy Drama — Fruit Soap Opera&#x27;.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=NR3aQdMGUfs" target="_blank">Fruti Novelas</a><br><span class="small-title">MANDY CONOCIÓ AL MANGO DE SUS SUEÑOS 🥭❤️😂 FRUTINOVELAS #frutinovelas</span></td>
+              <td class="num"><strong>2,408,668</strong></td>
+              <td class="num">100.0s</td>
+              <td class="num">22.8/m</td>
+              <td class="num">148.8</td>
+              <td class="num">-14.4 LUFS</td>
+              <td class="hook-cell">Barriendo, barriendo, porque plata no estoy viendo. Mandy.</td>
+              <td><a href="rival_sheets/sheet_NR3aQdMGUfs.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_NR3aQdMGUfs.png" alt="Contact sheet Fruti Novelas" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=DTWKR9tVe2w" target="_blank">Fruti Novelas</a><br><span class="small-title">😂🍊 LA MANDY Y EL PEOR MANDADO DE SU VIDA 🥛🩴 | Frutinovelas #frutis #frut</span></td>
+              <td class="num"><strong>911,235</strong></td>
+              <td class="num">157.0s</td>
+              <td class="num">19.5/m</td>
+              <td class="num">138.3</td>
+              <td class="num">-13.9 LUFS</td>
+              <td class="hook-cell">[música] Estoy bien bonita, me sobra el talento, pero abro la cartera y me da hasta el</td>
+              <td><a href="rival_sheets/sheet_DTWKR9tVe2w.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_DTWKR9tVe2w.png" alt="Contact sheet Fruti Novelas" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="missing" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 11 · ES</span>
+                  <h3>La Huerta Arde</h3>
+                  <div class="handle">@LaHuertaArde · 3 Shorts/sem + 1 largo compilado/sem</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">4 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Pasión, herencias congeladas, pruebas de ADN falsificadas y secretos que nadie confiesa antes de medianoche... todo protagonizado por la élite más jugosa de la mansión. Bienvenido a la frutinovela más intensa de YouTube.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Doña Fresa descubrió el secreto que Don Aguacate escondía bajo el esmoquin en plena cena»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> 3D estilizado luminoso tipo cine animado con hojas de referencia bloqueadas, cortes cada 3–5s, multi-voz teatral PG-13.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Kore</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Gacrux</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Gacrux_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Leda</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Leda_es.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="missing" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 12 · EN</span>
+                  <h3>Juicy Drama — Fruit Soap Opera</h3>
+                  <div class="handle">@JuicyDramaTV · 3 Shorts/sem + 1 largo compilado/sem</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">1 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Betrayals, forged wills, secret heirs, and midnight scandals inside the sweetest mansion in town. Serialized 3D animated fruit soap opera episodes where every secret gets peeled wide open.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Lady Strawberry opened the sealed DNA envelope at dinner and the whole orchard froze»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> High-gloss 3D animated soap opera with character-sheet consistency lock, snappy reaction cuts, PG-13 comedic drama.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Kore</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Leda</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Leda_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · af_bella</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_af_bella.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-07" data-has-missing="0">
+          <div class="pair-header">
+            <h2>Par 07 · Warhammer 40.000 en 2D Cartoon Grimdark (ES / EN · Voz Puck BLOQUEADA)</h2>
+            <span class="funnel-tag">SHORTS_ONLY_NO_LONGS_FOR_NOW</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Lore brutal contado con ritmo relámpago e ironía seca: KrakDuk (1.83M vistas) domina el nicho combinando animación 2D simple pero expresiva con explicaciones adictivas de facciones; Rappo (995K) y Rogue Vindicare Assassin (677K, 26.2 cortes/min) prueban que el fandom premia el detalle fiel al codex sin infantilizar la estética.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Canal 100% grimdark adulto 2D (cero personajes amarillos infantiles, cero pastillas HUD verdes superiores). Voz OFICIAL BLOQUEADA POR EDY: Puck (no se cambia ni entra a votación). Ritmo cortante con contraste entre premisa irónica y giro brutal del milenio 41.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=Qn4ZC0ykkq0" target="_blank">KrakDuk</a><br><span class="small-title">The Fall of Cadia Explained | Quick Warhammer Lore</span></td>
+              <td class="num"><strong>1,839,400</strong></td>
+              <td class="num">823.0s</td>
+              <td class="num">7.7/m</td>
+              <td class="num">211.1</td>
+              <td class="num">-19.3 LUFS</td>
+              <td class="hook-cell">[Music] hi friends today we&#x27;re going to talk</td>
+              <td><a href="rival_sheets/sheet_Qn4ZC0ykkq0.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_Qn4ZC0ykkq0.png" alt="Contact sheet KrakDuk" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=bhPxUYFQ1QU" target="_blank">Rappo</a><br><span class="small-title">Imperator Class Titan - 40k Animation [WIP]</span></td>
+              <td class="num"><strong>995,616</strong></td>
+              <td class="num">69.0s</td>
+              <td class="num">0.9/m</td>
+              <td class="num">0.9</td>
+              <td class="num">-10.9 LUFS</td>
+              <td class="hook-cell">You</td>
+              <td><a href="rival_sheets/sheet_bhPxUYFQ1QU.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_bhPxUYFQ1QU.png" alt="Contact sheet Rappo" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=ajS2aJpfBR4" target="_blank">Rogue Vindicare Assassin</a><br><span class="small-title">Average vs Russian Lore Channels | Warhammer 40k meme</span></td>
+              <td class="num"><strong>677,744</strong></td>
+              <td class="num">176.0s</td>
+              <td class="num">26.2/m</td>
+              <td class="num">—</td>
+              <td class="num">-13.4 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_ajS2aJpfBR4.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_ajS2aJpfBR4.png" alt="Contact sheet Rogue Vindicare Assassin" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=Nc2ElHVBqCo" target="_blank">Barry Walts</a><br><span class="small-title">Warhammer 40k Primarchs if they were Explained by Jordan Peterson</span></td>
+              <td class="num"><strong>360,328</strong></td>
+              <td class="num">50.0s</td>
+              <td class="num">27.6/m</td>
+              <td class="num">213.6</td>
+              <td class="num">-12.9 LUFS</td>
+              <td class="hook-cell">I&#x27;m not going to get all guilty and lose I&#x27;m going to get all cruel and win fine</td>
+              <td><a href="rival_sheets/sheet_Nc2ElHVBqCo.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_Nc2ElHVBqCo.png" alt="Contact sheet Barry Walts" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=6HJdU9GkscM" target="_blank">RacsoDeadly</a><br><span class="small-title">LORE - Warhammer 40k Lore in a Minute!</span></td>
+              <td class="num"><strong>54,718</strong></td>
+              <td class="num">76.0s</td>
+              <td class="num">10.3/m</td>
+              <td class="num">290.5</td>
+              <td class="num">-20.2 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_6HJdU9GkscM.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_6HJdU9GkscM.png" alt="Contact sheet RacsoDeadly" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 13 · ES</span>
+                  <h3>Warhammer 40K — Lore Files</h3>
+                  <div class="handle">@Warhammer40KLoreFilesES · SOLO Shorts: 1/día base (0 largos por ahora)</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UC4pVshPx1ghqLOaXz91GKvQ</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">4 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> En el milenio 41 no existen los héroes limpios ni los finales amables. Lore de Warhammer 40.000 en animación 2D grimdark adulta: facciones, traiciones y horrores cósmicos contados al grano.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Los Orkos de Warhammer 40K creen tanto en sus armas oxidadas que el universo los obedece»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> 2D cartoon grimdark adulto con tintas gruesas y paleta ceniza/carmesí/latón, 0 HUD superior, voz Puck bloqueada.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Puck 🔒</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="live" data-mp4="ready">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 14 · EN</span>
+                  <h3>Warhammer 40K — Lore Files</h3>
+                  <div class="handle">@Warhammer40KLoreFilesEN · SOLO Shorts: 1/día base (0 largos por ahora)</div>
+                </div>
+                <div class="badges"><span class="badge ok">Canal YT Activo · UCalFVHGs4GjqALQ6CBqedLQ</span> <span class="badge ok">Avatar/Banner listo</span> <span class="badge ok">4 MP4 en disco</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> No clean heroes, no mercy, only the bleakest corners of the 41st millennium. Adult grimdark 2D animated Warhammer 40K lore delivered with sharp timing and zero fluff.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Why the Orks of Warhammer 40K bend reality simply because they are too stubborn to stop»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Adult grimdark 2D animation, clean bold subtitles, zero top HUD pills, Puck voice locked.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Puck 🔒</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Puck_es.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-08" data-has-missing="1">
+          <div class="pair-header">
+            <h2>Par 08 · Lord of Lore — Videojuegos y Universos Geek en 2D (ES / EN · Canales Nuevos)</h2>
+            <span class="funnel-tag">SHORTS_ONLY_PHASE_1</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Secretos ocultos y tragedias de mundos que los jugadores ya aman: Brawl Stars Untold Lore (11.85M vistas, 26.3 cortes/min), Ninja Kiwi (1.18M) y ComicHenry Hollow Knight 2D ES (244K vistas). La retención se dispara cuando conectas un detalle pequeño que el jugador vio cien veces con una historia devastadora escondida en el juego.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Identidad &#x27;El Cronista de Mundos Ocultos&#x27;: Shorts de 55–75 s en animación 2D estilizada que desentierran el trasfondo secreto de sagas icónicas (Hollow Knight, Elden Ring, Bioshock, Resident Evil, Dark Souls, Subnautica, Halo) con voz ágil distinta a Warhammer (Zubenelgenubi / Algenib / Gonzalo / Tomás a elección de Edy en el banco de 136 voces).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=d-NtBVjvP6Y" target="_blank">Brawl Stars</a><br><span class="small-title">Sirius - The Untold Lore (Brawl Stars Animation)</span></td>
+              <td class="num"><strong>11,858,899</strong></td>
+              <td class="num">41.0s</td>
+              <td class="num">26.3/m</td>
+              <td class="num">108.3</td>
+              <td class="num">-13.4 LUFS</td>
+              <td class="hook-cell">Once upon a time, there was a true Starr of Starr Park,</td>
+              <td><a href="rival_sheets/sheet_d-NtBVjvP6Y.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_d-NtBVjvP6Y.png" alt="Contact sheet Brawl Stars" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=ju4n5PmjhSM" target="_blank">Ninja Kiwi</a><br><span class="small-title">The Story of Monkeys vs Bloons | A Bloons Animation Trailer!</span></td>
+              <td class="num"><strong>1,183,719</strong></td>
+              <td class="num">112.0s</td>
+              <td class="num">7.0/m</td>
+              <td class="num">106.6</td>
+              <td class="num">-18.7 LUFS</td>
+              <td class="hook-cell">[Music] no one really knows when it all started</td>
+              <td><a href="rival_sheets/sheet_ju4n5PmjhSM.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_ju4n5PmjhSM.png" alt="Contact sheet Ninja Kiwi" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=cvbMklCHM8o" target="_blank">ComicHenry</a><br><span class="small-title">EL CABALLERO MURIO / Hollow Knight Animation, Fandub Español con Amigos</span></td>
+              <td class="num"><strong>244,339</strong></td>
+              <td class="num">177.0s</td>
+              <td class="num">26.4/m</td>
+              <td class="num">106.1</td>
+              <td class="num">-14.5 LUFS</td>
+              <td class="hook-cell">Tan, tan, taran, tan, tan. Es un buen día para no estar muerto.</td>
+              <td><a href="rival_sheets/sheet_cvbMklCHM8o.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_cvbMklCHM8o.png" alt="Contact sheet ComicHenry" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="missing" data-mp4="pending">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 15 · ES</span>
+                  <h3>Lord of Lore (ES)</h3>
+                  <div class="handle">@LordOfLoreES · SOLO Shorts: 3/sem (0 largos Fase 1)</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge todo">Piloto MP4 pendiente</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Las historias ocultas, jefes trágicos y secretos enterrados en los mejores videojuegos del mundo, contados en animación 2D con ritmo vivo y respeto absoluto por el lore original.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «La verdad más cruel de Hollow Knight que pasaste por alto al entrar al Abismo»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Animación 2D estilizada inspirada en ilustración editorial indie, 18–24 cortes/min, cero spoilers flojos.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Zubenelgenubi</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Zubenelgenubi_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Achird</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Achird_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-CO-Gonzalo</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-CO-GonzaloNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-AR-Tomas</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-AR-TomasNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="missing" data-mp4="pending">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 16 · EN</span>
+                  <h3>Lord of Lore</h3>
+                  <div class="handle">@LordOfLoreOfficial · SOLO Shorts: 3/sem (0 largos Fase 1)</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge todo">Piloto MP4 pendiente</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Hidden tragedies, buried boss stories, and the darkest secrets inside iconic video game worlds, told through vivid 2D animation built for true lore hunters.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «The saddest detail hidden inside Hollow Knight&#x27;s Abyss that almost every player walks past»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Crisp editorial 2D gaming animation, dynamic reveal pacing, zero top HUD clutter.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Zubenelgenubi</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Zubenelgenubi_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Achird</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Achird_es.mp3"></audio></div><div class="voice-pill"><span><strong>en-US-Andrew</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_en-US-AndrewNeural.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · am_fenrir</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_am_fenrir.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-09" data-has-missing="1">
+          <div class="pair-header">
+            <h2>Par 09 · Bestiario Prohibido / Mitología y Monstruos 2D (ES / EN · Canales Nuevos)</h2>
+            <span class="funnel-tag">SHORTS_ONLY</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Escala visual asombrosa + mitos poco contados: AnimatriX Mythical Monsters (4.02M vistas), ZooVanna (2.68M vistas), Mega Curioso (158K) y Mira la Historia Gashadokuro (24.5K). Los fans aman ver la anatomía, tamaño real y debilidad mortal de criaturas antiguas de todo el planeta (folclore japonés, nórdico, andino, griego, eslavo y caribeño).</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Formato &#x27;Lámina de Códice Vivo&#x27;: Shorts de 50–65 s con textura de códice antiguo animado en 2D oscuro (grabado en tinta + destellos dorados/brasas), abriendo con la regla de supervivencia frente a la bestia (ej. Gashadokuro, Nuckelavee, Mohán, Wendigo, Quimera) y cerrando con su origen histórico real.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=7UI10YGZLg0" target="_blank">AnimatriX</a><br><span class="small-title">Mythical Monsters from different countries | Comparison</span></td>
+              <td class="num"><strong>4,024,293</strong></td>
+              <td class="num">132.0s</td>
+              <td class="num">0.0/m</td>
+              <td class="num">—</td>
+              <td class="num">-12.9 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_7UI10YGZLg0.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_7UI10YGZLg0.png" alt="Contact sheet AnimatriX" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=I0TwmGLP0zw" target="_blank">ZooVanna - SHORT</a><br><span class="small-title">MYTHICAL CREATURES     #shorts</span></td>
+              <td class="num"><strong>2,688,499</strong></td>
+              <td class="num">125.0s</td>
+              <td class="num">9.6/m</td>
+              <td class="num">7.7</td>
+              <td class="num">-11.2 LUFS</td>
+              <td class="hook-cell">3, 2, 1,</td>
+              <td><a href="rival_sheets/sheet_I0TwmGLP0zw.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_I0TwmGLP0zw.png" alt="Contact sheet ZooVanna - SHORT" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=_gUrsqWjPwY" target="_blank">Mega Curioso</a><br><span class="small-title">OS TERRÍVEIS MONSTROS DA MITOLOGIA BRASILEIRA!</span></td>
+              <td class="num"><strong>158,635</strong></td>
+              <td class="num">165.0s</td>
+              <td class="num">8.7/m</td>
+              <td class="num">149.1</td>
+              <td class="num">-15.3 LUFS</td>
+              <td class="hook-cell">Mega curioso, a presenta 4 terríveis no mundo do nosso folclóri brasileiro.</td>
+              <td><a href="rival_sheets/sheet__gUrsqWjPwY.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet__gUrsqWjPwY.png" alt="Contact sheet Mega Curioso" loading="lazy"></a></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=qHE-xloZWps" target="_blank">Mira la Historia / Mitologia</a><br><span class="small-title">Gashadokuro - El Esqueleto Gigante que Aterrorizó Kioto - Criaturas de J</span></td>
+              <td class="num"><strong>24,494</strong></td>
+              <td class="num">146.0s</td>
+              <td class="num">2.0/m</td>
+              <td class="num">126.2</td>
+              <td class="num">-18.5 LUFS</td>
+              <td class="hook-cell">—</td>
+              <td><a href="rival_sheets/sheet_qHE-xloZWps.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_qHE-xloZWps.png" alt="Contact sheet Mira la Historia / Mitologia" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="missing" data-mp4="pending">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 17 · ES</span>
+                  <h3>Bestiario Prohibido</h3>
+                  <div class="handle">@BestiarioProhibido2D · SOLO Shorts: 1/día base (0 largos)</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge todo">Piloto MP4 pendiente</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Monstruos antiguos, dioses olvidados y criaturas del folclore mundial que las versiones suaves prefirieron borrar. Un códice animado en 2D donde cada leyenda vuelve a respirar.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «Gashadokuro: el esqueleto de quince metros que solo escuchas cuando ya está encima de ti»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Ilustración 2D estilo códice oscuro + fuego/tinta viva, 14–18 cortes/min, cero gore barato.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Fenrir</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Fenrir_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div><div class="voice-pill"><span><strong>es-ES-Alvaro</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-ES-AlvaroNeural.mp3"></audio></div><div class="voice-pill"><span><strong>es-CO-Gonzalo</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_es-CO-GonzaloNeural.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="missing" data-mp4="pending">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 18 · EN</span>
+                  <h3>Forbidden Bestiary</h3>
+                  <div class="handle">@ForbiddenBestiary2D · SOLO Shorts: 1/día base (0 largos)</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge todo">Piloto MP4 pendiente</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Ancient monsters, forgotten folklore, and mythological beasts the sanitized textbooks left out. Dark illustrated 2D lore built to bring old legends back to life.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «The Nuckelavee: why Scottish sailors feared a horseman with no skin more than the sea»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Dark codex 2D illustration brought to motion, brisk mythic pacing, clean captions.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Fenrir</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Fenrir_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Alnilam</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Alnilam_es.mp3"></audio></div><div class="voice-pill"><span><strong>en-GB-Ryan</strong> <em>(Edge-TTS Neural)</em></span><audio controls preload="none" src="audio/edge_en-GB-RyanNeural.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · bm_lewis</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_bm_lewis.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+        <section class="pair-card" id="pair-10" data-has-missing="1">
+          <div class="pair-header">
+            <h2>Par 10 · K-Dramas Inflados / Puffy K-Dramas (ES / EN · Canales Nuevos)</h2>
+            <span class="funnel-tag">3_PART_SINGLE_STORY_SHORTS_ONLY</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Qué ama la audiencia (evidencia cuadro por cuadro)</h4>
+              <p>Sátira hiper-seria de los tropos adictivos del K-Drama: Korean Comic (1.35M vistas) triunfa llevando al extremo la solemnidad del melodrama coreano (herederos chaebol, lluvia bajo el paraguas, cachetada en cámara lenta, secreto familiar) y rompiéndola con comedia visual absurda. Las historias cerradas en exactamente 3 partes disparan los comentarios y el regreso al perfil.</p>
+            </div>
+            <div class="insight-box accent">
+              <h4>Identidad original (lo mejor de lo mejor sin copiar)</h4>
+              <p>Disonancia visual 100% original e inconfundible (0 riesgo DMCA): personajes 3D inflados/puffy de acabado brillante actuando tragedias coreanas de presupuesto millonario con absoluta seriedad (lluvia en azotea de Seúl, contrato del piso 42, bofetada dramática que los hace rebotar como globo). Exactamente 1 melodrama completo = 3 Shorts por semana (Partes 1, 2 y 3).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rival auditado</th><th>Vistas</th><th>Dur.</th><th>Cortes/m</th><th>WPM</th><th>LUFS</th><th>Gancho 0–3 s</th><th>Hoja de contacto</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><a href="https://www.youtube.com/watch?v=71thL8DpXwo" target="_blank">Korean Comic</a><br><span class="small-title">BULLYING IN KDRAMAS VS AMERICAN TV SHOWS BE LIKE</span></td>
+              <td class="num"><strong>1,352,324</strong></td>
+              <td class="num">131.0s</td>
+              <td class="num">3.7/m</td>
+              <td class="num">70.1</td>
+              <td class="num">-17.8 LUFS</td>
+              <td class="hook-cell">hey loser were you just looking at my girl this place is for the cool kids not</td>
+              <td><a href="rival_sheets/sheet_71thL8DpXwo.png" target="_blank"><img class="sheet-thumb" src="rival_sheets/sheet_71thL8DpXwo.png" alt="Contact sheet Korean Comic" loading="lazy"></a></td>
+            </tr></tbody>
+            </table>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-box" data-yt="missing" data-mp4="pending">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 19 · ES</span>
+                  <h3>Drama Inflado — K-Shorts</h3>
+                  <div class="handle">@DramaInfladoKShorts · SOLO Shorts: 1 historia = 3 partes/sem (0 largos)</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge todo">Piloto MP4 pendiente</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Herederos multimillonarios, traiciones bajo la lluvia de Seúl y secretos imposibles... actuados con total seriedad por los personajes más inflados de Corea. Cada semana una historia completa en tres episodios.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «El heredero inflado del Piso 42 le ofreció quinientos millones por fingir ser su esposa»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> 3D puffy brillante con iluminación cinematográfica de Seúl nocturno, arcos exactos de 3 partes, 100% IP propia.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Kore</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Aoede</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Aoede_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Gacrux</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Gacrux_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Charon</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Charon_es.mp3"></audio></div>
+              </div>
+            </div>
+            <div class="ch-box" data-yt="missing" data-mp4="pending">
+              <div class="ch-head">
+                <div>
+                  <span class="slot-tag">SLOT 20 · EN</span>
+                  <h3>Puffy K-Dramas</h3>
+                  <div class="handle">@PuffyKDramasTV · SOLO Shorts: 1 historia = 3 partes/sem (0 largos)</div>
+                </div>
+                <div class="badges"><span class="badge warn">Canal YT Por Abrir</span> <span class="badge todo">Arte pendiente (picture_v2 / Nano Banana)</span> <span class="badge todo">Piloto MP4 pendiente</span></div>
+              </div>
+              <p class="bio"><strong>Bio Calímaco:</strong> Billionaire heirs, dramatic rooftop rain, and shocking family betrayals performed with dead-serious intensity by hilariously inflated 3D characters. One complete chaotic K-drama in three parts every week.</p>
+              <p class="sample-title"><strong>Título piloto limpio (0 guiones bajos):</strong> «The inflated chaebol heir offered her five hundred million to sign a ninety-day marriage contract»</p>
+              <p class="grammar"><strong>Gramática visual:</strong> Glossy 3D puffy stylized Seoul drama, tight 3-part serialized Shorts arcs, zero copyrighted K-drama clips.</p>
+              <div class="voices-wrap">
+                <div class="voices-label">Voces sugeridas (clic para escuchar aquí mismo):</div>
+                <div class="voice-pill"><span><strong>Gemini 3.8 · Kore</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Kore_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Leda</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Leda_es.mp3"></audio></div><div class="voice-pill"><span><strong>Gemini 3.8 · Aoede</strong> <em>(Gemini 3.8 TTS Actuado)</em></span><audio controls preload="none" src="audio/gemini_Aoede_es.mp3"></audio></div><div class="voice-pill"><span><strong>Kokoro · af_sky</strong> <em>(Kokoro-ONNX Local)</em></span><audio controls preload="none" src="audio/kokoro_af_sky.mp3"></audio></div>
+              </div>
+            </div></div>
+        </section>
+</main>
+
+<script>
+function filterPairs(mode) {
+  document.querySelectorAll('.pair-card').forEach(card => {
+    if (mode === 'all') card.style.display = '';
+    else if (mode === 'missing') card.style.display = card.dataset.hasMissing === '1' ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
